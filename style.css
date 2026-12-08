@@ -1,0 +1,149 @@
+/* =====================================
+   TWINKLE ✨ — DESIGN FOUNDATION
+===================================== */
+
+:root {
+  --bg: #080B12;
+  --surface: #111827;
+  --surface-2: #182235;
+  --text: #FFFFFF;
+  --muted: #929BAD;
+  --border: rgba(255,255,255,0.09);
+  --accent: #526DFF;
+  --gold: #E9BE78;
+  --shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px 18px 110px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  transition: background .3s ease, color .3s ease;
+}
+
+h1 {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 12px 0 8px;
+}
+
+h1::first-letter {
+  color: var(--gold);
+}
+
+body > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 22px;
+  box-shadow: var(--shadow);
+}
+
+main h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+main p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* MAIN NAVIGATION */
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(8,11,18,.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  z-index: 100;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 5px;
+  border-radius: 12px;
+  flex: 1;
+  transition: .25s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--gold);
+  background: rgba(233,190,120,.08);
+}
+
+nav a[href="#create"] {
+  color: #111827;
+  background: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 50px;
+  max-width: 58px;
+  padding: 14px 5px;
+  box-shadow: 0 0 18px rgba(233,190,120,.3);
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+@media (min-width: 700px) {
+  body {
+    max-width: 720px;
+    margin: auto;
+    padding-top: 40px;
+  }
+
+  nav {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 720px;
+    border-radius: 18px 18px 0 0;
+  }
+}
