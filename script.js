@@ -1,60 +1,98 @@
+
 /* =====================================
    TWINKLE ✨ — APPLICATION ENGINE
 ===================================== */
 
 const Twinkle = {
-  // Theme management
+
+  // THEME MANAGEMENT
   setTheme(theme) {
-    document.documentElement.dataset.theme = theme;
+    const selectedTheme =
+      theme === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = selectedTheme;
 
     try {
-      localStorage.setItem("twinkle-theme", theme);
+      localStorage.setItem("twinkle-theme", selectedTheme);
     } catch (error) {
       console.warn("Theme preference could not be saved.");
     }
 
+    // Update every theme button
     document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-      button.textContent = theme === "dark" ? "☀️" : "✨";
-      button.setAttribute("aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+
+      // Moon appears in dark mode
+      // Sparkle appears in light mode
+      button.textContent =
+        selectedTheme === "dark" ? "🌙" : "✨";
+
+      button.setAttribute(
+        "aria-label",
+        selectedTheme === "dark"
+          ? "Switch to light mode"
+          : "Switch to dark mode"
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(selectedTheme === "dark")
       );
     });
   },
 
+  // SWITCH BETWEEN DARK AND LIGHT MODE
   toggleTheme() {
     const current =
       document.documentElement.dataset.theme || "dark";
 
-    this.setTheme(current === "dark" ? "light" : "dark");
+    this.setTheme(
+      current === "dark" ? "light" : "dark"
+    );
   },
 
-  // Navigation management
+  // NAVIGATION MANAGEMENT
   navigate(page) {
+
     document.querySelectorAll("[data-page]").forEach(section => {
       section.hidden = section.dataset.page !== page;
     });
 
     document.querySelectorAll("[data-nav]").forEach(button => {
       const active = button.dataset.nav === page;
+
       button.classList.toggle("active", active);
-      button.setAttribute("aria-current", active ? "page" : "false");
+
+      button.setAttribute(
+        "aria-current",
+        active ? "page" : "false"
+      );
     });
   }
+
 };
 
-// Restore saved theme
+
+// RESTORE SAVED THEME
 let savedTheme = "dark";
 
 try {
-  savedTheme = localStorage.getItem("twinkle-theme") || "dark";
+  const storedTheme = localStorage.getItem("twinkle-theme");
+
+  if (storedTheme === "light" || storedTheme === "dark") {
+    savedTheme = storedTheme;
+  }
+
 } catch (error) {
   console.warn("Using default theme.");
 }
 
 Twinkle.setTheme(savedTheme);
 
-// Handle application interactions
+
+// HANDLE APPLICATION INTERACTIONS
 document.addEventListener("click", event => {
+
+  // THEME SWITCH
   const themeButton = event.target.closest("[data-theme-toggle]");
 
   if (themeButton) {
@@ -62,6 +100,8 @@ document.addEventListener("click", event => {
     return;
   }
 
+
+  // MAIN NAVIGATION
   const navButton = event.target.closest("[data-nav]");
 
   if (navButton) {
@@ -69,34 +109,57 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // Star interaction
+
+  // STAR INTERACTION 💫
   const starButton = event.target.closest("[data-star-button]");
 
   if (starButton) {
+
     const starred = starButton.dataset.starred !== "true";
+
     starButton.dataset.starred = String(starred);
+
     starButton.classList.toggle("starred", starred);
-    starButton.setAttribute("aria-pressed", String(starred));
+
+    starButton.setAttribute(
+      "aria-pressed",
+      String(starred)
+    );
 
     const count = starButton.querySelector("[data-star-count]");
 
     if (count) {
       const current = Number(count.textContent) || 0;
-      count.textContent = Math.max(0, current + (starred ? 1 : -1));
+
+      count.textContent = Math.max(
+        0,
+        current + (starred ? 1 : -1)
+      );
     }
 
     return;
   }
 
-  // Favorite interaction
-  const favoriteButton = event.target.closest("[data-favorite-button]");
+
+  // FAVORITES
+  const favoriteButton =
+    event.target.closest("[data-favorite-button]");
 
   if (favoriteButton) {
+
     const saved = favoriteButton.dataset.saved !== "true";
+
     favoriteButton.dataset.saved = String(saved);
+
     favoriteButton.classList.toggle("saved", saved);
-    favoriteButton.setAttribute("aria-pressed", String(saved));
+
+    favoriteButton.setAttribute(
+      "aria-pressed",
+      String(saved)
+    );
   }
+
 });
+
 
 console.log("TWINKLE ✨ application engine initialized.");
