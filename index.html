@@ -126,17 +126,37 @@
     </div>
   </section>
 
-  <!-- CREATE -->
+    <!-- CREATE -->
   <section data-page="create" class="page" hidden>
     <p class="eyebrow">SHARE YOUR WORLD</p>
     <h1>Create something.</h1>
+    <p>Share an idea, a thought or something worth discovering.</p>
 
-    <div class="feature-card">
-      <span>✧</span>
-      <h2>Your next idea starts here.</h2>
-      <p>Publish thoughts, pictures, videos and discussions.</p>
-      <small>Post creation is coming next.</small>
-    </div>
+    <form class="feature-card" data-post-form>
+      <div class="post-author">
+        <div class="avatar">✦</div>
+        <div>
+          <strong>Your TWINKLE profile</strong>
+          <p>Share with your world</p>
+        </div>
+      </div>
+
+      <label for="twinkle-post">What's on your mind?</label>
+
+      <textarea
+        id="twinkle-post"
+        data-post-input
+        rows="6"
+        maxlength="1000"
+        placeholder="Share an idea, tell your story, or start a conversation..."
+        required
+      ></textarea>
+
+      <div class="post-composer-footer">
+        <small>Up to 1,000 characters</small>
+        <button type="submit">Publish ✨</button>
+      </div>
+    </form>
   </section>
 
   <!-- EXPLORE -->
