@@ -24,7 +24,7 @@ const Twinkle = {
       // Moon appears in dark mode
       // Sparkle appears in light mode
       button.textContent =
-        selectedTheme === "dark" ? "🌙" : "✨";
+        button.textContent = theme === "dark" ? "🌙" : "✨";
 
       button.setAttribute(
         "aria-label",
