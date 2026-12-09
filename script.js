@@ -18,13 +18,9 @@ const Twinkle = {
       console.warn("Theme preference could not be saved.");
     }
 
-    // Update every theme button
     document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-
-      // Moon appears in dark mode
-      // Sparkle appears in light mode
       button.textContent =
-        button.textContent = theme === "dark" ? "🌙" : "✨";
+        selectedTheme === "dark" ? "🌙" : "✨";
 
       button.setAttribute(
         "aria-label",
@@ -32,27 +28,18 @@ const Twinkle = {
           ? "Switch to light mode"
           : "Switch to dark mode"
       );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(selectedTheme === "dark")
-      );
     });
   },
 
-  // SWITCH BETWEEN DARK AND LIGHT MODE
   toggleTheme() {
     const current =
       document.documentElement.dataset.theme || "dark";
 
-    this.setTheme(
-      current === "dark" ? "light" : "dark"
-    );
+    this.setTheme(current === "dark" ? "light" : "dark");
   },
 
-  // NAVIGATION MANAGEMENT
+  // NAVIGATION
   navigate(page) {
-
     document.querySelectorAll("[data-page]").forEach(section => {
       section.hidden = section.dataset.page !== page;
     });
@@ -67,8 +54,71 @@ const Twinkle = {
         active ? "page" : "false"
       );
     });
-  }
 
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  // CREATE A NEW POST
+  publishPost(content) {
+    const feed = document.querySelector('[data-page="hub"]');
+    const firstPost = feed?.querySelector(".post-card");
+
+    if (!feed) return;
+
+    const post = document.createElement("article");
+    post.className = "post-card";
+
+    const author = document.createElement("div");
+    author.className = "post-author";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "✦";
+
+    const authorInfo = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = "You";
+
+    const username = document.createElement("p");
+    username.textContent = "@you · Just now";
+
+    authorInfo.append(name, username);
+    author.append(avatar, authorInfo);
+
+    const postContent = document.createElement("div");
+    postContent.className = "post-content";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+
+    postContent.appendChild(paragraph);
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    const starButton = document.createElement("button");
+    starButton.dataset.starButton = "";
+    starButton.dataset.starred = "false";
+    starButton.setAttribute("aria-pressed", "false");
+    starButton.innerHTML = '💫 <span data-star-count>0</span>';
+
+    const favoriteButton = document.createElement("button");
+    favoriteButton.dataset.favoriteButton = "";
+    favoriteButton.dataset.saved = "false";
+    favoriteButton.setAttribute("aria-pressed", "false");
+    favoriteButton.textContent = "☆ Save";
+
+    actions.append(starButton, favoriteButton);
+
+    post.append(author, postContent, actions);
+
+    if (firstPost) {
+      feed.insertBefore(post, firstPost);
+    } else {
+      feed.appendChild(post);
+    }
+  }
 };
 
 
@@ -81,12 +131,32 @@ try {
   if (storedTheme === "light" || storedTheme === "dark") {
     savedTheme = storedTheme;
   }
-
 } catch (error) {
   console.warn("Using default theme.");
 }
 
 Twinkle.setTheme(savedTheme);
+
+
+// HANDLE FORM SUBMISSION
+document.addEventListener("submit", event => {
+  const form = event.target.closest("[data-post-form]");
+
+  if (!form) return;
+
+  event.preventDefault();
+
+  const input = form.querySelector("[data-post-input]");
+  const content = input?.value.trim();
+
+  if (!content) return;
+
+  Twinkle.publishPost(content);
+
+  input.value = "";
+
+  Twinkle.navigate("hub");
+});
 
 
 // HANDLE APPLICATION INTERACTIONS
@@ -100,8 +170,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-
-  // MAIN NAVIGATION
+  // NAVIGATION
   const navButton = event.target.closest("[data-nav]");
 
   if (navButton) {
@@ -109,16 +178,13 @@ document.addEventListener("click", event => {
     return;
   }
 
-
   // STAR INTERACTION 💫
   const starButton = event.target.closest("[data-star-button]");
 
   if (starButton) {
-
     const starred = starButton.dataset.starred !== "true";
 
     starButton.dataset.starred = String(starred);
-
     starButton.classList.toggle("starred", starred);
 
     starButton.setAttribute(
@@ -140,26 +206,25 @@ document.addEventListener("click", event => {
     return;
   }
 
-
   // FAVORITES
   const favoriteButton =
     event.target.closest("[data-favorite-button]");
 
   if (favoriteButton) {
-
     const saved = favoriteButton.dataset.saved !== "true";
 
     favoriteButton.dataset.saved = String(saved);
-
     favoriteButton.classList.toggle("saved", saved);
 
     favoriteButton.setAttribute(
       "aria-pressed",
       String(saved)
     );
+
+    favoriteButton.textContent =
+      saved ? "★ Saved" : "☆ Save";
   }
 
 });
-
 
 console.log("TWINKLE ✨ application engine initialized.");
