@@ -28,15 +28,7 @@
     </div>
   </header>
 
-<!-- TOP PROFILE BUTTON -->
-<div class="top-profile-area">
-  <button data-nav="profile" class="top-profile-button"
-    aria-label="Open Profile">
-    ♙
-  </button>
-</div>
-
-  <!-- YOUR WORLD -->
+  <!-- HUB -->
   <section data-page="hub" class="page">
 
     <div class="welcome">
@@ -45,35 +37,14 @@
       <p>Ideas, people and opportunities start here.</p>
     </div>
 
-<!-- TOP QUICK NAVIGATION -->
-<nav class="top-quick-nav" aria-label="Quick navigation">
-
-  <button data-nav="hub" class="quick-nav-button active"
-    aria-current="page">
-    <span>⌂</span>
-    <small>Hub</small>
-  </button>
-
-  <button data-nav="connect" class="quick-nav-button"
-    aria-current="false">
-    <span>♧</span>
-    <small>Connect</small>
-  </button>
-
-  <button data-nav="explore" class="quick-nav-button"
-    aria-current="false">
-    <span>◎</span>
-    <small>Explore</small>
-  </button>
-
-</nav>
+    <!-- STORIES REMOVED -->
 
     <div class="section-heading">
       <h2>Your World</h2>
       <span>For you</span>
     </div>
 
-    <!-- COMMUNITY POST -->
+    <!-- COMMUNITY FEED -->
     <div data-feed>
 
       <article class="post-card">
@@ -91,6 +62,7 @@
             Every great connection begins with an idea.
             Every great journey begins with one step.
           </p>
+
           <p>
             Welcome to TWINKLE — a place where people,
             knowledge and opportunities meet.
@@ -104,13 +76,15 @@
         </div>
 
         <div class="post-actions">
-          <button data-star-button data-starred="false" aria-pressed="false">
+          <button data-star-button data-starred="false"
+            aria-pressed="false">
             💫 <span data-star-count>128</span>
           </button>
 
           <span>♡ 24</span>
 
-          <button data-favorite-button data-saved="false" aria-pressed="false">
+          <button data-favorite-button data-saved="false"
+            aria-pressed="false">
             ☆ Save
           </button>
         </div>
@@ -202,27 +176,14 @@
       </div>
     </div>
 
-    <input
-      type="file"
-      data-image-input
-      class="file-input"
-      accept="image/*"
-    >
+    <input type="file" data-image-input
+      class="file-input" accept="image/*">
 
-    <input
-      type="file"
-      data-camera-input
-      class="file-input"
-      accept="image/*"
-      capture="environment"
-    >
+    <input type="file" data-camera-input
+      class="file-input" accept="image/*" capture="environment">
 
-    <input
-      type="file"
-      data-video-input
-      class="file-input"
-      accept="video/*"
-    >
+    <input type="file" data-video-input
+      class="file-input" accept="video/*">
 
     <p class="create-note">
       Your ideas deserve a place to shine. ✨
@@ -270,14 +231,35 @@
     </div>
   </section>
 
-  
-<!-- BOTTOM CREATE NAVIGATION -->
-<nav class="bottom-nav single-nav" aria-label="Create">
+  <!-- BOTTOM NAVIGATION - KEPT -->
+  <nav class="bottom-nav" aria-label="Main navigation">
 
-  <button data-nav="create" class="create-nav"
-    aria-current="false">
-    <span>✦</span>
-    <small>Create</small>
-  </button>
+    <button data-nav="hub" class="active" aria-current="page">
+      <span>⌂</span>
+      <small>Hub</small>
+    </button>
 
-</nav>
+    <button data-nav="connect" aria-current="false">
+      <span>♧</span>
+      <small>Connect</small>
+    </button>
+
+    <button data-nav="create" class="create-nav" aria-current="false">
+      <span>✦</span>
+      <small>Create</small>
+    </button>
+
+    <button data-nav="explore" aria-current="false">
+      <span>◎</span>
+      <small>Explore</small>
+    </button>
+
+    <button data-nav="profile" aria-current="false">
+      <span>♙</span>
+      <small>Profile</small>
+    </button>
+
+  </nav>
+
+</body>
+</html>
