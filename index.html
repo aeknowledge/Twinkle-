@@ -15,7 +15,7 @@
 
 <body>
 
-  <!-- TOP HEADER -->
+  <!-- HEADER -->
   <header class="top-header">
     <div class="brand">
       <span class="brand-star">✦</span>
@@ -24,39 +24,41 @@
 
     <div class="header-actions">
       <span class="header-icon">⌕</span>
-      
       <button data-theme-toggle aria-label="Switch theme">✨</button>
     </div>
   </header>
 
-  <!-- HUB -->
+  <!-- YOUR WORLD -->
   <section data-page="hub" class="page">
 
     <div class="welcome">
-      <div>
-        <p class="eyebrow">YOUR GLOBAL NETWORK</p>
-        <h1>Discover your world.</h1>
-        <p>Ideas, people and opportunities start here.</p>
-      </div>
+      <p class="eyebrow">YOUR GLOBAL NETWORK</p>
+      <h1>Discover your world.</h1>
+      <p>Ideas, people and opportunities start here.</p>
     </div>
 
+    <!-- STORIES -->
     <div class="stories">
       <div class="story">
         <div class="story-avatar create-avatar">+</div>
         <span>Your story</span>
       </div>
+
       <div class="story">
         <div class="story-avatar">👩🏻</div>
         <span>Discover</span>
       </div>
+
       <div class="story">
         <div class="story-avatar">👨🏽</div>
         <span>Creators</span>
       </div>
+
       <div class="story">
         <div class="story-avatar">👩🏽</div>
         <span>Ideas</span>
       </div>
+
       <div class="story">
         <div class="story-avatar">👨🏻</div>
         <span>People</span>
@@ -68,48 +70,50 @@
       <span>For you</span>
     </div>
 
-    <article class="post-card">
-      <div class="post-author">
-        <div class="avatar">✨</div>
-        <div>
-          <strong>TWINKLE Community</strong>
-          <p>@twinkle · Welcome</p>
+    <!-- COMMUNITY POST -->
+    <div data-feed>
+
+      <article class="post-card">
+        <div class="post-author">
+          <div class="avatar">✨</div>
+          <div>
+            <strong>TWINKLE Community</strong>
+            <p>@twinkle · Welcome</p>
+          </div>
+          <span class="post-menu">•••</span>
         </div>
-        <span class="post-menu">•••</span>
-      </div>
 
-      <div class="post-content">
-        <p>
-          Every great connection begins with an idea.
-          Every great journey begins with one step.
-        </p>
-        <p>
-          Welcome to TWINKLE — a place where people,
-          knowledge and opportunities meet.
-        </p>
-      </div>
+        <div class="post-content">
+          <p>
+            Every great connection begins with an idea.
+            Every great journey begins with one step.
+          </p>
+          <p>
+            Welcome to TWINKLE — a place where people,
+            knowledge and opportunities meet.
+          </p>
+        </div>
 
-      <div class="post-image">
-        <span>✦</span>
-        <strong>CONNECT. DISCOVER. CREATE.</strong>
-        <small>A world of possibilities.</small>
-      </div>
+        <div class="post-image">
+          <span>✦</span>
+          <strong>CONNECT. DISCOVER. CREATE.</strong>
+          <small>A world of possibilities.</small>
+        </div>
 
-      <div class="post-actions">
-        <button data-star-button data-starred="false"
-          aria-pressed="false">
-          💫 <span data-star-count>128</span>
-        </button>
+        <div class="post-actions">
+          <button data-star-button data-starred="false" aria-pressed="false">
+            💫 <span data-star-count>128</span>
+          </button>
 
-        <span>♡ 24</span>
+          <span>♡ 24</span>
 
-        <button data-favorite-button data-saved="false"
-          aria-pressed="false">
-          ☆ Save
-        </button>
-      </div>
-    </article>
+          <button data-favorite-button data-saved="false" aria-pressed="false">
+            ☆ Save
+          </button>
+        </div>
+      </article>
 
+    </div>
   </section>
 
   <!-- CONNECT -->
@@ -126,37 +130,101 @@
     </div>
   </section>
 
-    <!-- CREATE -->
-  <section data-page="create" class="page" hidden>
-    <p class="eyebrow">SHARE YOUR WORLD</p>
-    <h1>Create something.</h1>
-    <p>Share an idea, a thought or something worth discovering.</p>
+  <!-- CREATE -->
+  <section data-page="create" class="page create-page" hidden>
 
-    <form class="feature-card" data-post-form>
-      <div class="post-author">
-        <div class="avatar">✦</div>
-        <div>
-          <strong>Your TWINKLE profile</strong>
-          <p>Share with your world</p>
-        </div>
+    <div class="create-header">
+      <button data-cancel-create class="cancel-create">✕</button>
+      <h1>Create</h1>
+      <button data-publish class="publish-button" disabled>
+        Publish
+      </button>
+    </div>
+
+    <div class="create-author">
+      <div class="avatar">✦</div>
+      <div>
+        <strong>Your TWINKLE space</strong>
+        <p>Share something wonderful.</p>
       </div>
+    </div>
 
-      <label for="twinkle-post">What's on your mind?</label>
+    <textarea
+      data-post-text
+      maxlength="2000"
+      placeholder="What's happening in your world?"
+      aria-label="Write your post"
+    ></textarea>
 
-      <textarea
-        id="twinkle-post"
-        data-post-input
-        rows="6"
-        maxlength="1000"
-        placeholder="Share an idea, tell your story, or start a conversation..."
-        required
-      ></textarea>
+    <div class="character-count">
+      <span data-char-count>0</span>/2000
+    </div>
 
-      <div class="post-composer-footer">
-        <small>Up to 1,000 characters</small>
-        <button type="submit">Publish ✨</button>
+    <div data-media-preview class="media-preview" hidden>
+      <div data-preview-content></div>
+      <button data-remove-media class="remove-media">
+        ✕ Remove attachment
+      </button>
+    </div>
+
+    <div class="create-tools">
+      <h3>Add to your post</h3>
+
+      <div class="create-tool-grid">
+
+        <button data-pick-image class="create-tool">
+          <span>🖼️</span>
+          <strong>Photo</strong>
+          <small>Choose an image</small>
+        </button>
+
+        <button data-pick-camera class="create-tool">
+          <span>📷</span>
+          <strong>Camera</strong>
+          <small>Take a picture</small>
+        </button>
+
+        <button data-pick-video class="create-tool">
+          <span>🎬</span>
+          <strong>Video</strong>
+          <small>Choose a video</small>
+        </button>
+
+        <button data-add-emoji class="create-tool">
+          <span>✨</span>
+          <strong>Feeling</strong>
+          <small>Add some sparkle</small>
+        </button>
+
       </div>
-    </form>
+    </div>
+
+    <input
+      type="file"
+      data-image-input
+      class="file-input"
+      accept="image/*"
+    >
+
+    <input
+      type="file"
+      data-camera-input
+      class="file-input"
+      accept="image/*"
+      capture="environment"
+    >
+
+    <input
+      type="file"
+      data-video-input
+      class="file-input"
+      accept="video/*"
+    >
+
+    <p class="create-note">
+      Your ideas deserve a place to shine. ✨
+    </p>
+
   </section>
 
   <!-- EXPLORE -->
@@ -190,6 +258,7 @@
       <div class="profile-avatar">✦</div>
       <h2>Welcome to TWINKLE</h2>
       <p>Your story begins here.</p>
+
       <div class="profile-stats">
         <span>0 Posts</span>
         <span>0 Followers</span>
@@ -201,8 +270,7 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav" aria-label="Main navigation">
 
-    <button data-nav="hub" class="active"
-      aria-current="page">
+    <button data-nav="hub" class="active" aria-current="page">
       <span>⌂</span>
       <small>Hub</small>
     </button>
@@ -212,8 +280,7 @@
       <small>Connect</small>
     </button>
 
-    <button data-nav="create" class="create-nav"
-      aria-current="false">
+    <button data-nav="create" class="create-nav" aria-current="false">
       <span>✦</span>
       <small>Create</small>
     </button>
