@@ -767,3 +767,88 @@ body.is-composing .bottom-nav {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* =====================================
+   TWINKLE ✨ — NEW NAVIGATION LAYOUT
+===================================== */
+
+/* Profile at the top-left */
+.top-profile-area {
+  display: flex;
+  justify-content: flex-start;
+  margin: -22px 0 18px;
+}
+
+.top-profile-button {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--gold);
+  font-size: 25px;
+  box-shadow: 0 0 18px rgba(82,109,255,.12);
+}
+
+/* Hub, Connect and Explore */
+.top-quick-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 10px;
+  margin: 23px 0 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.quick-nav-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 3px;
+}
+
+.quick-nav-button span {
+  font-size: 25px;
+}
+
+.quick-nav-button small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quick-nav-button.active {
+  color: var(--blue);
+}
+
+/* Keep Create at the bottom */
+.bottom-nav.single-nav {
+  justify-content: center;
+}
+
+.bottom-nav.single-nav .create-nav {
+  flex: 0 0 90px;
+  margin: 0;
+  gap: 5px;
+}
+
+.bottom-nav.single-nav .create-nav > span {
+  margin: 0;
+}
+
+/* Mobile spacing */
+@media (max-width: 400px) {
+  .top-quick-nav {
+    padding: 13px 6px;
+  }
+
+  .quick-nav-button span {
+    font-size: 23px;
+  }
+}
