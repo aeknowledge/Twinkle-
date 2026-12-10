@@ -23,51 +23,82 @@
     </div>
 
     <div class="header-actions">
-      <span class="header-icon">⌕</span>
+      <button class="header-icon" aria-label="Search">⌕</button>
       <button data-theme-toggle aria-label="Switch theme">✨</button>
     </div>
   </header>
 
-  <!-- HUB -->
+  <!-- YOUR WORLD / HUB -->
   <section data-page="hub" class="page">
 
     <div class="welcome">
-  <p class="eyebrow">YOUR GLOBAL NETWORK</p>
+      <p class="eyebrow">YOUR GLOBAL NETWORK</p>
+      <h1>Discover your world.</h1>
 
-  <h1>Discover your world.</h1>
+      <div class="welcome-bottom">
+        <p>Ideas, people and opportunities start here.</p>
 
-  <div class="welcome-bottom">
-    <p>Ideas, people and opportunities start here.</p>
+        <button class="top-profile" data-nav="profile">
+          <span>✦</span> Profile
+        </button>
+      </div>
+    </div>
 
-    <button data-nav="profile" class="top-profile">
-      Profile
-    </button>
-  </div>
-</div>
-
-    <!-- STORIES REMOVED -->
-
+    <!-- TOP TEXT NAVIGATION -->
     <div class="section-heading">
-  <h2>Your World</h2>
+      <button class="world-heading" data-nav="hub">
+        Your World
+      </button>
 
-  <div class="top-text-nav">
-    <button data-nav="connect">Connect</button>
-    <button data-nav="explore">Explore</button>
-  </div>
+      <div class="top-text-nav">
+        <button data-nav="connect">Connect</button>
+        <button data-nav="explore">Explore</button>
+      </div>
+    </div>
 
-  <span>For you</span>
-</div>
+    <!-- STORIES -->
+    <div class="stories">
 
-    <!-- COMMUNITY FEED -->
+      <div class="story">
+        <div class="story-avatar create-avatar">+</div>
+        <span>Your story</span>
+      </div>
+
+      <div class="story">
+        <div class="story-avatar">👩🏻</div>
+        <span>Discover</span>
+      </div>
+
+      <div class="story">
+        <div class="story-avatar">👨🏽</div>
+        <span>Creators</span>
+      </div>
+
+      <div class="story">
+        <div class="story-avatar">👩🏽</div>
+        <span>Ideas</span>
+      </div>
+
+      <div class="story">
+        <div class="story-avatar">👨🏻</div>
+        <span>People</span>
+      </div>
+
+    </div>
+
+    <!-- FEED -->
     <div data-feed>
 
       <article class="post-card">
+
         <div class="post-author">
           <div class="avatar">✨</div>
+
           <div>
             <strong>TWINKLE Community</strong>
             <p>@twinkle · Welcome</p>
           </div>
+
           <span class="post-menu">•••</span>
         </div>
 
@@ -90,6 +121,7 @@
         </div>
 
         <div class="post-actions">
+
           <button data-star-button data-starred="false"
             aria-pressed="false">
             💫 <span data-star-count>128</span>
@@ -101,14 +133,18 @@
             aria-pressed="false">
             ☆ Save
           </button>
+
         </div>
+
       </article>
 
     </div>
+
   </section>
 
   <!-- CONNECT -->
   <section data-page="connect" class="page" hidden>
+
     <p class="eyebrow">MEANINGFUL CONNECTIONS</p>
     <h1>Connect.</h1>
     <p>Discover people who can help you achieve more.</p>
@@ -119,6 +155,31 @@
       <p>Find mentors, investors, founders and collaborators.</p>
       <small>Connection discovery is coming next.</small>
     </div>
+
+  </section>
+
+  <!-- EXPLORE -->
+  <section data-page="explore" class="page" hidden>
+
+    <p class="eyebrow">DISCOVER MORE</p>
+    <h1>Explore.</h1>
+    <p>Discover knowledge, opportunities and new ideas.</p>
+
+    <div class="feature-card">
+      <h2>Trending topics</h2>
+      <p>Discover conversations from around the world.</p>
+    </div>
+
+    <div class="feature-card">
+      <h2>Opportunities</h2>
+      <p>Find projects, jobs, funding and collaborations.</p>
+    </div>
+
+    <div class="feature-card">
+      <h2>TWINKLE Learn</h2>
+      <p>Discover knowledge and mentorship.</p>
+    </div>
+
   </section>
 
   <!-- CREATE -->
@@ -190,14 +251,9 @@
       </div>
     </div>
 
-    <input type="file" data-image-input
-      class="file-input" accept="image/*">
-
-    <input type="file" data-camera-input
-      class="file-input" accept="image/*" capture="environment">
-
-    <input type="file" data-video-input
-      class="file-input" accept="video/*">
+    <input type="file" data-image-input class="file-input" accept="image/*">
+    <input type="file" data-camera-input class="file-input" accept="image/*" capture="environment">
+    <input type="file" data-video-input class="file-input" accept="video/*">
 
     <p class="create-note">
       Your ideas deserve a place to shine. ✨
@@ -205,30 +261,39 @@
 
   </section>
 
-  <!-- EXPLORE -->
-  <section data-page="explore" class="page" hidden>
-    <p class="eyebrow">DISCOVER MORE</p>
-    <h1>Explore.</h1>
-    <p>Discover knowledge, opportunities and new ideas.</p>
+  <!-- NOTIFICATIONS -->
+  <section data-page="notifications" class="page" hidden>
 
-    <div class="feature-card">
-      <h2>Trending topics</h2>
-      <p>Discover conversations from around the world.</p>
+    <div class="screen-header">
+      <h1>Notifications</h1>
     </div>
 
     <div class="feature-card">
-      <h2>Opportunities</h2>
-      <p>Find projects, jobs, funding and collaborations.</p>
+      <span>🔔</span>
+      <h2>You're all caught up!</h2>
+      <p>Your notifications will appear here.</p>
+    </div>
+
+  </section>
+
+  <!-- MESSAGES -->
+  <section data-page="messages" class="page" hidden>
+
+    <div class="screen-header">
+      <h1>Messages</h1>
     </div>
 
     <div class="feature-card">
-      <h2>TWINKLE Learn</h2>
-      <p>Discover knowledge and mentorship.</p>
+      <span>✉️</span>
+      <h2>Your conversations</h2>
+      <p>Your private conversations will appear here.</p>
     </div>
+
   </section>
 
   <!-- PROFILE -->
   <section data-page="profile" class="page" hidden>
+
     <p class="eyebrow">YOUR PERSONAL SPACE</p>
     <h1>Your Profile.</h1>
 
@@ -243,19 +308,33 @@
         <span>0 Following</span>
       </div>
     </div>
+
   </section>
 
-  <!-- BOTTOM NAVIGATION - KEPT -->
-<nav class="bottom-nav" aria-label="Main navigation">
+  <!-- FOUR-ICON BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Main navigation">
 
-  <button data-nav="hub" class="active" aria-current="page">
-    <span>⌂</span>
-    <small>Hub</small>
-  </button>
+    <button data-nav="hub" class="active"
+      aria-label="Your World" aria-current="page">
+      <span>⌂</span>
+    </button>
 
-  <button data-nav="create" class="create-nav">
-    <span>✦</span>
-    <small>Create</small>
-  </button>
+    <button data-nav="create" aria-label="Create"
+      aria-current="false">
+      <span>✦</span>
+    </button>
 
-</nav>
+    <button data-nav="notifications"
+      aria-label="Notifications" aria-current="false">
+      <span>♧</span>
+    </button>
+
+    <button data-nav="messages"
+      aria-label="Messages" aria-current="false">
+      <span>✉</span>
+    </button>
+
+  </nav>
+
+</body>
+</html>
