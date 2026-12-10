@@ -32,17 +32,31 @@
   <section data-page="hub" class="page">
 
     <div class="welcome">
-      <p class="eyebrow">YOUR GLOBAL NETWORK</p>
-      <h1>Discover your world.</h1>
-      <p>Ideas, people and opportunities start here.</p>
-    </div>
+  <p class="eyebrow">YOUR GLOBAL NETWORK</p>
+
+  <h1>Discover your world.</h1>
+
+  <div class="welcome-bottom">
+    <p>Ideas, people and opportunities start here.</p>
+
+    <button data-nav="profile" class="top-profile">
+      Profile
+    </button>
+  </div>
+</div>
 
     <!-- STORIES REMOVED -->
 
     <div class="section-heading">
-      <h2>Your World</h2>
-      <span>For you</span>
-    </div>
+  <h2>Your World</h2>
+
+  <div class="top-text-nav">
+    <button data-nav="connect">Connect</button>
+    <button data-nav="explore">Explore</button>
+  </div>
+
+  <span>For you</span>
+</div>
 
     <!-- COMMUNITY FEED -->
     <div data-feed>
@@ -232,34 +246,16 @@
   </section>
 
   <!-- BOTTOM NAVIGATION - KEPT -->
-  <nav class="bottom-nav" aria-label="Main navigation">
+<nav class="bottom-nav" aria-label="Main navigation">
 
-    <button data-nav="hub" class="active" aria-current="page">
-      <span>⌂</span>
-      <small>Hub</small>
-    </button>
+  <button data-nav="hub" class="active" aria-current="page">
+    <span>⌂</span>
+    <small>Hub</small>
+  </button>
 
-    <button data-nav="connect" aria-current="false">
-      <span>♧</span>
-      <small>Connect</small>
-    </button>
+  <button data-nav="create" class="create-nav">
+    <span>✦</span>
+    <small>Create</small>
+  </button>
 
-    <button data-nav="create" class="create-nav" aria-current="false">
-      <span>✦</span>
-      <small>Create</small>
-    </button>
-
-    <button data-nav="explore" aria-current="false">
-      <span>◎</span>
-      <small>Explore</small>
-    </button>
-
-    <button data-nav="profile" aria-current="false">
-      <span>♙</span>
-      <small>Profile</small>
-    </button>
-
-  </nav>
-
-</body>
-</html>
+</nav>
