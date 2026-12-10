@@ -180,12 +180,32 @@ const Twinkle = {
       card.append(mediaWrap);
     }
 
-    const actions = document.createElement("div");
-    actions.className = "post-actions";
-    actions.innerHTML =
-      '<span>💫 0</span><span>♡ 0</span><span>☆ Save</span>';
+    
+const actions = document.createElement("div");
+actions.className = "post-actions";
 
-    card.append(actions);
+actions.innerHTML = `
+  <button
+    data-star-button
+    data-starred="false"
+    aria-pressed="false"
+  >
+    💫 <span data-star-count>0</span>
+  </button>
+
+  <span>♡ 0</span>
+
+  <button
+    data-favorite-button
+    data-saved="false"
+    aria-pressed="false"
+  >
+    ☆ Save
+  </button>
+`;
+
+card.append(actions);
+
 
     const feed = document.querySelector("[data-feed]");
     feed.prepend(card);
