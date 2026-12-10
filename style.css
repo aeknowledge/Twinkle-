@@ -493,3 +493,277 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================
+   TWINKLE ✨ — PREMIUM CREATE EXPERIENCE
+===================================== */
+
+.create-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: 35px;
+}
+
+/* Focused creation mode */
+
+body.is-composing {
+  padding-top: 18px;
+  padding-bottom: 35px;
+}
+
+body.is-composing .top-header,
+body.is-composing .bottom-nav {
+  display: none;
+}
+
+/* Create header */
+
+.create-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.create-header h1 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.cancel-create {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 19px;
+  border: 1px solid var(--border);
+}
+
+.publish-button {
+  padding: 11px 21px;
+  border-radius: 25px;
+  color: white;
+  font-weight: 750;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  box-shadow: 0 5px 18px rgba(82,109,255,.25);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.publish-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.publish-button:not(:disabled):active {
+  transform: scale(.96);
+}
+
+/* Author section */
+
+.create-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.create-author strong {
+  font-size: 14px;
+}
+
+.create-author p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Writing area */
+
+.create-page textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  outline: none;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.7;
+  transition: border .2s ease, box-shadow .2s ease;
+}
+
+.create-page textarea::placeholder {
+  color: var(--muted);
+  opacity: .8;
+}
+
+.create-page textarea:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(156,131,255,.12);
+}
+
+.character-count {
+  text-align: right;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+/* Media preview */
+
+.media-preview {
+  position: relative;
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.media-preview [data-preview-content] img,
+.media-preview [data-preview-content] video {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #000;
+}
+
+.remove-media {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 20px;
+  color: var(--muted);
+  background: var(--surface2);
+  font-size: 12px;
+}
+
+/* Create tools */
+
+.create-tools {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.create-tools h3 {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.create-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.create-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 115px;
+  padding: 15px;
+  text-align: left;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.create-tool:active {
+  transform: scale(.97);
+  border-color: var(--violet);
+}
+
+.create-tool > span {
+  font-size: 25px;
+}
+
+.create-tool strong {
+  font-size: 13px;
+}
+
+.create-tool small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Footer message */
+
+.create-note {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+
+/* Published media */
+
+.published-media {
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.published-media img,
+.published-media video {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: #000;
+  border-radius: 15px;
+}
+
+/* Light theme refinements */
+
+:root[data-theme="light"] .create-tool {
+  background: #F1F3FB;
+}
+
+:root[data-theme="light"] .create-page textarea {
+  background: #FFFFFF;
+}
+
+:root[data-theme="light"] .create-author {
+  background: #FFFFFF;
+}
+
+/* Responsive design */
+
+@media (min-width: 700px) {
+  .create-page {
+    padding: 15px 10px 40px;
+  }
+
+  .create-page textarea {
+    min-height: 230px;
+  }
+
+  .create-tool-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
