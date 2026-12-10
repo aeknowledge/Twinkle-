@@ -678,5 +678,98 @@ textarea:focus-visible {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  
+
+/* =====================================
+   TWINKLE ✨ PREMIUM TOP NAVIGATION
+===================================== */
+
+.welcome-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.welcome-bottom p {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-profile {
+  flex-shrink: 0;
+  padding: 10px 17px;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(135deg, #526DFF, #8066E8);
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 5px 18px rgba(82,109,255,.2);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-heading h2 {
+  white-space: nowrap;
+}
+
+.top-text-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-text-nav button {
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+  padding: 8px 0;
+  transition: color .2s ease;
+}
+
+.top-text-nav button.active {
+  color: var(--blue);
+}
+
+.top-text-nav button:active,
+.top-profile:active {
+  transform: scale(.96);
+}
+
+/* TWO-ITEM BOTTOM NAVIGATION */
+
+.bottom-nav {
+  justify-content: space-evenly;
+}
+
+.bottom-nav button {
+  max-width: 130px;
+}
+
+/* PREMIUM SPACING */
+
+@media (max-width: 380px) {
+  .section-heading {
+    gap: 7px;
+  }
+
+  .top-text-nav {
+    gap: 10px;
+  }
+
+  .top-text-nav button {
+    font-size: 12px;
+  }
+
+  .section-heading span {
+    font-size: 11px;
   }
 }
