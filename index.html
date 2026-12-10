@@ -28,6 +28,14 @@
     </div>
   </header>
 
+<!-- TOP PROFILE BUTTON -->
+<div class="top-profile-area">
+  <button data-nav="profile" class="top-profile-button"
+    aria-label="Open Profile">
+    ♙
+  </button>
+</div>
+
   <!-- YOUR WORLD -->
   <section data-page="hub" class="page">
 
@@ -36,6 +44,29 @@
       <h1>Discover your world.</h1>
       <p>Ideas, people and opportunities start here.</p>
     </div>
+
+<!-- TOP QUICK NAVIGATION -->
+<nav class="top-quick-nav" aria-label="Quick navigation">
+
+  <button data-nav="hub" class="quick-nav-button active"
+    aria-current="page">
+    <span>⌂</span>
+    <small>Hub</small>
+  </button>
+
+  <button data-nav="connect" class="quick-nav-button"
+    aria-current="false">
+    <span>♧</span>
+    <small>Connect</small>
+  </button>
+
+  <button data-nav="explore" class="quick-nav-button"
+    aria-current="false">
+    <span>◎</span>
+    <small>Explore</small>
+  </button>
+
+</nav>
 
     <div class="section-heading">
       <h2>Your World</h2>
@@ -239,35 +270,14 @@
     </div>
   </section>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" aria-label="Main navigation">
+  
+<!-- BOTTOM CREATE NAVIGATION -->
+<nav class="bottom-nav single-nav" aria-label="Create">
 
-    <button data-nav="hub" class="active" aria-current="page">
-      <span>⌂</span>
-      <small>Hub</small>
-    </button>
+  <button data-nav="create" class="create-nav"
+    aria-current="false">
+    <span>✦</span>
+    <small>Create</small>
+  </button>
 
-    <button data-nav="connect" aria-current="false">
-      <span>♧</span>
-      <small>Connect</small>
-    </button>
-
-    <button data-nav="create" class="create-nav" aria-current="false">
-      <span>✦</span>
-      <small>Create</small>
-    </button>
-
-    <button data-nav="explore" aria-current="false">
-      <span>◎</span>
-      <small>Explore</small>
-    </button>
-
-    <button data-nav="profile" aria-current="false">
-      <span>♙</span>
-      <small>Profile</small>
-    </button>
-
-  </nav>
-
-</body>
-</html>
+</nav>
