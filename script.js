@@ -1,13 +1,16 @@
 
 /* =====================================
    TWINKLE ✨ — APPLICATION ENGINE
+   REFERENCE DESIGN VERSION
 ===================================== */
 
 const Twinkle = {
   currentPage: "hub",
   previousPage: "hub",
   selectedFile: null,
+  objectUrls: [],
 
+  // THEME
   setTheme(theme) {
     document.documentElement.dataset.theme = theme;
 
@@ -18,7 +21,12 @@ const Twinkle = {
     }
 
     document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-      button.textContent = theme === "dark" ? "🌙" : "✨";
+      const icon = button.querySelector("span");
+
+      if (icon) {
+        icon.textContent = theme === "dark" ? "☾" : "☀";
+      }
+
       button.setAttribute(
         "aria-label",
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
@@ -33,10 +41,26 @@ const Twinkle = {
     this.setTheme(current === "dark" ? "light" : "dark");
   },
 
+  // NAVIGATION
   navigate(page) {
+    const validPages = [
+      "hub",
+      "connect",
+      "explore",
+      "foryou",
+      "create",
+      "notifications",
+      "messages",
+      "profile"
+    ];
+
+    if (!validPages.includes(page)) return;
+
     if (page === "create") {
-      this.previousPage =
-        this.currentPage === "create" ? this.previousPage : this.currentPage;
+      if (this.currentPage !== "create") {
+        this.previousPage = this.currentPage;
+      }
+
       this.resetComposer();
     }
 
@@ -46,21 +70,48 @@ const Twinkle = {
       section.hidden = section.dataset.page !== page;
     });
 
-    document.querySelectorAll("[data-nav]").forEach(button => {
+    document.querySelectorAll(".bottom-nav [data-nav]").forEach(button => {
       const active = button.dataset.nav === page;
+
       button.classList.toggle("active", active);
-      button.setAttribute("aria-current", active ? "page" : "false");
+
+      button.setAttribute(
+        "aria-current",
+        active ? "page" : "false"
+      );
     });
 
-    document.body.classList.toggle("is-composing", page === "create");
-    window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelectorAll(".section-heading [data-nav]").forEach(button => {
+      const active = button.dataset.nav === page;
+
+      button.classList.toggle("active", active);
+    });
+
+    document.body.classList.toggle(
+      "is-composing",
+      page === "create"
+    );
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
   },
 
+  // COMPOSER
   resetComposer() {
     const textarea = document.querySelector("[data-post-text]");
-    if (textarea) textarea.value = "";
+
+    if (textarea) {
+      textarea.value = "";
+    }
 
     this.clearAttachment();
+
+    if (textarea) {
+      textarea.value = "";
+    }
+
     this.updateComposer();
   },
 
@@ -87,13 +138,16 @@ const Twinkle = {
 
     const length = textarea ? textarea.value.trim().length : 0;
 
-    if (count) count.textContent = String(textarea.value.length);
+    if (count && textarea) {
+      count.textContent = String(textarea.value.length);
+    }
 
     if (publish) {
       publish.disabled = length === 0 && !this.selectedFile;
     }
   },
 
+  // MEDIA ATTACHMENTS
   attachFile(file) {
     if (!file) return;
 
@@ -105,15 +159,20 @@ const Twinkle = {
       return;
     }
 
+    this.clearAttachment();
     this.selectedFile = file;
 
     const preview = document.querySelector("[data-media-preview]");
     const content = document.querySelector("[data-preview-content]");
 
-    content.replaceChildren();
+    if (!preview || !content) return;
 
     const url = URL.createObjectURL(file);
-    const media = document.createElement(isVideo ? "video" : "img");
+    this.objectUrls.push(url);
+
+    const media = document.createElement(
+      isVideo ? "video" : "img"
+    );
 
     media.src = url;
 
@@ -124,15 +183,16 @@ const Twinkle = {
       media.alt = "Selected post attachment";
     }
 
-    content.append(media);
+    content.replaceChildren(media);
     preview.hidden = false;
 
     this.updateComposer();
   },
 
+  // PUBLISH POSTS
   publishPost() {
     const textarea = document.querySelector("[data-post-text]");
-    const text = textarea.value.trim();
+    const text = textarea ? textarea.value.trim() : "";
 
     if (!text && !this.selectedFile) return;
 
@@ -141,9 +201,22 @@ const Twinkle = {
 
     const author = document.createElement("div");
     author.className = "post-author";
-    author.innerHTML =
-      '<div class="avatar">✦</div><div><strong>Your TWINKLE post</strong><p>@you · Just now</p></div>';
 
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "✦";
+
+    const details = document.createElement("div");
+    details.className = "author-details";
+
+    const name = document.createElement("strong");
+    name.textContent = "Your TWINKLE post";
+
+    const username = document.createElement("p");
+    username.textContent = "@you · Just now";
+
+    details.append(name, username);
+    author.append(avatar, details);
     card.append(author);
 
     if (text) {
@@ -159,17 +232,20 @@ const Twinkle = {
 
     if (this.selectedFile) {
       const mediaWrap = document.createElement("div");
-      mediaWrap.className = "published-media";
+      mediaWrap.className = "post-image published-media";
 
       const url = URL.createObjectURL(this.selectedFile);
+      this.objectUrls.push(url);
+
+      const isVideo = this.selectedFile.type.startsWith("video/");
 
       const media = document.createElement(
-        this.selectedFile.type.startsWith("video/") ? "video" : "img"
+        isVideo ? "video" : "img"
       );
 
       media.src = url;
 
-      if (media.tagName === "VIDEO") {
+      if (isVideo) {
         media.controls = true;
         media.playsInline = true;
       } else {
@@ -180,42 +256,41 @@ const Twinkle = {
       card.append(mediaWrap);
     }
 
-    
-const actions = document.createElement("div");
-actions.className = "post-actions";
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
 
-actions.innerHTML = `
-  <button
-    data-star-button
-    data-starred="false"
-    aria-pressed="false"
-  >
-    💫 <span data-star-count>0</span>
-  </button>
+    actions.innerHTML = `
+      <button data-star-button
+        data-starred="false" aria-pressed="false">
+        <span class="gold-symbol">💫</span>
+        <span data-star-count>0</span>
+      </button>
 
-  <span>♡ 0</span>
+      <button class="like-display" aria-label="0 likes">
+        ♡ <span>0</span>
+      </button>
 
-  <button
-    data-favorite-button
-    data-saved="false"
-    aria-pressed="false"
-  >
-    ☆ Save
-  </button>
-`;
+      <button data-favorite-button
+        data-saved="false" aria-pressed="false">
+        ☆ <span>Save</span>
+      </button>
+    `;
 
-card.append(actions);
-
+    card.append(actions);
 
     const feed = document.querySelector("[data-feed]");
-    feed.prepend(card);
 
+    if (feed) {
+      feed.prepend(card);
+    }
+
+    this.selectedFile = null;
     this.resetComposer();
     this.navigate("hub");
   }
 };
 
-// Restore saved theme
+// RESTORE SAVED THEME
 let savedTheme = "dark";
 
 try {
@@ -226,51 +301,67 @@ try {
 
 Twinkle.setTheme(savedTheme);
 
-// Application interactions
+// ALL APPLICATION CLICKS
 document.addEventListener("click", event => {
   const target = event.target;
 
+  // THEME
   if (target.closest("[data-theme-toggle]")) {
     Twinkle.toggleTheme();
     return;
   }
 
+  // NAVIGATION
   const nav = target.closest("[data-nav]");
 
   if (nav) {
     const page = nav.dataset.nav;
 
-    if (page === "create" && Twinkle.currentPage === "create") return;
+    if (page === "create" && Twinkle.currentPage === "create") {
+      return;
+    }
 
     Twinkle.navigate(page);
     return;
   }
 
+  // CANCEL POST
   if (target.closest("[data-cancel-create]")) {
     Twinkle.resetComposer();
     Twinkle.navigate(Twinkle.previousPage || "hub");
     return;
   }
 
+  // PUBLISH
   if (target.closest("[data-publish]")) {
     Twinkle.publishPost();
     return;
   }
 
+  // PICK IMAGE
   if (target.closest("[data-pick-image]")) {
     document.querySelector("[data-image-input]").click();
+    return;
   }
 
+  // OPEN CAMERA
   if (target.closest("[data-pick-camera]")) {
     document.querySelector("[data-camera-input]").click();
+    return;
   }
 
+  // PICK VIDEO
   if (target.closest("[data-pick-video]")) {
     document.querySelector("[data-video-input]").click();
+    return;
   }
 
+  // ADD EMOJI
   if (target.closest("[data-add-emoji]")) {
     const textarea = document.querySelector("[data-post-text]");
+
+    if (!textarea) return;
+
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
 
@@ -278,12 +369,16 @@ document.addEventListener("click", event => {
     textarea.focus();
 
     Twinkle.updateComposer();
+    return;
   }
 
+  // REMOVE ATTACHMENT
   if (target.closest("[data-remove-media]")) {
     Twinkle.clearAttachment();
+    return;
   }
 
+  // STAR POSTS
   const star = target.closest("[data-star-button]");
 
   if (star) {
@@ -291,19 +386,24 @@ document.addEventListener("click", event => {
 
     star.dataset.starred = String(starred);
     star.classList.toggle("starred", starred);
+
     star.setAttribute("aria-pressed", String(starred));
 
     const count = star.querySelector("[data-star-count]");
 
     if (count) {
       count.textContent = String(
-        Math.max(0, (Number(count.textContent) || 0) + (starred ? 1 : -1))
+        Math.max(
+          0,
+          (Number(count.textContent) || 0) + (starred ? 1 : -1)
+        )
       );
     }
 
     return;
   }
 
+  // SAVE POSTS
   const favorite = target.closest("[data-favorite-button]");
 
   if (favorite) {
@@ -311,24 +411,37 @@ document.addEventListener("click", event => {
 
     favorite.dataset.saved = String(saved);
     favorite.classList.toggle("saved", saved);
+
     favorite.setAttribute("aria-pressed", String(saved));
+
+    const label = favorite.querySelector("span");
+
+    if (label) {
+      label.textContent = saved ? "Saved" : "Save";
+    }
   }
 });
 
+// TEXTAREA INPUT
 document.addEventListener("input", event => {
   if (event.target.matches("[data-post-text]")) {
     Twinkle.updateComposer();
   }
 });
 
+// FILE INPUT
 document.addEventListener("change", event => {
   if (
     event.target.matches(
       "[data-image-input], [data-camera-input], [data-video-input]"
     )
   ) {
-    Twinkle.attachFile(event.target.files && event.target.files[0]);
+    const file = event.target.files && event.target.files[0];
+
+    if (file) {
+      Twinkle.attachFile(file);
+    }
   }
 });
 
-console.log("TWINKLE ✨ application engine initialized.");
+console.log("TWINKLE ✨ reference design initialized.");
