@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B1020">
   <meta name="description" content="TWINKLE — Connect humanity, discover possibilities.">
   <title>TWINKLE ✨</title>
@@ -13,51 +12,60 @@
 
 <body>
 
-  <!-- TOP HEADER -->
-  <header class="top-header">
-    <div class="brand">
-      <span class="brand-star">✦</span>
-      <span>TWINKLE</span>
-    </div>
+  <!-- FIXED TOP HEADER -->
+  <div class="top-chrome">
 
-    <div class="header-actions">
-      <button class="header-icon" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.8" cy="10.8" r="6.5"/>
-          <path d="m16 16 5 5"/>
-        </svg>
+    <header class="top-header">
+      <div class="brand">
+        <span class="brand-star">✦</span>
+        <span>TWINKLE</span>
+      </div>
+
+      <div class="header-actions">
+        <button data-theme-toggle aria-label="Switch theme">
+          <span>☾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- FOUR TOP CATEGORIES -->
+    <nav class="section-heading" aria-label="Community navigation">
+
+      <button data-nav="hub" class="active" aria-current="page">
+        Your World
       </button>
 
-      <button data-theme-toggle aria-label="Switch theme">
-        <span>☾</span>
+      <button data-nav="following">
+        Following
       </button>
-    </div>
-  </header>
 
-  <!-- YOUR WORLD -->
-  <main>
+      <button data-nav="connect">
+        Connect
+      </button>
 
+      <button data-nav="explore">
+        Explore
+      </button>
+
+    </nav>
+
+  </div>
+
+  <!-- INDEPENDENT MAIN SCROLL AREA -->
+  <main class="app-main" data-scroll-area>
+
+    <!-- YOUR WORLD -->
     <section data-page="hub" class="page">
 
-      <!-- PROFILE HEADER -->
       <div class="profile-strip">
         <button class="profile-title" data-nav="profile">
           <span class="pawn">♟</span>
           <span>Profile</span>
         </button>
-
-        <button class="message-shortcut"
-          data-nav="messages" aria-label="Messages">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m3 6 9 7 9-7"/>
-          </svg>
-        </button>
       </div>
 
       <div class="header-divider"></div>
 
-      <!-- WELCOME -->
       <div class="welcome">
         <p class="eyebrow">YOUR GLOBAL NETWORK</p>
         <h1>Discover your world.</h1>
@@ -65,27 +73,6 @@
           Ideas, people and opportunities start here.
         </p>
       </div>
-
-      <!-- TOP NAVIGATION -->
-      <nav class="section-heading" aria-label="Explore sections">
-
-        <button class="world-heading active" data-nav="hub">
-          Your World
-        </button>
-
-        <button data-nav="connect">
-          Connect
-        </button>
-
-        <button data-nav="explore">
-          Explore
-        </button>
-
-        <button data-nav="foryou">
-          For you
-        </button>
-
-      </nav>
 
       <!-- COMMUNITY FEED -->
       <div data-feed>
@@ -144,11 +131,36 @@
 
     </section>
 
+    <!-- FOLLOWING -->
+    <section data-page="following" class="page" hidden>
+
+      <p class="eyebrow">YOUR COMMUNITY</p>
+      <h1>Following.</h1>
+
+      <p class="page-description">
+        Stay connected with the people and communities you follow.
+      </p>
+
+      <div class="feature-card">
+        <span>✦</span>
+        <h2>Your Following Feed</h2>
+        <p>
+          Posts from people you follow will appear here.
+        </p>
+        <small>
+          Follow relationships and personalized feed functionality
+          have not yet been connected to a backend.
+        </small>
+      </div>
+
+    </section>
+
     <!-- CONNECT -->
     <section data-page="connect" class="page" hidden>
 
       <p class="eyebrow">MEANINGFUL CONNECTIONS</p>
       <h1>Connect.</h1>
+
       <p class="page-description">
         Discover people who can help you achieve more.
       </p>
@@ -156,7 +168,9 @@
       <div class="feature-card">
         <span>✦</span>
         <h2>TWINKLE MATCH</h2>
-        <p>Find mentors, investors, founders and collaborators.</p>
+        <p>
+          Find mentors, investors, founders and collaborators.
+        </p>
         <small>Connection discovery is coming next.</small>
       </div>
 
@@ -167,6 +181,7 @@
 
       <p class="eyebrow">DISCOVER MORE</p>
       <h1>Explore.</h1>
+
       <p class="page-description">
         Discover knowledge, opportunities and new ideas.
       </p>
@@ -188,19 +203,60 @@
 
     </section>
 
-    <!-- FOR YOU -->
-    <section data-page="foryou" class="page" hidden>
+    <!-- TWINKLE AI -->
+    <section data-page="ai" class="page" hidden>
 
-      <p class="eyebrow">MADE FOR YOUR DISCOVERY</p>
-      <h1>For you.</h1>
+      <p class="eyebrow">YOUR INTELLIGENT COMPANION</p>
+      <h1>TWINKLE AI.</h1>
+
       <p class="page-description">
-        Ideas, conversations and opportunities worth discovering.
+        A smarter way to discover ideas, learn and explore possibilities.
       </p>
 
       <div class="feature-card">
         <span>✦</span>
-        <h2>Your discovery feed</h2>
-        <p>Personalized recommendations will appear here.</p>
+        <h2>Meet TWINKLE AI</h2>
+        <p>
+          Your AI experience will live here.
+        </p>
+        <small>
+          AI assistant integration has not yet been connected.
+        </small>
+      </div>
+
+    </section>
+
+    <!-- SEARCH -->
+    <section data-page="search" class="page" hidden>
+
+      <p class="eyebrow">DISCOVER YOUR WORLD</p>
+      <h1>Search.</h1>
+
+      <p class="page-description">
+        Find people, conversations and opportunities across TWINKLE.
+      </p>
+
+      <div class="search-container">
+        <input
+          type="search"
+          data-search-input
+          placeholder="Search TWINKLE..."
+          aria-label="Search TWINKLE"
+        >
+        <button data-search-submit aria-label="Submit search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.5"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="feature-card">
+        <h2>Discover</h2>
+        <p>
+          Search functionality will be connected to the TWINKLE
+          search system when the backend is available.
+        </p>
       </div>
 
     </section>
@@ -209,8 +265,11 @@
     <section data-page="create" class="page create-page" hidden>
 
       <div class="create-header">
-        <button data-cancel-create class="cancel-create">✕</button>
+        <button data-cancel-create class="cancel-create"
+          aria-label="Cancel post">✕</button>
+
         <h1>Create</h1>
+
         <button data-publish class="publish-button" disabled>
           Publish
         </button>
@@ -218,6 +277,7 @@
 
       <div class="create-author">
         <div class="avatar">✦</div>
+
         <div>
           <strong>Your TWINKLE space</strong>
           <p>Share something wonderful.</p>
@@ -234,6 +294,7 @@
 
       <div data-media-preview class="media-preview" hidden>
         <div data-preview-content></div>
+
         <button data-remove-media class="remove-media">
           ✕ Remove attachment
         </button>
@@ -271,9 +332,15 @@
         </div>
       </div>
 
-      <input type="file" data-image-input class="file-input" accept="image/*">
-      <input type="file" data-camera-input class="file-input" accept="image/*" capture="environment">
-      <input type="file" data-video-input class="file-input" accept="video/*">
+      <input type="file" data-image-input
+        class="file-input" accept="image/*">
+
+      <input type="file" data-camera-input
+        class="file-input" accept="image/*"
+        capture="environment">
+
+      <input type="file" data-video-input
+        class="file-input" accept="video/*">
 
       <p class="create-note">
         Your ideas deserve a place to shine. ✨
@@ -283,6 +350,7 @@
 
     <!-- NOTIFICATIONS -->
     <section data-page="notifications" class="page" hidden>
+
       <div class="screen-header">
         <h1>Notifications</h1>
       </div>
@@ -292,10 +360,12 @@
         <h2>You're all caught up!</h2>
         <p>Your notifications will appear here.</p>
       </div>
+
     </section>
 
     <!-- MESSAGES -->
     <section data-page="messages" class="page" hidden>
+
       <div class="screen-header">
         <h1>Messages</h1>
       </div>
@@ -305,6 +375,7 @@
         <h2>Your conversations</h2>
         <p>Your private conversations will appear here.</p>
       </div>
+
     </section>
 
     <!-- PROFILE -->
@@ -314,7 +385,9 @@
       <h1>Your Profile.</h1>
 
       <div class="profile-card">
+
         <div class="profile-avatar">✦</div>
+
         <h2>Welcome to TWINKLE</h2>
         <p>Your story begins here.</p>
 
@@ -323,40 +396,78 @@
           <span>0 Followers</span>
           <span>0 Following</span>
         </div>
+
       </div>
 
     </section>
 
   </main>
 
-  <!-- FOUR EQUAL-SIZE BOTTOM BUTTONS -->
+  <!-- FLOATING CREATE BUTTON -->
+  <button class="floating-create" data-nav="create"
+    aria-label="Create a post" title="Create a post">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+
+  </button>
+
+  <!-- EXACTLY FIVE BOTTOM NAVIGATION ICONS -->
   <nav class="bottom-nav" aria-label="Main navigation">
 
-    <button data-nav="hub" class="active"
-      aria-label="Home" aria-current="page">
+    <!-- TWINKLE AI -->
+    <button data-nav="ai" aria-label="TWINKLE AI"
+      title="TWINKLE AI">
+
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 10.5 12 3l9 7.5V21H3z"/>
-        <path d="M9 21v-7h6v7"/>
+        <path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
       </svg>
+
     </button>
 
-    <button data-nav="create" aria-label="Create">
+    <!-- SEARCH -->
+    <button data-nav="search" aria-label="Search"
+      title="Search">
+
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 4v16M4 12h16"/>
+        <circle cx="10.8" cy="10.8" r="6.5"/>
+        <path d="m16 16 5 5"/>
       </svg>
+
     </button>
 
-    <button data-nav="notifications" aria-label="Notifications">
+    <!-- MESSAGES -->
+    <button data-nav="messages" aria-label="Messages"
+      title="Messages">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <path d="m4 6 8 7 8-7"/>
+      </svg>
+
+    </button>
+
+    <!-- NOTIFICATIONS -->
+    <button data-nav="notifications"
+      aria-label="Notifications" title="Notifications">
+
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
         <path d="M10 21h4"/>
       </svg>
+
     </button>
 
-    <button data-nav="foryou" aria-label="Discover">
+    <!-- PROFILE -->
+    <button data-nav="profile" aria-label="Profile"
+      title="Profile">
+
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
       </svg>
+
     </button>
 
   </nav>
