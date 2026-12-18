@@ -1,3 +1,4 @@
+
 /* =========================================
    TWINKLE ✨ APPLICATION ENGINE
    PERSISTENT SOCIAL FEED
@@ -81,7 +82,6 @@ const Twinkle = {
       );
 
       const store = transaction.objectStore("posts");
-
       const request = store.getAll();
 
       request.onsuccess = () => {
@@ -108,9 +108,7 @@ const Twinkle = {
       transaction.objectStore("posts").put(post);
 
       transaction.oncomplete = () => resolve(true);
-
       transaction.onerror = () => reject(transaction.error);
-
       transaction.onabort = () => reject(transaction.error);
 
     });
@@ -129,7 +127,6 @@ const Twinkle = {
       transaction.objectStore("posts").delete(id);
 
       transaction.oncomplete = () => resolve(true);
-
       transaction.onerror = () => reject(transaction.error);
 
     });
@@ -144,7 +141,9 @@ const Twinkle = {
 
     this.posts = await this.getAllPosts();
 
-    this.posts.sort((a, b) => b.createdAt - a.createdAt);
+    this.posts.sort(
+      (a, b) => b.createdAt - a.createdAt
+    );
 
     this.renderPosts();
 
@@ -159,9 +158,13 @@ const Twinkle = {
     document.documentElement.dataset.theme = theme;
 
     try {
+
       localStorage.setItem("twinkle-theme", theme);
+
     } catch (error) {
+
       console.warn("Theme preference unavailable.");
+
     }
 
     document.querySelectorAll("[data-theme-toggle]")
@@ -170,7 +173,10 @@ const Twinkle = {
         const icon = button.querySelector("span");
 
         if (icon) {
-          icon.textContent = theme === "dark" ? "☾" : "✨";
+
+          icon.textContent =
+            theme === "dark" ? "☾" : "✨";
+
         }
 
         button.setAttribute(
@@ -203,7 +209,10 @@ const Twinkle = {
 
     if (!this.validPages.includes(page)) return;
 
-    if (page === "create" && this.currentPage !== "create") {
+    if (
+      page === "create" &&
+      this.currentPage !== "create"
+    ) {
 
       this.previousPage = this.currentPage;
 
@@ -216,39 +225,42 @@ const Twinkle = {
     document.querySelectorAll("[data-page]")
       .forEach(section => {
 
-        section.hidden = section.dataset.page !== page;
+        section.hidden =
+          section.dataset.page !== page;
 
       });
 
-    document.querySelectorAll(".section-heading [data-nav]")
-      .forEach(button => {
+    document.querySelectorAll(
+      ".section-heading [data-nav]"
+    ).forEach(button => {
 
-        const active = button.dataset.nav === page;
+      const active = button.dataset.nav === page;
 
-        button.classList.toggle("active", active);
+      button.classList.toggle("active", active);
 
-        if (active) {
-          button.setAttribute("aria-current", "page");
-        } else {
-          button.removeAttribute("aria-current");
-        }
+      if (active) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
 
-      });
+    });
 
-    document.querySelectorAll(".bottom-nav [data-nav]")
-      .forEach(button => {
+    document.querySelectorAll(
+      ".bottom-nav [data-nav]"
+    ).forEach(button => {
 
-        const active = button.dataset.nav === page;
+      const active = button.dataset.nav === page;
 
-        button.classList.toggle("active", active);
+      button.classList.toggle("active", active);
 
-        if (active) {
-          button.setAttribute("aria-current", "page");
-        } else {
-          button.removeAttribute("aria-current");
-        }
+      if (active) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
 
-      });
+    });
 
     document.body.classList.toggle(
       "is-composing",
@@ -257,7 +269,9 @@ const Twinkle = {
 
     document.body.classList.remove("is-nav-hidden");
 
-    const main = document.querySelector("[data-scroll-area]");
+    const main = document.querySelector(
+      "[data-scroll-area]"
+    );
 
     if (main) main.scrollTop = 0;
 
@@ -275,7 +289,9 @@ const Twinkle = {
 
   resetComposer() {
 
-    const textarea = document.querySelector("[data-post-text]");
+    const textarea = document.querySelector(
+      "[data-post-text]"
+    );
 
     if (textarea) textarea.value = "";
 
@@ -284,13 +300,21 @@ const Twinkle = {
 
     this.clearAttachmentPreview();
 
-    const indicator = document.querySelector(".editing-indicator");
+    const indicator = document.querySelector(
+      ".editing-indicator"
+    );
 
-    if (indicator) indicator.classList.remove("visible");
+    if (indicator) {
+      indicator.classList.remove("visible");
+    }
 
-    const publish = document.querySelector("[data-publish]");
+    const publish = document.querySelector(
+      "[data-publish]"
+    );
 
-    if (publish) publish.textContent = "Publish";
+    if (publish) {
+      publish.textContent = "Publish";
+    }
 
     this.updateComposer();
 
@@ -298,9 +322,13 @@ const Twinkle = {
 
   clearAttachmentPreview() {
 
-    const preview = document.querySelector("[data-media-preview]");
+    const preview = document.querySelector(
+      "[data-media-preview]"
+    );
 
-    const content = document.querySelector("[data-preview-content]");
+    const content = document.querySelector(
+      "[data-preview-content]"
+    );
 
     if (preview) preview.hidden = true;
 
@@ -313,13 +341,21 @@ const Twinkle = {
 
   updateComposer() {
 
-    const textarea = document.querySelector("[data-post-text]");
+    const textarea = document.querySelector(
+      "[data-post-text]"
+    );
 
-    const count = document.querySelector("[data-char-count]");
+    const count = document.querySelector(
+      "[data-char-count]"
+    );
 
-    const publish = document.querySelector("[data-publish]");
+    const publish = document.querySelector(
+      "[data-publish]"
+    );
 
-    const text = textarea ? textarea.value.trim() : "";
+    const text = textarea
+      ? textarea.value.trim()
+      : "";
 
     if (count && textarea) {
       count.textContent = textarea.value.length;
@@ -340,8 +376,11 @@ const Twinkle = {
       file.type.startsWith("video/");
 
     if (!valid) {
+
       alert("Please choose an image or video.");
+
       return;
+
     }
 
     this.selectedFile = file;
@@ -354,9 +393,13 @@ const Twinkle = {
 
   showAttachmentPreview(file) {
 
-    const preview = document.querySelector("[data-media-preview]");
+    const preview = document.querySelector(
+      "[data-media-preview]"
+    );
 
-    const content = document.querySelector("[data-preview-content]");
+    const content = document.querySelector(
+      "[data-preview-content]"
+    );
 
     if (!preview || !content) return;
 
@@ -373,10 +416,14 @@ const Twinkle = {
     media.src = url;
 
     if (isVideo) {
+
       media.controls = true;
       media.playsInline = true;
+
     } else {
+
       media.alt = "Post attachment preview";
+
     }
 
     content.append(media);
@@ -401,9 +448,13 @@ const Twinkle = {
 
   async publishPost() {
 
-    const textarea = document.querySelector("[data-post-text]");
+    const textarea = document.querySelector(
+      "[data-post-text]"
+    );
 
-    const text = textarea ? textarea.value.trim() : "";
+    const text = textarea
+      ? textarea.value.trim()
+      : "";
 
     if (!text && !this.selectedFile) return;
 
@@ -427,8 +478,10 @@ const Twinkle = {
       };
 
       if (this.selectedFile) {
+
         post.media = this.selectedFile;
         post.mediaType = this.selectedFile.type;
+
       }
 
     } else {
@@ -475,7 +528,10 @@ const Twinkle = {
 
     } catch (error) {
 
-      console.error("Post could not be saved:", error);
+      console.error(
+        "Post could not be saved:",
+        error
+      );
 
       alert(
         "Your post could not be saved. Please check your browser storage."
@@ -491,7 +547,9 @@ const Twinkle = {
 
   editPost(id) {
 
-    const post = this.posts.find(item => item.id === id);
+    const post = this.posts.find(
+      item => item.id === id
+    );
 
     if (!post) return;
 
@@ -499,17 +557,23 @@ const Twinkle = {
 
     this.selectedFile = null;
 
-    const textarea = document.querySelector("[data-post-text]");
+    const textarea = document.querySelector(
+      "[data-post-text]"
+    );
 
     textarea.value = post.text || "";
 
-    const indicator = document.querySelector(".editing-indicator");
+    const indicator = document.querySelector(
+      ".editing-indicator"
+    );
 
     if (indicator) {
       indicator.classList.add("visible");
     }
 
-    const publish = document.querySelector("[data-publish]");
+    const publish = document.querySelector(
+      "[data-publish]"
+    );
 
     if (publish) {
       publish.textContent = "Save changes";
@@ -561,7 +625,9 @@ const Twinkle = {
 
   async toggleSaved(id) {
 
-    const post = this.posts.find(item => item.id === id);
+    const post = this.posts.find(
+      item => item.id === id
+    );
 
     if (!post) return;
 
@@ -589,7 +655,9 @@ const Twinkle = {
 
   async toggleStar(id) {
 
-    const post = this.posts.find(item => item.id === id);
+    const post = this.posts.find(
+      item => item.id === id
+    );
 
     if (!post) return;
 
@@ -597,7 +665,8 @@ const Twinkle = {
 
     post.starCount = Math.max(
       0,
-      (post.starCount || 0) + (post.starred ? 1 : -1)
+      (post.starCount || 0) +
+      (post.starred ? 1 : -1)
     );
 
     try {
@@ -654,7 +723,9 @@ const Twinkle = {
 
     date.className = "post-date";
 
-    date.textContent = new Date(post.createdAt).toLocaleString();
+    date.textContent = new Date(
+      post.createdAt
+    ).toLocaleString();
 
     if (post.edited) {
 
@@ -674,8 +745,14 @@ const Twinkle = {
     const menuButton = document.createElement("button");
 
     menuButton.className = "post-menu-button";
+
     menuButton.dataset.postMenu = "";
-    menuButton.setAttribute("aria-label", "Post options");
+
+    menuButton.setAttribute(
+      "aria-label",
+      "Post options"
+    );
+
     menuButton.textContent = "⋯";
 
     top.append(author, menuButton);
@@ -728,10 +805,12 @@ const Twinkle = {
 
       const wrapper = document.createElement("div");
 
-      wrapper.className = "post-image published-media";
+      wrapper.className =
+        "post-image published-media";
 
       const isVideo =
-        (post.mediaType || post.media.type).startsWith("video/");
+        (post.mediaType || post.media.type)
+          .startsWith("video/");
 
       const media = document.createElement(
         isVideo ? "video" : "img"
@@ -765,14 +844,21 @@ const Twinkle = {
     const star = document.createElement("button");
 
     star.dataset.starPost = post.id;
-    star.classList.toggle("starred", !!post.starred);
+
+    star.classList.toggle(
+      "starred",
+      !!post.starred
+    );
 
     star.innerHTML = `
       <span class="gold-symbol">💫</span>
       <span>${post.starCount || 0}</span>
     `;
 
-    star.setAttribute("aria-pressed", String(!!post.starred));
+    star.setAttribute(
+      "aria-pressed",
+      String(!!post.starred)
+    );
 
     const like = document.createElement("button");
 
@@ -785,11 +871,19 @@ const Twinkle = {
 
     save.dataset.savePost = post.id;
 
-    save.classList.toggle("saved", !!post.saved);
+    save.classList.toggle(
+      "saved",
+      !!post.saved
+    );
 
-    save.textContent = post.saved ? "★ Saved" : "☆ Save";
+    save.textContent = post.saved
+      ? "★ Saved"
+      : "☆ Save";
 
-    save.setAttribute("aria-pressed", String(!!post.saved));
+    save.setAttribute(
+      "aria-pressed",
+      String(!!post.saved)
+    );
 
     actions.append(star, like, save);
 
@@ -823,13 +917,17 @@ const Twinkle = {
 
   renderSavedPosts() {
 
-    const feed = document.querySelector("[data-saved-feed]");
+    const feed = document.querySelector(
+      "[data-saved-feed]"
+    );
 
     if (!feed) return;
 
     feed.replaceChildren();
 
-    const savedPosts = this.posts.filter(post => post.saved);
+    const savedPosts = this.posts.filter(
+      post => post.saved
+    );
 
     savedPosts.forEach(post => {
 
@@ -847,9 +945,13 @@ const Twinkle = {
 
   handleFeedScroll() {
 
-    const main = document.querySelector("[data-scroll-area]");
+    const main = document.querySelector(
+      "[data-scroll-area]"
+    );
 
-    if (!main || this.currentPage === "create") return;
+    if (!main || this.currentPage === "create") {
+      return;
+    }
 
     const current = Math.max(0, main.scrollTop);
 
@@ -859,11 +961,15 @@ const Twinkle = {
 
     if (difference > 0 && current > 15) {
 
-      document.body.classList.add("is-nav-hidden");
+      document.body.classList.add(
+        "is-nav-hidden"
+      );
 
     } else if (difference < 0) {
 
-      document.body.classList.remove("is-nav-hidden");
+      document.body.classList.remove(
+        "is-nav-hidden"
+      );
 
     }
 
@@ -872,7 +978,6 @@ const Twinkle = {
   }
 
 };
-
 
 // =====================================
 // INITIALIZE APPLICATION
@@ -884,7 +989,8 @@ async function initializeTwinkle() {
 
   try {
 
-    theme = localStorage.getItem("twinkle-theme") || "dark";
+    theme =
+      localStorage.getItem("twinkle-theme") || "dark";
 
   } catch (error) {}
 
@@ -898,7 +1004,10 @@ async function initializeTwinkle() {
 
   } catch (error) {
 
-    console.error("TWINKLE database initialization failed:", error);
+    console.error(
+      "TWINKLE database initialization failed:",
+      error
+    );
 
     alert(
       "TWINKLE could not access browser storage. Please check your browser settings."
@@ -909,7 +1018,6 @@ async function initializeTwinkle() {
   Twinkle.navigate("hub");
 
 }
-
 
 // =====================================
 // GLOBAL CLICK HANDLER
@@ -950,11 +1058,14 @@ document.addEventListener("click", async event => {
 
   if (target.closest("[data-cancel-create]")) {
 
-    const destination = Twinkle.previousPage || "hub";
+    const destination =
+      Twinkle.previousPage || "hub";
 
     Twinkle.resetComposer();
 
-    Twinkle.navigate(destination === "create" ? "hub" : destination);
+    Twinkle.navigate(
+      destination === "create" ? "hub" : destination
+    );
 
     return;
 
@@ -974,7 +1085,9 @@ document.addEventListener("click", async event => {
 
   if (target.closest("[data-pick-image]")) {
 
-    document.querySelector("[data-image-input]").click();
+    document.querySelector(
+      "[data-image-input]"
+    ).click();
 
     return;
 
@@ -982,7 +1095,9 @@ document.addEventListener("click", async event => {
 
   if (target.closest("[data-pick-camera]")) {
 
-    document.querySelector("[data-camera-input]").click();
+    document.querySelector(
+      "[data-camera-input]"
+    ).click();
 
     return;
 
@@ -990,7 +1105,9 @@ document.addEventListener("click", async event => {
 
   if (target.closest("[data-pick-video]")) {
 
-    document.querySelector("[data-video-input]").click();
+    document.querySelector(
+      "[data-video-input]"
+    ).click();
 
     return;
 
@@ -1000,15 +1117,21 @@ document.addEventListener("click", async event => {
 
   if (target.closest("[data-add-emoji]")) {
 
-    const textarea = document.querySelector("[data-post-text]");
+    const textarea = document.querySelector(
+      "[data-post-text]"
+    );
 
     if (!textarea) return;
 
     const start = textarea.selectionStart;
-
     const end = textarea.selectionEnd;
 
-    textarea.setRangeText(" ✨ ", start, end, "end");
+    textarea.setRangeText(
+      " ✨ ",
+      start,
+      end,
+      "end"
+    );
 
     textarea.focus();
 
@@ -1030,12 +1153,15 @@ document.addEventListener("click", async event => {
 
   // POST MENU
 
-  const menuButton = target.closest("[data-post-menu]");
+  const menuButton = target.closest(
+    "[data-post-menu]"
+  );
 
   if (menuButton) {
 
-    const menu = menuButton.closest(".post-card")
-      .querySelector(".post-menu");
+    const menu = menuButton.closest(
+      ".post-card"
+    ).querySelector(".post-menu");
 
     menu.hidden = !menu.hidden;
 
@@ -1045,11 +1171,15 @@ document.addEventListener("click", async event => {
 
   // EDIT
 
-  const editButton = target.closest("[data-edit-post]");
+  const editButton = target.closest(
+    "[data-edit-post]"
+  );
 
   if (editButton) {
 
-    Twinkle.editPost(editButton.dataset.editPost);
+    Twinkle.editPost(
+      editButton.dataset.editPost
+    );
 
     return;
 
@@ -1057,11 +1187,15 @@ document.addEventListener("click", async event => {
 
   // DELETE
 
-  const deleteButton = target.closest("[data-delete-post]");
+  const deleteButton = target.closest(
+    "[data-delete-post]"
+  );
 
   if (deleteButton) {
 
-    await Twinkle.deletePost(deleteButton.dataset.deletePost);
+    await Twinkle.deletePost(
+      deleteButton.dataset.deletePost
+    );
 
     return;
 
@@ -1069,11 +1203,15 @@ document.addEventListener("click", async event => {
 
   // SAVE
 
-  const saveButton = target.closest("[data-save-post]");
+  const saveButton = target.closest(
+    "[data-save-post]"
+  );
 
   if (saveButton) {
 
-    await Twinkle.toggleSaved(saveButton.dataset.savePost);
+    await Twinkle.toggleSaved(
+      saveButton.dataset.savePost
+    );
 
     return;
 
@@ -1081,18 +1219,21 @@ document.addEventListener("click", async event => {
 
   // STAR
 
-  const starButton = target.closest("[data-star-post]");
+  const starButton = target.closest(
+    "[data-star-post]"
+  );
 
   if (starButton) {
 
-    await Twinkle.toggleStar(starButton.dataset.starPost);
+    await Twinkle.toggleStar(
+      starButton.dataset.starPost
+    );
 
     return;
 
   }
 
 });
-
 
 // =====================================
 // TEXT INPUT
@@ -1108,7 +1249,6 @@ document.addEventListener("input", event => {
 
 });
 
-
 // =====================================
 // FILE INPUT
 // =====================================
@@ -1123,18 +1263,23 @@ document.addEventListener("change", event => {
 
     const file = event.target.files?.[0];
 
-    if (file) Twinkle.attachFile(file);
+    if (file) {
+
+      Twinkle.attachFile(file);
+
+    }
 
   }
 
 });
 
-
 // =====================================
 // SCROLL
 // =====================================
 
-const mainScroll = document.querySelector("[data-scroll-area]");
+const mainScroll = document.querySelector(
+  "[data-scroll-area]"
+);
 
 if (mainScroll) {
 
@@ -1145,7 +1290,6 @@ if (mainScroll) {
   );
 
 }
-
 
 // =====================================
 // START
