@@ -1289,3 +1289,218 @@ body.is-nav-hidden .floating-create {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   TWINKLE — FULL SCREEN POST COMPOSER
+========================================= */
+
+body.is-composing .top-chrome,
+body.is-composing .bottom-nav,
+body.is-composing .floating-create {
+  display: none !important;
+}
+
+body.is-composing .app-main {
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 980px;
+}
+
+body.is-composing .create-page {
+  min-height: 100%;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+.create-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  background: var(--shell);
+
+  padding: 10px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.create-header h1 {
+  font-size: 23px;
+}
+
+.create-page textarea {
+  min-height: 45vh;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 20px 4px;
+  font-size: 19px;
+  resize: none;
+}
+
+.create-page textarea:focus {
+  outline: none;
+}
+
+.create-author {
+  border: none;
+  background: transparent;
+  padding-left: 0;
+}
+
+.create-tools {
+  margin-top: 15px;
+}
+
+.publish-button {
+  min-width: 95px;
+}
+
+.publish-button:disabled {
+  opacity: .35;
+}
+
+/* EDITING INDICATOR */
+
+.editing-indicator {
+  display: none;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  background: var(--surface2);
+  border-radius: 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.editing-indicator.visible {
+  display: block;
+}
+
+/* =========================================
+   POST MENU
+========================================= */
+
+.post-card {
+  position: relative;
+}
+
+.post-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-menu-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.post-menu-button:hover {
+  background: var(--surface2);
+}
+
+.post-menu {
+  position: absolute;
+  z-index: 30;
+  right: 18px;
+  top: 72px;
+
+  width: 175px;
+  padding: 8px;
+
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: var(--shadow);
+}
+
+.post-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+}
+
+.post-menu button:hover {
+  background: var(--surface);
+}
+
+.post-menu button.delete-post {
+  color: #FF7373;
+}
+
+/* =========================================
+   POST METADATA
+========================================= */
+
+.post-date {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.edited-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+/* =========================================
+   SAVED POSTS
+========================================= */
+
+.saved-posts-link {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 14px;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+[data-saved-empty] {
+  text-align: center;
+}
+
+[data-saved-feed]:empty + [data-saved-empty] {
+  display: block;
+}
+
+[data-saved-feed]:not(:empty) + [data-saved-empty] {
+  display: none;
+}
+
+/* =========================================
+   RESPONSIVE COMPOSER
+========================================= */
+
+@media (max-width: 500px) {
+
+  body.is-composing .app-main {
+    max-width: 100%;
+  }
+
+  body.is-composing .create-page {
+    padding: 15px;
+    padding-bottom: 30px;
+  }
+
+  .create-page textarea {
+    min-height: 40vh;
+    font-size: 18px;
+  }
+
+}
