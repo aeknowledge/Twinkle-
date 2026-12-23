@@ -127,3 +127,37 @@ body.is-detail .post-detail-page{padding-top:8px}
 @media(max-width:500px){:root{--header-height:67px;--category-height:51px;--top-space:118px;--bottom-space:calc(60px + env(safe-area-inset-bottom))}.top-header{padding:10px 19px}.brand{font-size:26px;gap:9px}.header-actions button{width:40px;height:40px}.section-heading{gap:24px;justify-content:flex-start;padding:0 20px}.section-heading button{font-size:17px}.page{padding:0 20px 30px}.post-card{padding:18px;border-radius:22px}.avatar{width:55px;height:55px;font-size:27px}.post-content{font-size:16px;padding:23px 0}.post-image{min-height:205px;border-radius:18px;gap:12px}.post-star{font-size:45px}.post-image strong{font-size:15px;letter-spacing:1.2px}.post-image small{font-size:14px}.post-actions{gap:2px}.post-actions button{font-size:12px;gap:4px}.post-actions button span:first-child{font-size:18px}.feature-card{padding:22px}.bottom-nav{padding-left:9px;padding-right:9px}.floating-create{right:16px}.create-page textarea{min-height:40vh}.create-tool{min-height:120px}}
 @media(max-width:350px){.section-heading{gap:19px}.section-heading button{font-size:15px}.bottom-nav{padding-left:4px;padding-right:4px}.bottom-nav button svg{width:21px;height:21px}.page{padding-left:15px;padding-right:15px}.post-actions button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* TWINKLE premium section navigation */
+
+.page {
+  animation: none;
+  will-change: transform, opacity;
+}
+
+.section-back {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 8px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 27px;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.section-back:active {
+  transform: scale(.92);
+  background: var(--surface2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none !important;
+  }
+}
