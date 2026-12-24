@@ -117,28 +117,37 @@ const Twinkle = {
     );
   },
 
-  // AUTOMATIC BACK BUTTON
 
-  ensureBackButton(page) {
-    if (
-      ["create", "post-detail"].includes(page.dataset.page)
-    ) return;
+// AUTOMATIC BACK BUTTON
 
-    let button = page.querySelector("[data-section-back]");
+ensureBackButton(page) {
+  const pageName = page.dataset.page;
 
-    if (!button) {
-      button = document.createElement("button");
+  // Never show a back button on the four main navigation pages.
+  if (["hub", "following", "connect", "explore"].includes(pageName)) {
+    page.querySelector("[data-section-back]")?.remove();
+    return;
+  }
 
-      button.type = "button";
-      button.dataset.sectionBack = "";
-      button.dataset.back = "";
-      button.className = "section-back";
-      button.setAttribute("aria-label", "Go back");
-      button.textContent = "←";
+  // Create and Post Detail manage their own navigation.
+  if (["create", "post-detail"].includes(pageName)) return;
 
-      page.prepend(button);
-    }
-  },
+  let button = page.querySelector("[data-section-back]");
+
+  if (!button) {
+    button = document.createElement("button");
+
+    button.type = "button";
+    button.dataset.sectionBack = "";
+    button.dataset.back = "";
+    button.className = "section-back";
+    button.setAttribute("aria-label", "Go back");
+    button.textContent = "←";
+
+    page.prepend(button);
+  }
+},
+
 
   // PAGE NAVIGATION
 
