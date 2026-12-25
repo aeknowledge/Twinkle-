@@ -1,4 +1,3 @@
-
 /* TWINKLE application engine — updated local-first version */
 
 const Twinkle = {
@@ -73,6 +72,7 @@ const Twinkle = {
 
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
     });
   },
 
@@ -117,37 +117,35 @@ const Twinkle = {
     );
   },
 
+  // AUTOMATIC BACK BUTTON
 
-// AUTOMATIC BACK BUTTON
+  ensureBackButton(page) {
+    const pageName = page.dataset.page;
 
-ensureBackButton(page) {
-  const pageName = page.dataset.page;
+    // Never show a back button on the four main navigation pages.
+    if (["hub", "following", "connect", "explore"].includes(pageName)) {
+      page.querySelector("[data-section-back]")?.remove();
+      return;
+    }
 
-  // Never show a back button on the four main navigation pages.
-  if (["hub", "following", "connect", "explore"].includes(pageName)) {
-    page.querySelector("[data-section-back]")?.remove();
-    return;
-  }
+    // Create and Post Detail manage their own navigation.
+    if (["create", "post-detail"].includes(pageName)) return;
 
-  // Create and Post Detail manage their own navigation.
-  if (["create", "post-detail"].includes(pageName)) return;
+    let button = page.querySelector("[data-section-back]");
 
-  let button = page.querySelector("[data-section-back]");
+    if (!button) {
+      button = document.createElement("button");
 
-  if (!button) {
-    button = document.createElement("button");
+      button.type = "button";
+      button.dataset.sectionBack = "";
+      button.dataset.back = "";
+      button.className = "section-back";
+      button.setAttribute("aria-label", "Go back");
+      button.textContent = "←";
 
-    button.type = "button";
-    button.dataset.sectionBack = "";
-    button.dataset.back = "";
-    button.className = "section-back";
-    button.setAttribute("aria-label", "Go back");
-    button.textContent = "←";
-
-    page.prepend(button);
-  }
-},
-
+      page.prepend(button);
+    }
+  },
 
   // PAGE NAVIGATION
 
@@ -1031,6 +1029,23 @@ ensureBackButton(page) {
     }
 
     this.lastScrollTop = current;
+  },
+
+  // STAR FUNCTIONALITY (exactly as requested)
+  async toggleStar(id) {
+    const p = this.posts.find(x => x.id === id);
+
+    if (!p) return;
+
+    const starred = !p.starred;
+
+    await this.updatePost(id, {
+      starred,
+      starCount: Math.max(
+        0,
+        (p.starCount || 0) + (starred ? 1 : -1)
+      )
+    });
   }
 };
 
