@@ -1143,19 +1143,21 @@ a,
 
 
 
+
 /* =========================================================
-   26. TWINKLE POST NAVIGATION — REFERENCE LAYOUT
+   26. TWINKLE POST NAVIGATION — FINAL REFERENCE LAYOUT
    ========================================================= */
 
 .post-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(4, 44px);
+  grid-template-columns: minmax(0, 1fr) repeat(4, 32px);
   align-items: center;
+  justify-content: space-between;
 
   width: 100%;
   min-height: 68px;
-  column-gap: clamp(10px, 5vw, 60px);
 
+  column-gap: 8px;
   margin-top: 14px;
   padding: 8px 0;
 
@@ -1163,7 +1165,7 @@ a,
   border: 0;
 }
 
-/* STAR — LEFT SIDE */
+/* ---------- STAR — FAR LEFT ---------- */
 
 .post-actions > button:first-child {
   display: inline-flex;
@@ -1172,11 +1174,15 @@ a,
   justify-content: flex-start;
 
   gap: 12px;
+
   min-width: 0;
-  min-height: 48px;
+  min-height: 44px;
+
   padding: 4px 0;
 
   border: 0;
+  border-radius: 0;
+
   background: transparent;
   color: var(--text);
 
@@ -1187,6 +1193,7 @@ a,
 
 .post-actions .star-icon {
   display: inline-block;
+
   font-size: 42px;
   line-height: 1;
 
@@ -1197,13 +1204,15 @@ a,
 
 .post-actions .star-count {
   color: var(--text-secondary);
+
   font-size: 28px;
   font-weight: 400;
   line-height: 1;
+
   font-variant-numeric: tabular-nums;
 }
 
-/* OTHER FOUR ICONS — RIGHT SIDE */
+/* ---------- FOUR ACTIONS — GROUPED FAR RIGHT ---------- */
 
 .post-actions > button:not(:first-child) {
   display: flex;
@@ -1211,13 +1220,16 @@ a,
   justify-content: center;
   justify-self: center;
 
-  width: 44px;
-  height: 48px;
-  min-width: 44px;
+  width: 32px;
+  height: 40px;
+
+  min-width: 32px;
+  min-height: 40px;
+
   padding: 0;
 
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
 
   background: transparent;
   color: var(--text);
@@ -1227,23 +1239,32 @@ a,
     opacity 180ms ease;
 }
 
-.post-actions > button:not(:first-child):active {
-  transform: scale(.88);
-}
+/* EXACT ICON SIZE: 24 × 24 PIXELS */
 
-.post-actions > button svg {
+.post-actions > button:not(:first-child) svg {
   display: block;
-  width: 42px;
-  height: 42px;
+
+  width: 24px;
+  height: 24px;
+
+  min-width: 24px;
+  min-height: 24px;
 
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* SMOOTH STAR ANIMATION */
+/* BUTTON PRESS */
+
+.post-actions > button:not(:first-child):active {
+  transform: scale(.90);
+}
+
+/* ---------- STAR ANIMATION ---------- */
 
 @keyframes twinkleStarPop {
   0% {
@@ -1279,27 +1300,112 @@ a,
   animation: twinkleCountChange 250ms ease;
 }
 
-/* ---------- 27. MOBILE POST NAVIGATION ---------- */
+/* =========================================================
+   27. POST THREE-DOT MENU
+   ========================================================= */
+
+/* Post menu positioning */
+
+.post-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  width: 100%;
+}
+
+.post-author {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Three dots only — no circular background */
+
+.post-menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 32px;
+
+  width: 32px;
+  height: 32px;
+
+  margin-left: auto;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 26px;
+  line-height: 1;
+
+  box-shadow: none;
+}
+
+.post-menu-button:hover,
+.post-menu-button:active {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Edit and delete options */
+
+.post-card {
+  position: relative;
+}
+
+.post-menu {
+  position: absolute;
+  z-index: 50;
+
+  top: 48px;
+  right: 0;
+
+  min-width: 150px;
+  padding: 6px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.post-menu[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   28. RESPONSIVE POST NAVIGATION
+   ========================================================= */
 
 @media (max-width: 480px) {
+
   .post-actions {
-    grid-template-columns: minmax(0, 1fr) repeat(4, 40px);
-    column-gap: clamp(8px, 4vw, 22px);
+    grid-template-columns: minmax(0, 1fr) repeat(4, 32px);
+
+    column-gap: 6px;
 
     min-height: 62px;
+
     margin-top: 12px;
     padding: 6px 0;
   }
 
   .post-actions > button:not(:first-child) {
-    width: 40px;
-    min-width: 40px;
-    height: 44px;
+    width: 32px;
+    min-width: 32px;
+    height: 40px;
   }
 
-  .post-actions > button svg {
-    width: 38px;
-    height: 38px;
+  .post-actions > button:not(:first-child) svg {
+    width: 24px;
+    height: 24px;
   }
 
   .post-actions .star-icon {
@@ -1311,26 +1417,28 @@ a,
   }
 }
 
-/* ---------- 28. VERY SMALL MOBILE SCREENS ---------- */
+/* ---------- VERY SMALL MOBILE SCREENS ---------- */
 
 @media (max-width: 360px) {
+
   .post-actions {
-    grid-template-columns: minmax(0, 1fr) repeat(4, 34px);
-    column-gap: 6px;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 30px);
+    column-gap: 4px;
   }
 
   .post-actions > button:not(:first-child) {
-    width: 34px;
-    min-width: 34px;
+    width: 30px;
+    min-width: 30px;
   }
 
-  .post-actions > button svg {
-    width: 32px;
-    height: 32px;
+  .post-actions > button:not(:first-child) svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
-/* ---------- END OF POST NAVIGATION ---------- */
+/* ---------- END OF TWINKLE POST NAVIGATION ---------- */
+
 
 /* =========================================================
    TWINKLE — PRECISE POST NAVIGATION ADJUSTMENTS
