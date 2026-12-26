@@ -794,8 +794,6 @@ const Twinkle = {
     this.renderSavedPosts();
   },
 
-  // STAR — WITH SMOOTH ANIMATION
-
   async toggleStar(id) {
     const p = this.posts.find(x => x.id === id);
 
@@ -810,26 +808,6 @@ const Twinkle = {
         (p.starCount || 0) + (starred ? 1 : -1)
       )
     });
-
-    // Animate only the star that was tapped.
-
-    const card = [...document.querySelectorAll(".post-card")]
-      .find(el => el.dataset.postId === id);
-
-    const starIcon = card?.querySelector(".star-icon");
-    const counter = card?.querySelector(".star-count");
-
-    if (starIcon) {
-      starIcon.classList.remove("star-pop");
-      void starIcon.offsetWidth;
-      starIcon.classList.add("star-pop");
-    }
-
-    if (counter) {
-      counter.classList.remove("count-pop");
-      void counter.offsetWidth;
-      counter.classList.add("count-pop");
-    }
   },
 
   async toggleLike(id) {
@@ -1018,18 +996,24 @@ const Twinkle = {
     author.append(avatar, details);
     top.append(author);
 
+    // THREE-DOT POST MENU — RIGHT SIDE
+
     if (!detail) {
       const menuBtn = document.createElement("button");
 
+      menuBtn.type = "button";
       menuBtn.className = "post-menu-button";
       menuBtn.dataset.postMenu = "";
       menuBtn.setAttribute("aria-label", "Post options");
+      menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.textContent = "⋯";
 
       top.append(menuBtn);
     }
 
     card.append(top);
+
+    // EDIT AND DELETE MENU
 
     if (!detail) {
       const menu = document.createElement("div");
@@ -1050,6 +1034,8 @@ const Twinkle = {
       card.append(menu);
     }
 
+    // POST TEXT
+
     if (post.text) {
       const content = document.createElement("div");
       content.className = "post-content";
@@ -1060,6 +1046,8 @@ const Twinkle = {
       content.append(para);
       card.append(content);
     }
+
+    // POST MEDIA
 
     if (post.media) {
       const wrap = document.createElement("div");
@@ -1091,7 +1079,7 @@ const Twinkle = {
     const actions = document.createElement("div");
     actions.className = "post-actions";
 
-    // STAR
+    // STAR — LEFT SIDE
 
     const star = document.createElement("button");
 
@@ -1109,7 +1097,6 @@ const Twinkle = {
     starIcon.textContent = post.starred ? "💫" : "⭐️";
 
     const starCount = document.createElement("span");
-    starCount.className = "star-count";
     starCount.textContent = post.starCount || 0;
 
     star.append(starIcon, starCount);
@@ -1121,7 +1108,7 @@ const Twinkle = {
 
     actions.append(star);
 
-    // COMMENT
+    // COMMENT — 24 × 24
 
     const comment = document.createElement("button");
 
@@ -1136,7 +1123,7 @@ const Twinkle = {
 
     actions.append(comment);
 
-    // REPOST
+    // REPOST — 24 × 24
 
     const repost = document.createElement("button");
 
@@ -1155,7 +1142,7 @@ const Twinkle = {
 
     actions.append(repost);
 
-    // BOOKMARK
+    // BOOKMARK — 24 × 24
 
     const save = document.createElement("button");
 
@@ -1178,7 +1165,7 @@ const Twinkle = {
 
     actions.append(save);
 
-    // SHARE
+    // SHARE — 24 × 24
 
     const share = document.createElement("button");
 
@@ -1195,6 +1182,8 @@ const Twinkle = {
     actions.append(share);
 
     card.append(actions);
+
+    // OPEN POST
 
     if (!detail) {
       card.addEventListener("click", e => {
@@ -1396,7 +1385,15 @@ document.addEventListener("click", async event => {
       .closest(".post-card")
       .querySelector(".post-menu");
 
+    if (!menu) return;
+
     menu.hidden = !menu.hidden;
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      String(!menu.hidden)
+    );
+
     return;
   }
 
