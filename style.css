@@ -1,4 +1,3 @@
-
 /* =========================================================
    TWINKLE — COMPLETE STYLE.CSS
    Full-screen layout, responsive design and smooth UI
@@ -1141,11 +1140,9 @@ a,
   }
 }
 
-
-
-
 /* =========================================================
-   26. TWINKLE POST NAVIGATION — FINAL REFERENCE LAYOUT
+   26. TWINKLE — POST NAVIGATION POSITION
+   STAR LEFT | FOUR ICONS RIGHT
    ========================================================= */
 
 .post-actions {
@@ -1187,6 +1184,7 @@ a,
   display: inline-block;
   font-size: 42px;
   line-height: 1;
+
   transform-origin: center;
 }
 
@@ -1198,12 +1196,13 @@ a,
   font-variant-numeric: tabular-nums;
 }
 
-/* FOUR NAVIGATION BUTTONS — FAR RIGHT */
+/* FOUR NAVIGATION BUTTONS — RIGHT */
 
 .post-actions > button:not(.star-action) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   flex: 0 0 44px;
 
   width: 44px;
@@ -1224,14 +1223,19 @@ a,
   transform: scale(.88);
 }
 
+/* ICONS — EXACTLY 24 × 24 PIXELS */
+
 .post-actions > button:not(.star-action) svg {
   display: block;
-  width: 42px;
-  height: 42px;
+
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
 
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1273,7 +1277,7 @@ a,
   animation: twinkleCountChange 250ms ease;
 }
 
-/* MOBILE */
+/* MOBILE POST NAVIGATION */
 
 @media (max-width: 480px) {
   .post-actions {
@@ -1290,8 +1294,10 @@ a,
   }
 
   .post-actions > button:not(.star-action) svg {
-    width: 38px;
-    height: 38px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .post-actions .star-icon {
@@ -1303,6 +1309,8 @@ a,
   }
 }
 
+/* VERY SMALL MOBILE SCREENS */
+
 @media (max-width: 360px) {
   .post-actions > button:not(.star-action) {
     flex-basis: 34px;
@@ -1311,9 +1319,71 @@ a,
   }
 
   .post-actions > button:not(.star-action) svg {
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
   }
 }
 
-/* END POST NAVIGATION POSITION */
+/* =========================================================
+   27. POST MENU — THREE DOTS
+   ========================================================= */
+
+.post-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.post-author {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+
+  margin-left: auto;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 26px;
+  line-height: 1;
+
+  box-shadow: none;
+}
+
+/* EDIT AND DELETE MENU */
+
+.post-menu {
+  position: absolute;
+  z-index: 50;
+  top: 48px;
+  right: 0;
+
+  min-width: 150px;
+  padding: 6px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.post-menu[hidden] {
+  display: none !important;
+}
