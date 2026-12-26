@@ -1146,14 +1146,15 @@ a,
    26. TWINKLE POST NAVIGATION — REFERENCE DESIGN
    ========================================================= */
 
+
 .post-actions {
   display: grid;
-  grid-template-columns: auto 1fr repeat(4, 44px);
+  grid-template-columns: auto repeat(4, 44px);
+  justify-content: space-between;
   align-items: center;
 
   width: 100%;
   min-height: 68px;
-
   gap: 18px;
   margin-top: 14px;
   padding: 8px 0;
@@ -1162,292 +1163,27 @@ a,
   border: 0;
 }
 
-/* Reset action button appearance. */
-
-.post-actions button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 44px;
-  min-height: 48px;
-
-  padding: 0;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-  color: #ffffff;
-
-  transition:
-    transform 220ms ease,
-    opacity 220ms ease,
-    color 220ms ease;
-}
-
-/* STAR + COUNTER — FAR LEFT */
-
-.post-actions button[data-demo-star],
-.post-actions button.star-action {
-  grid-column: 1;
-  justify-self: start;
-
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-
-  gap: 13px;
-
-  min-width: 0;
-  min-height: 56px;
-
-  padding: 0;
-
-  white-space: nowrap;
-}
-
-/* Star symbol. */
-
-.post-actions button[data-demo-star] .star-icon,
-.post-actions button.star-action .star-icon,
-.post-actions button[data-demo-star] span:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 48px;
-  height: 48px;
-
-  font-size: 39px;
-  line-height: 1;
-
-  transform-origin: center;
-
-  filter: drop-shadow(0 1px 3px rgba(255, 190, 50, .28));
-
-  transition:
-    transform 320ms cubic-bezier(.22, 1, .36, 1),
-    filter 250ms ease;
-}
-
-/* Counter. */
-
-.post-actions button[data-demo-star] span:last-child {
-  color: #a7a7ad;
-
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-
-  font-variant-numeric: tabular-nums;
-}
-
-/* FOUR ACTION BUTTONS — GROUPED AT THE FAR RIGHT */
-
-.post-actions button[data-demo-comment] {
-  grid-column: 3;
-}
-
-.post-actions button[data-demo-repost] {
-  grid-column: 4;
-}
-
-.post-actions button[data-demo-save] {
-  grid-column: 5;
-}
-
-.post-actions button[data-demo-share] {
-  grid-column: 6;
-}
-
-.post-actions button[data-demo-comment],
-.post-actions button[data-demo-repost],
-.post-actions button[data-demo-save],
-.post-actions button[data-demo-share] {
-  width: 44px;
-  height: 48px;
-
-  min-width: 44px;
-
-  justify-self: center;
-
-  padding: 0;
-
-  background: transparent;
-  color: #ffffff;
-}
-
-/* SVG outline icons. */
-
-.post-actions button svg {
-  display: block;
-
-  width: 38px;
-  height: 38px;
-
-  fill: none;
-  stroke: currentColor;
-
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-
-  overflow: visible;
-
-  transition:
-    transform 220ms ease,
-    stroke 220ms ease,
-    opacity 220ms ease;
-}
-
-/* Hide right-side text labels. */
-
-.post-actions button[data-demo-comment] span,
-.post-actions button[data-demo-repost] span,
-.post-actions button[data-demo-save] span,
-.post-actions button[data-demo-share] span {
-  display: none;
-}
-
-/* Right-side hover effects. */
-
-.post-actions button[data-demo-comment]:hover,
-.post-actions button[data-demo-repost]:hover,
-.post-actions button[data-demo-save]:hover,
-.post-actions button[data-demo-share]:hover {
-  background: transparent;
-  color: #ffffff;
-}
-
-.post-actions button[data-demo-comment]:hover svg,
-.post-actions button[data-demo-repost]:hover svg,
-.post-actions button[data-demo-save]:hover svg,
-.post-actions button[data-demo-share]:hover svg {
-  transform: scale(1.08);
-}
-
-/* Star tap feedback. */
-
-.post-actions button[data-demo-star]:active,
-.post-actions button.star-action:active {
-  transform: scale(.94);
-}
-
-/* Smooth star activation. */
-
-.post-actions button[data-demo-star].starred .star-icon,
-.post-actions button[data-demo-star].is-active .star-icon,
-.post-actions button.star-action.starred .star-icon,
-.post-actions button.star-action.is-active .star-icon {
-  animation: twinkleStarPop 420ms cubic-bezier(.2, 1.5, .4, 1);
-}
-
-@keyframes twinkleStarPop {
-  0% {
-    transform: scale(1);
-  }
-
-  40% {
-    transform: scale(1.35) rotate(-12deg);
-  }
-
-  70% {
-    transform: scale(.92) rotate(7deg);
-  }
-
-  100% {
-    transform: scale(1) rotate(0);
-  }
-}
-
-/* Active bookmark state. */
-
-.post-actions button[data-demo-save][aria-pressed="true"],
-.post-actions button[data-save-post][aria-pressed="true"] {
-  color: #ffffff;
-}
-
-/* Prevent accidental text selection. */
-
-.post-actions,
-.post-actions button,
-.post-actions svg {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
 /* ---------- 27. MOBILE POST NAVIGATION ---------- */
 
 @media (max-width: 480px) {
-
   .post-actions {
-    grid-template-columns: auto 1fr repeat(4, 40px);
+    grid-template-columns: auto repeat(4, 40px);
+    justify-content: space-between;
 
     gap: 8px;
-
     min-height: 62px;
     margin-top: 12px;
     padding: 6px 0;
-  }
-
-  .post-actions button[data-demo-star],
-  .post-actions button.star-action {
-    gap: 8px;
-    min-height: 48px;
-  }
-
-  .post-actions button[data-demo-star] .star-icon,
-  .post-actions button.star-action .star-icon,
-  .post-actions button[data-demo-star] span:first-child {
-    width: 38px;
-    height: 42px;
-    font-size: 33px;
-  }
-
-  .post-actions button[data-demo-star] span:last-child {
-    font-size: 23px;
-  }
-
-  .post-actions button[data-demo-comment],
-  .post-actions button[data-demo-repost],
-  .post-actions button[data-demo-save],
-  .post-actions button[data-demo-share] {
-    width: 40px;
-    height: 44px;
-    min-width: 40px;
-  }
-
-  .post-actions button svg {
-    width: 34px;
-    height: 34px;
-    stroke-width: 1.9;
   }
 }
 
 /* ---------- 28. VERY SMALL MOBILE SCREENS ---------- */
 
 @media (max-width: 360px) {
-
   .post-actions {
-    grid-template-columns: auto 1fr repeat(4, 34px);
+    grid-template-columns: auto repeat(4, 34px);
+    justify-content: space-between;
     gap: 5px;
-  }
-
-  .post-actions button svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .post-actions button[data-demo-star] .star-icon,
-  .post-actions button[data-demo-star] span:first-child {
-    width: 34px;
-    font-size: 29px;
-  }
-
-  .post-actions button[data-demo-star] span:last-child {
-    font-size: 21px;
   }
 }
 
