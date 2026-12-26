@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,33 +85,75 @@
 
           </div>
 
+          <!-- POST NAVIGATION -->
           <div class="post-actions">
 
-            <!-- STAR ICON + COUNTER (edited for functionality) -->
+            <!-- STAR AND COUNTER -->
             <button
+              class="star-action"
               data-demo-star
               aria-pressed="false"
               aria-label="Star this post"
               type="button"
             >
-              <span class="gold-symbol">⭐</span>
+              <span class="star-icon" aria-hidden="true">⭐️</span>
               <span data-demo-star-count>128</span>
             </button>
 
-            <button data-demo-comment aria-label="Comment" type="button">
-              <span>▢</span>
+            <!-- COMMENT -->
+            <button
+              data-demo-comment
+              aria-label="Comment"
+              title="Comment"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
+              </svg>
             </button>
 
-            <button data-demo-repost aria-label="Repost" type="button">
-              <span>⟳</span>
+            <!-- REPOST -->
+            <button
+              data-demo-repost
+              aria-label="Repost"
+              title="Repost"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 7V3l-4 4"/>
+                <path d="M4 17v4l4-4"/>
+                <path d="M20 7a8 8 0 0 0-14-3"/>
+                <path d="M4 17a8 8 0 0 0 14 3"/>
+              </svg>
             </button>
 
-            <button data-demo-save aria-pressed="false" aria-label="Save post" type="button">
-              <span>☆</span>
+            <!-- BOOKMARK -->
+            <button
+              data-demo-save
+              aria-pressed="false"
+              aria-label="Save post"
+              title="Save post"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
+              </svg>
             </button>
 
-            <button data-demo-share aria-label="Share post" type="button">
-              <span>↗</span>
+            <!-- SHARE -->
+            <button
+              data-demo-share
+              aria-label="Share post"
+              title="Share post"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="m8.7 10.6 6.6-4.2"/>
+                <path d="m8.7 13.4 6.6 4.2"/>
+              </svg>
             </button>
 
           </div>
