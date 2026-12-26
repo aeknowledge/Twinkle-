@@ -1141,14 +1141,14 @@ a,
   }
 }
 
+
 /* =========================================================
    26. TWINKLE POST NAVIGATION — REFERENCE DESIGN
    ========================================================= */
 
 .post-actions {
   display: grid;
-  grid-template-columns: auto repeat(4, 44px);
-  justify-content: space-between;
+  grid-template-columns: auto 1fr repeat(4, 44px);
   align-items: center;
 
   width: 100%;
@@ -1186,7 +1186,7 @@ a,
     color 220ms ease;
 }
 
-/* Keep the star and counter together on the left. */
+/* STAR + COUNTER — FAR LEFT */
 
 .post-actions button[data-demo-star],
 .post-actions button.star-action {
@@ -1244,7 +1244,23 @@ a,
   font-variant-numeric: tabular-nums;
 }
 
-/* Right-side icon positioning. */
+/* FOUR ACTION BUTTONS — GROUPED AT THE FAR RIGHT */
+
+.post-actions button[data-demo-comment] {
+  grid-column: 3;
+}
+
+.post-actions button[data-demo-repost] {
+  grid-column: 4;
+}
+
+.post-actions button[data-demo-save] {
+  grid-column: 5;
+}
+
+.post-actions button[data-demo-share] {
+  grid-column: 6;
+}
 
 .post-actions button[data-demo-comment],
 .post-actions button[data-demo-repost],
@@ -1252,6 +1268,8 @@ a,
 .post-actions button[data-demo-share] {
   width: 44px;
   height: 48px;
+
+  min-width: 44px;
 
   justify-self: center;
 
@@ -1284,7 +1302,7 @@ a,
     opacity 220ms ease;
 }
 
-/* Hide any text labels on the right-side icons. */
+/* Hide right-side text labels. */
 
 .post-actions button[data-demo-comment] span,
 .post-actions button[data-demo-repost] span,
@@ -1365,8 +1383,7 @@ a,
 @media (max-width: 480px) {
 
   .post-actions {
-    grid-template-columns: auto repeat(4, 40px);
-    justify-content: space-between;
+    grid-template-columns: auto 1fr repeat(4, 40px);
 
     gap: 8px;
 
@@ -1414,8 +1431,7 @@ a,
 @media (max-width: 360px) {
 
   .post-actions {
-    grid-template-columns: auto repeat(4, 34px);
-    justify-content: space-between;
+    grid-template-columns: auto 1fr repeat(4, 34px);
     gap: 5px;
   }
 
