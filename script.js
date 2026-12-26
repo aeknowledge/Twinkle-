@@ -794,6 +794,8 @@ const Twinkle = {
     this.renderSavedPosts();
   },
 
+  // STAR — WITH SMOOTH ANIMATION
+
   async toggleStar(id) {
     const p = this.posts.find(x => x.id === id);
 
@@ -808,6 +810,26 @@ const Twinkle = {
         (p.starCount || 0) + (starred ? 1 : -1)
       )
     });
+
+    // Animate only the star that was tapped.
+
+    const card = [...document.querySelectorAll(".post-card")]
+      .find(el => el.dataset.postId === id);
+
+    const starIcon = card?.querySelector(".star-icon");
+    const counter = card?.querySelector(".star-count");
+
+    if (starIcon) {
+      starIcon.classList.remove("star-pop");
+      void starIcon.offsetWidth;
+      starIcon.classList.add("star-pop");
+    }
+
+    if (counter) {
+      counter.classList.remove("count-pop");
+      void counter.offsetWidth;
+      counter.classList.add("count-pop");
+    }
   },
 
   async toggleLike(id) {
@@ -1087,6 +1109,7 @@ const Twinkle = {
     starIcon.textContent = post.starred ? "💫" : "⭐️";
 
     const starCount = document.createElement("span");
+    starCount.className = "star-count";
     starCount.textContent = post.starCount || 0;
 
     star.append(starIcon, starCount);
