@@ -1,4 +1,8 @@
-/* TWINKLE application engine — updated local-first version */
+
+/* =========================================================
+   TWINKLE APPLICATION ENGINE
+   Post navigation, interactions and local persistence
+   ========================================================= */
 
 const Twinkle = {
   currentPage: "hub",
@@ -84,6 +88,223 @@ const Twinkle = {
     this.renderPosts();
   },
 
+  // POST NAVIGATION ICONS
+
+  iconSVG(name) {
+    const icons = {
+      comment: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
+        </svg>
+      `,
+
+      repost: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 7V3l-4 4"/>
+          <path d="M4 17v4l4-4"/>
+          <path d="M20 7a8 8 0 0 0-14-3"/>
+          <path d="M4 17a8 8 0 0 0 14 3"/>
+        </svg>
+      `,
+
+      bookmark: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
+        </svg>
+      `,
+
+      share: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <path d="m8.7 10.6 6.6-4.2"/>
+          <path d="m8.7 13.4 6.6 4.2"/>
+        </svg>
+      `
+    };
+
+    return icons[name] || "";
+  },
+
+  // WELCOME POST INTERACTIONS
+
+  getWelcomeState() {
+    const defaults = {
+      starred: false,
+      starCount: 128,
+      saved: false,
+      reposted: false,
+      repostCount: 0,
+      comments: []
+    };
+
+    try {
+      const saved = localStorage.getItem(
+        "twinkle-welcome-actions"
+      );
+
+      return saved
+        ? { ...defaults, ...JSON.parse(saved) }
+        : defaults;
+
+    } catch {
+      return defaults;
+    }
+  },
+
+  saveWelcomeState(state) {
+    try {
+      localStorage.setItem(
+        "twinkle-welcome-actions",
+        JSON.stringify(state)
+      );
+    } catch (error) {
+      console.error("Welcome interaction storage failed:", error);
+    }
+  },
+
+  renderWelcomeActions() {
+    const state = this.getWelcomeState();
+
+    const star = document.querySelector("[data-demo-star]");
+    const save = document.querySelector("[data-demo-save]");
+    const repost = document.querySelector("[data-demo-repost]");
+
+    if (star) {
+      star.setAttribute(
+        "aria-pressed",
+        String(state.starred)
+      );
+
+      star.setAttribute(
+        "aria-label",
+        state.starred ? "Remove star" : "Star this post"
+      );
+
+      const symbol = star.querySelector(".star-icon");
+      const count = star.querySelector("[data-demo-star-count]");
+
+      if (symbol) {
+        symbol.textContent = state.starred ? "💫" : "⭐️";
+      }
+
+      if (count) {
+        count.textContent = state.starCount;
+      }
+
+      star.classList.toggle("starred", state.starred);
+    }
+
+    if (save) {
+      save.setAttribute(
+        "aria-pressed",
+        String(state.saved)
+      );
+
+      save.classList.toggle("saved", state.saved);
+
+      save.innerHTML = this.iconSVG("bookmark");
+
+      save.setAttribute(
+        "aria-label",
+        state.saved ? "Remove saved post" : "Save post"
+      );
+    }
+
+    if (repost) {
+      repost.classList.toggle("reposted", state.reposted);
+
+      repost.setAttribute(
+        "aria-pressed",
+        String(state.reposted)
+      );
+    }
+  },
+
+  toggleWelcomeStar() {
+    const state = this.getWelcomeState();
+
+    state.starred = !state.starred;
+
+    state.starCount = Math.max(
+      0,
+      state.starCount + (state.starred ? 1 : -1)
+    );
+
+    this.saveWelcomeState(state);
+    this.renderWelcomeActions();
+  },
+
+  toggleWelcomeSave() {
+    const state = this.getWelcomeState();
+
+    state.saved = !state.saved;
+
+    this.saveWelcomeState(state);
+    this.renderWelcomeActions();
+  },
+
+  toggleWelcomeRepost() {
+    const state = this.getWelcomeState();
+
+    state.reposted = !state.reposted;
+
+    state.repostCount = Math.max(
+      0,
+      state.repostCount + (state.reposted ? 1 : -1)
+    );
+
+    this.saveWelcomeState(state);
+    this.renderWelcomeActions();
+  },
+
+  async commentOnWelcomePost() {
+    const state = this.getWelcomeState();
+
+    const text = prompt("Write your comment:");
+
+    if (text === null || !text.trim()) return;
+
+    state.comments.push({
+      id: crypto.randomUUID(),
+      text: text.trim(),
+      createdAt: Date.now()
+    });
+
+    this.saveWelcomeState(state);
+
+    alert("Your comment has been saved on this device.");
+  },
+
+  async shareWelcomePost() {
+    const url = location.href.split("#")[0];
+
+    const data = {
+      title: "TWINKLE Community",
+      text: "Connect. Discover. Create.",
+      url
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        alert("Post link copied.");
+
+      } else {
+        prompt("Copy this post link:", url);
+      }
+
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error(error);
+      }
+    }
+  },
+
   // THEME
 
   setTheme(theme) {
@@ -122,13 +343,11 @@ const Twinkle = {
   ensureBackButton(page) {
     const pageName = page.dataset.page;
 
-    // Never show a back button on the four main navigation pages.
     if (["hub", "following", "connect", "explore"].includes(pageName)) {
       page.querySelector("[data-section-back]")?.remove();
       return;
     }
 
-    // Create and Post Detail manage their own navigation.
     if (["create", "post-detail"].includes(pageName)) return;
 
     let button = page.querySelector("[data-section-back]");
@@ -171,8 +390,6 @@ const Twinkle = {
       return;
     }
 
-    // Remember previous page and scroll position.
-
     if (remember && page !== previousPage) {
       this.pageHistory.push({
         page: previousPage,
@@ -180,8 +397,6 @@ const Twinkle = {
           document.querySelector("[data-scroll-area]")?.scrollTop || 0
       });
     }
-
-    // Remember where Create was opened from.
 
     if (page === "create" && previousPage !== "create") {
       this.previousPage = previousPage;
@@ -193,17 +408,11 @@ const Twinkle = {
 
     this.currentPage = page;
 
-    // Add back button automatically.
-
     this.ensureBackButton(newPage);
-
-    // Hide previous page.
 
     if (oldPage && oldPage !== newPage) {
       oldPage.hidden = true;
     }
-
-    // Display requested page.
 
     newPage.hidden = false;
 
@@ -212,8 +421,6 @@ const Twinkle = {
         section.hidden = true;
       }
     });
-
-    // Update navigation buttons.
 
     document.querySelectorAll("[data-nav]").forEach(button => {
       const active = button.dataset.nav === page;
@@ -227,8 +434,6 @@ const Twinkle = {
       }
     });
 
-    // Update body states.
-
     document.body.classList.toggle(
       "is-composing",
       page === "create"
@@ -241,8 +446,6 @@ const Twinkle = {
 
     document.body.classList.remove("is-nav-hidden");
 
-    // Reset scroll position.
-
     const main = document.querySelector("[data-scroll-area]");
 
     if (main) {
@@ -254,8 +457,6 @@ const Twinkle = {
     if (page === "saved") {
       this.renderSavedPosts();
     }
-
-    // Smooth page transition.
 
     if (
       oldPage &&
@@ -278,7 +479,7 @@ const Twinkle = {
         ],
         {
           duration: 340,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+          easing: "cubic-bezier(0.22, 1, .36, 1)"
         }
       );
     }
@@ -287,9 +488,6 @@ const Twinkle = {
   // GO BACK
 
   goBack() {
-
-    // Special handling for Create page.
-
     if (this.currentPage === "create") {
       this.resetComposer();
 
@@ -306,8 +504,6 @@ const Twinkle = {
       return;
     }
 
-    // Return to previous page.
-
     const previous = this.pageHistory.pop();
 
     if (previous) {
@@ -323,9 +519,6 @@ const Twinkle = {
       }
 
     } else {
-
-      // No history: return to home.
-
       this.navigate("hub", {
         remember: false,
         direction: "back"
@@ -448,7 +641,6 @@ const Twinkle = {
     let post;
 
     if (this.editingPostId) {
-
       const old = this.posts.find(
         p => p.id === this.editingPostId
       );
@@ -468,7 +660,6 @@ const Twinkle = {
       }
 
     } else {
-
       post = {
         id: crypto.randomUUID(),
         text,
@@ -518,14 +709,20 @@ const Twinkle = {
     this.editingPostId = id;
     this.selectedFile = null;
 
-    document.querySelector("[data-post-text]").value =
-      post.text || "";
+    const textarea = document.querySelector("[data-post-text]");
+
+    if (textarea) {
+      textarea.value = post.text || "";
+    }
 
     document.querySelector(".editing-indicator")
       ?.classList.add("visible");
 
-    document.querySelector("[data-publish]").textContent =
-      "Save changes";
+    const publish = document.querySelector("[data-publish]");
+
+    if (publish) {
+      publish.textContent = "Save changes";
+    }
 
     if (post.media) {
       this.showAttachmentPreview(post.media);
@@ -579,6 +776,7 @@ const Twinkle = {
 
     } catch (e) {
       console.error(e);
+      alert("Unable to update this post.");
     }
   },
 
@@ -866,71 +1064,75 @@ const Twinkle = {
       card.append(wrap);
     }
 
+    // POST NAVIGATION
+
     const actions = document.createElement("div");
     actions.className = "post-actions";
 
-    const add = (
-      label,
-      icon,
-      count,
-      handler,
-      classes = "",
-      pressed = false
-    ) => {
-      const b = document.createElement("button");
+    // STAR
 
-      b.type = "button";
-      b.className = classes;
+    const star = document.createElement("button");
 
-      b.setAttribute("aria-pressed", String(pressed));
+    star.type = "button";
+    star.className = `star-action ${post.starred ? "starred" : ""}`;
 
-      const symbol = document.createElement("span");
-      symbol.textContent = icon;
-
-      const txt = document.createElement("span");
-      txt.textContent =
-        count === null ? label : String(count);
-
-      b.append(symbol, txt);
-
-      b.addEventListener("click", e => {
-        e.stopPropagation();
-        handler();
-      });
-
-      return b;
-    };
-
-    actions.append(
-      add(
-        "Like",
-        "✨",
-        post.starCount || 0,
-        () => this.toggleStar(post.id),
-        `star-action ${post.starred ? "starred" : ""}`,
-        !!post.starred
-      )
+    star.setAttribute("aria-pressed", String(!!post.starred));
+    star.setAttribute(
+      "aria-label",
+      post.starred ? "Remove star" : "Star this post"
     );
 
-    actions.append(
-      add(
-        "Comment",
-        "▢",
-        (post.comments || []).length,
-        () => this.openPost(post.id)
-      )
-    );
+    const starIcon = document.createElement("span");
+    starIcon.className = "star-icon";
+    starIcon.textContent = post.starred ? "💫" : "⭐️";
 
-    actions.append(
-      add(
-        "Repost",
-        "⟳",
-        post.reposts || 0,
-        () => this.toggleRepost(post.id),
-        post.reposted ? "liked" : "",
-        !!post.reposted
-      )
-    );
+    const starCount = document.createElement("span");
+    starCount.textContent = post.starCount || 0;
+
+    star.append(starIcon, starCount);
+
+    star.addEventListener("click", e => {
+      e.stopPropagation();
+      this.toggleStar(post.id);
+    });
+
+    actions.append(star);
+
+    // COMMENT
+
+    const comment = document.createElement("button");
+
+    comment.type = "button";
+    comment.setAttribute("aria-label", "Comment");
+    comment.innerHTML = this.iconSVG("comment");
+
+    comment.addEventListener("click", e => {
+      e.stopPropagation();
+      this.openPost(post.id);
+    });
+
+    actions.append(comment);
+
+    // REPOST
+
+    const repost = document.createElement("button");
+
+    repost.type = "button";
+    repost.className = post.reposted ? "reposted" : "";
+
+    repost.setAttribute("aria-label", "Repost");
+    repost.setAttribute("aria-pressed", String(!!post.reposted));
+
+    repost.innerHTML = this.iconSVG("repost");
+
+    repost.addEventListener("click", e => {
+      e.stopPropagation();
+      this.toggleRepost(post.id);
+    });
+
+    actions.append(repost);
+
+    // BOOKMARK
 
     const save = document.createElement("button");
 
@@ -939,10 +1141,12 @@ const Twinkle = {
     save.className = post.saved ? "saved" : "";
 
     save.setAttribute("aria-pressed", String(!!post.saved));
+    save.setAttribute(
+      "aria-label",
+      post.saved ? "Remove saved post" : "Save post"
+    );
 
-    save.innerHTML = post.saved
-      ? "<span>★</span><span>Saved</span>"
-      : "<span>☆</span><span>Save</span>";
+    save.innerHTML = this.iconSVG("bookmark");
 
     save.addEventListener("click", e => {
       e.stopPropagation();
@@ -951,14 +1155,21 @@ const Twinkle = {
 
     actions.append(save);
 
-    actions.append(
-      add(
-        "Share",
-        "↗",
-        null,
-        () => this.sharePost(post.id)
-      )
-    );
+    // SHARE
+
+    const share = document.createElement("button");
+
+    share.type = "button";
+    share.setAttribute("aria-label", "Share post");
+
+    share.innerHTML = this.iconSVG("share");
+
+    share.addEventListener("click", e => {
+      e.stopPropagation();
+      this.sharePost(post.id);
+    });
+
+    actions.append(share);
 
     card.append(actions);
 
@@ -994,16 +1205,21 @@ const Twinkle = {
 
   renderSavedPosts() {
     const feed = document.querySelector("[data-saved-feed]");
+    const empty = document.querySelector("[data-saved-empty]");
 
     if (!feed) return;
 
     feed.replaceChildren();
 
-    this.posts
-      .filter(p => p.saved)
-      .forEach(p => {
-        feed.append(this.createPostCard(p));
-      });
+    const savedPosts = this.posts.filter(p => p.saved);
+
+    savedPosts.forEach(post => {
+      feed.append(this.createPostCard(post));
+    });
+
+    if (empty) {
+      empty.hidden = savedPosts.length > 0;
+    }
   },
 
   // FEED SCROLL
@@ -1029,28 +1245,13 @@ const Twinkle = {
     }
 
     this.lastScrollTop = current;
-  },
-
-  // STAR FUNCTIONALITY (exactly as requested)
-  async toggleStar(id) {
-    const p = this.posts.find(x => x.id === id);
-
-    if (!p) return;
-
-    const starred = !p.starred;
-
-    await this.updatePost(id, {
-      starred,
-      starCount: Math.max(
-        0,
-        (p.starCount || 0) + (starred ? 1 : -1)
-      )
-    });
   }
 };
 
 
+// =========================================================
 // INITIALIZE APPLICATION
+// =========================================================
 
 async function initializeTwinkle() {
   let theme = "dark";
@@ -1060,6 +1261,10 @@ async function initializeTwinkle() {
   } catch {}
 
   Twinkle.setTheme(theme);
+
+  // Restore welcome post interactions.
+
+  Twinkle.renderWelcomeActions();
 
   try {
     await Twinkle.initDatabase();
@@ -1082,7 +1287,9 @@ async function initializeTwinkle() {
 }
 
 
+// =========================================================
 // GLOBAL CLICK HANDLER
+// =========================================================
 
 document.addEventListener("click", async event => {
   const target = event.target;
@@ -1157,6 +1364,8 @@ document.addEventListener("click", async event => {
     return;
   }
 
+  // POST MENU
+
   const menuBtn = target.closest("[data-post-menu]");
 
   if (menuBtn) {
@@ -1168,12 +1377,16 @@ document.addEventListener("click", async event => {
     return;
   }
 
+  // EDIT POST
+
   const edit = target.closest("[data-edit-post]");
 
   if (edit) {
     Twinkle.editPost(edit.dataset.editPost);
     return;
   }
+
+  // DELETE POST
 
   const del = target.closest("[data-delete-post]");
 
@@ -1182,6 +1395,8 @@ document.addEventListener("click", async event => {
     return;
   }
 
+  // SAVE POST
+
   const save = target.closest("[data-save-post]");
 
   if (save) {
@@ -1189,89 +1404,46 @@ document.addEventListener("click", async event => {
     return;
   }
 
-  if (target.closest("[data-demo-comment]")) {
-    alert(
-      "Comments will be available on community posts as that feature is connected."
-    );
+  // WELCOME POST STAR
+
+  if (target.closest("[data-demo-star]")) {
+    Twinkle.toggleWelcomeStar();
     return;
   }
+
+  // WELCOME POST COMMENT
+
+  if (target.closest("[data-demo-comment]")) {
+    await Twinkle.commentOnWelcomePost();
+    return;
+  }
+
+  // WELCOME POST REPOST
 
   if (target.closest("[data-demo-repost]")) {
-    alert(
-      "Repost is ready on posts you publish. The welcome post is a demo post."
-    );
+    Twinkle.toggleWelcomeRepost();
     return;
   }
 
-  const demoStar = target.closest("[data-demo-star]");
+  // WELCOME POST BOOKMARK
 
-  if (demoStar) {
-    const active =
-      demoStar.getAttribute("aria-pressed") === "true";
-
-    demoStar.setAttribute(
-      "aria-pressed",
-      String(!active)
-    );
-
-    demoStar.querySelector(
-      "[data-demo-star-count]"
-    ).textContent = 128 + (active ? -1 : 1);
-
-    demoStar.classList.toggle("starred", !active);
-    demoStar.classList.add("star-action");
-
+  if (target.closest("[data-demo-save]")) {
+    Twinkle.toggleWelcomeSave();
     return;
   }
 
-  const demoSave = target.closest("[data-demo-save]");
-
-  if (demoSave) {
-    const saved =
-      demoSave.getAttribute("aria-pressed") === "true";
-
-    demoSave.setAttribute(
-      "aria-pressed",
-      String(!saved)
-    );
-
-    demoSave.querySelector("span:first-child").textContent =
-      saved ? "☆" : "★";
-
-    demoSave.querySelector("span:last-child").textContent =
-      saved ? "Save" : "Saved";
-
-    demoSave.classList.toggle("saved", !saved);
-
-    return;
-  }
+  // WELCOME POST SHARE
 
   if (target.closest("[data-demo-share]")) {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "TWINKLE",
-          text: "Connect. Discover. Create."
-        });
-
-      } catch (e) {
-        if (e.name !== "AbortError") {
-          console.error(e);
-        }
-      }
-
-    } else {
-      alert(
-        "Sharing will be available when the welcome post has a shareable link."
-      );
-    }
-
+    await Twinkle.shareWelcomePost();
     return;
   }
 });
 
 
+// =========================================================
 // TEXT INPUT
+// =========================================================
 
 document.addEventListener("input", event => {
   if (event.target.matches("[data-post-text]")) {
@@ -1280,7 +1452,9 @@ document.addEventListener("input", event => {
 });
 
 
+// =========================================================
 // FILE UPLOAD
+// =========================================================
 
 document.addEventListener("change", event => {
   if (
@@ -1297,7 +1471,9 @@ document.addEventListener("change", event => {
 });
 
 
+// =========================================================
 // COMMENT FORM
+// =========================================================
 
 document.addEventListener("submit", async event => {
   if (event.target.matches("[data-comment-form]")) {
@@ -1327,7 +1503,9 @@ document.addEventListener("submit", async event => {
 });
 
 
+// =========================================================
 // KEYBOARD NAVIGATION
+// =========================================================
 
 window.addEventListener("keydown", event => {
   if (
@@ -1347,7 +1525,9 @@ window.addEventListener("keydown", event => {
 });
 
 
+// =========================================================
 // FEED SCROLL LISTENER
+// =========================================================
 
 const mainScroll = document.querySelector("[data-scroll-area]");
 
@@ -1360,6 +1540,8 @@ if (mainScroll) {
 }
 
 
+// =========================================================
 // START TWINKLE
+// =========================================================
 
 initializeTwinkle();
