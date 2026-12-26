@@ -1,3 +1,4 @@
+
 /* =========================================================
    TWINKLE — COMPLETE STYLE.CSS
    Full-screen layout, responsive design and smooth UI
@@ -228,7 +229,6 @@ a {
   transform: scale(.92);
 }
 
-/* Keep the logo and theme control visible. */
 .theme-toggle,
 [data-theme-toggle] {
   flex-shrink: 0;
@@ -427,9 +427,6 @@ a {
 
 /* ---------- 8. POSTS — YOUR WORLD ---------- */
 
-/* Posts should look like a premium social feed,
-   not separate boxed cards. */
-
 .post-card {
   position: relative;
 
@@ -521,100 +518,6 @@ a {
 
   border-radius: 12px;
   object-fit: cover;
-}
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 8px;
-  width: 100%;
-
-  margin-top: 14px;
-  padding: 4px 0 0;
-}
-
-.post-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  min-width: 38px;
-  min-height: 38px;
-
-  padding: 6px 8px;
-
-  border: 0;
-  border-radius: 20px;
-
-  background: transparent;
-  color: var(--text-secondary);
-
-  font-size: 17px;
-
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.post-actions button:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.post-actions button:active {
-  transform: scale(.9);
-}
-
-/* Hide action labels while preserving icons and counts. */
-.post-actions button[data-demo-comment] span:nth-child(2),
-.post-actions button[data-demo-repost] span:nth-child(2),
-.post-actions button[data-demo-save] span:nth-child(2),
-.post-actions button[data-demo-share] span:nth-child(2) {
-  display: none;
-}
-
-.post-actions button[data-demo-star] {
-  gap: 5px;
-}
-
-.post-actions button[data-demo-star] span {
-  display: inline-block;
-}
-
-.post-actions button[data-demo-star] span:last-child {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-/* Star animation. */
-.post-actions button[data-demo-star] .star-icon,
-.post-actions button[data-demo-star] span:first-child {
-  transform-origin: center;
-  transition: transform 250ms ease;
-}
-
-.post-actions button[data-demo-star].is-active span:first-child,
-.post-actions button[data-demo-star].active span:first-child {
-  animation: starPop 420ms cubic-bezier(.2, 1.6, .4, 1);
-}
-
-@keyframes starPop {
-  0% {
-    transform: scale(1);
-  }
-
-  45% {
-    transform: scale(1.5) rotate(-12deg);
-  }
-
-  100% {
-    transform: scale(1);
-  }
 }
 
 /* ---------- 9. GENERAL CARDS ---------- */
@@ -856,7 +759,6 @@ label {
   transform: scale(.92);
 }
 
-/* The JavaScript update can add this class while scrolling. */
 body.is-scrolling .floating-create {
   right: auto;
   left: 12px;
@@ -937,7 +839,6 @@ body.is-scrolling .floating-create {
   transform: scale(.94);
 }
 
-/* Existing navigation hide behaviour. */
 body.is-nav-hidden .bottom-nav {
   transform: translateY(110%);
   opacity: 0;
@@ -966,7 +867,6 @@ body.is-nav-hidden .bottom-nav {
   font-weight: 750;
 }
 
-/* Remove the circular back button completely. */
 .detail-header .back-button,
 .back-button {
   display: none !important;
@@ -1238,6 +1138,297 @@ a,
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   26. TWINKLE POST NAVIGATION — REFERENCE DESIGN
+   ========================================================= */
+
+.post-actions {
+  display: grid;
+  grid-template-columns: auto 1fr repeat(4, 44px);
+  align-items: center;
+
+  width: 100%;
+  min-height: 68px;
+
+  gap: 18px;
+  margin-top: 14px;
+  padding: 8px 0;
+
+  background: transparent;
+  border: 0;
+}
+
+/* Reset action button appearance. */
+
+.post-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 44px;
+  min-height: 48px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: #ffffff;
+
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease,
+    color 220ms ease;
+}
+
+/* Keep the star and counter together on the left. */
+
+.post-actions button[data-demo-star],
+.post-actions button.star-action {
+  grid-column: 1;
+  justify-self: start;
+
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 13px;
+
+  min-width: 0;
+  min-height: 56px;
+
+  padding: 0;
+
+  white-space: nowrap;
+}
+
+/* Star symbol. */
+
+.post-actions button[data-demo-star] .star-icon,
+.post-actions button.star-action .star-icon,
+.post-actions button[data-demo-star] span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  font-size: 39px;
+  line-height: 1;
+
+  transform-origin: center;
+
+  filter: drop-shadow(0 1px 3px rgba(255, 190, 50, .28));
+
+  transition:
+    transform 320ms cubic-bezier(.22, 1, .36, 1),
+    filter 250ms ease;
+}
+
+/* Counter. */
+
+.post-actions button[data-demo-star] span:last-child {
+  color: #a7a7ad;
+
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-side icon positioning. */
+
+.post-actions button[data-demo-comment],
+.post-actions button[data-demo-repost],
+.post-actions button[data-demo-save],
+.post-actions button[data-demo-share] {
+  width: 44px;
+  height: 48px;
+
+  justify-self: center;
+
+  padding: 0;
+
+  background: transparent;
+  color: #ffffff;
+}
+
+/* SVG outline icons. */
+
+.post-actions button svg {
+  display: block;
+
+  width: 38px;
+  height: 38px;
+
+  fill: none;
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  overflow: visible;
+
+  transition:
+    transform 220ms ease,
+    stroke 220ms ease,
+    opacity 220ms ease;
+}
+
+/* Hide any text labels on the right-side icons. */
+
+.post-actions button[data-demo-comment] span,
+.post-actions button[data-demo-repost] span,
+.post-actions button[data-demo-save] span,
+.post-actions button[data-demo-share] span {
+  display: none;
+}
+
+/* Right-side hover effects. */
+
+.post-actions button[data-demo-comment]:hover,
+.post-actions button[data-demo-repost]:hover,
+.post-actions button[data-demo-save]:hover,
+.post-actions button[data-demo-share]:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+.post-actions button[data-demo-comment]:hover svg,
+.post-actions button[data-demo-repost]:hover svg,
+.post-actions button[data-demo-save]:hover svg,
+.post-actions button[data-demo-share]:hover svg {
+  transform: scale(1.08);
+}
+
+/* Star tap feedback. */
+
+.post-actions button[data-demo-star]:active,
+.post-actions button.star-action:active {
+  transform: scale(.94);
+}
+
+/* Smooth star activation. */
+
+.post-actions button[data-demo-star].starred .star-icon,
+.post-actions button[data-demo-star].is-active .star-icon,
+.post-actions button.star-action.starred .star-icon,
+.post-actions button.star-action.is-active .star-icon {
+  animation: twinkleStarPop 420ms cubic-bezier(.2, 1.5, .4, 1);
+}
+
+@keyframes twinkleStarPop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.35) rotate(-12deg);
+  }
+
+  70% {
+    transform: scale(.92) rotate(7deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* Active bookmark state. */
+
+.post-actions button[data-demo-save][aria-pressed="true"],
+.post-actions button[data-save-post][aria-pressed="true"] {
+  color: #ffffff;
+}
+
+/* Prevent accidental text selection. */
+
+.post-actions,
+.post-actions button,
+.post-actions svg {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- 27. MOBILE POST NAVIGATION ---------- */
+
+@media (max-width: 480px) {
+
+  .post-actions {
+    grid-template-columns: auto 1fr repeat(4, 40px);
+
+    gap: 8px;
+
+    min-height: 62px;
+    margin-top: 12px;
+    padding: 6px 0;
+  }
+
+  .post-actions button[data-demo-star],
+  .post-actions button.star-action {
+    gap: 8px;
+    min-height: 48px;
+  }
+
+  .post-actions button[data-demo-star] .star-icon,
+  .post-actions button.star-action .star-icon,
+  .post-actions button[data-demo-star] span:first-child {
+    width: 38px;
+    height: 42px;
+    font-size: 33px;
+  }
+
+  .post-actions button[data-demo-star] span:last-child {
+    font-size: 23px;
+  }
+
+  .post-actions button[data-demo-comment],
+  .post-actions button[data-demo-repost],
+  .post-actions button[data-demo-save],
+  .post-actions button[data-demo-share] {
+    width: 40px;
+    height: 44px;
+    min-width: 40px;
+  }
+
+  .post-actions button svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.9;
+  }
+}
+
+/* ---------- 28. VERY SMALL MOBILE SCREENS ---------- */
+
+@media (max-width: 360px) {
+
+  .post-actions {
+    grid-template-columns: auto 1fr repeat(4, 34px);
+    gap: 5px;
+  }
+
+  .post-actions button svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .post-actions button[data-demo-star] .star-icon,
+  .post-actions button[data-demo-star] span:first-child {
+    width: 34px;
+    font-size: 29px;
+  }
+
+  .post-actions button[data-demo-star] span:last-child {
+    font-size: 21px;
   }
 }
 
