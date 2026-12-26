@@ -1142,20 +1142,20 @@ a,
 }
 
 
-/* =========================================================
-   26. TWINKLE POST NAVIGATION — REFERENCE DESIGN
-   ========================================================= */
 
+/* =========================================================
+   26. TWINKLE POST NAVIGATION — REFERENCE LAYOUT
+   ========================================================= */
 
 .post-actions {
   display: grid;
-  grid-template-columns: auto repeat(4, 44px);
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) repeat(4, 44px);
   align-items: center;
 
   width: 100%;
   min-height: 68px;
-  gap: 18px;
+  column-gap: clamp(10px, 5vw, 60px);
+
   margin-top: 14px;
   padding: 8px 0;
 
@@ -1163,17 +1163,151 @@ a,
   border: 0;
 }
 
+/* STAR — LEFT SIDE */
+
+.post-actions > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  justify-content: flex-start;
+
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 0;
+
+  border: 0;
+  background: transparent;
+  color: var(--text);
+
+  white-space: nowrap;
+}
+
+/* STAR ICON */
+
+.post-actions .star-icon {
+  display: inline-block;
+  font-size: 42px;
+  line-height: 1;
+
+  transform-origin: center;
+}
+
+/* STAR COUNTER */
+
+.post-actions .star-count {
+  color: var(--text-secondary);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* OTHER FOUR ICONS — RIGHT SIDE */
+
+.post-actions > button:not(:first-child) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+
+  width: 44px;
+  height: 48px;
+  min-width: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text);
+
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.post-actions > button:not(:first-child):active {
+  transform: scale(.88);
+}
+
+.post-actions > button svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SMOOTH STAR ANIMATION */
+
+@keyframes twinkleStarPop {
+  0% {
+    transform: scale(.75) rotate(-12deg);
+  }
+
+  60% {
+    transform: scale(1.18) rotate(7deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes twinkleCountChange {
+  0% {
+    transform: translateY(5px);
+    opacity: .4;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.post-actions .star-icon.star-pop {
+  animation: twinkleStarPop 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.post-actions .star-count.count-pop {
+  animation: twinkleCountChange 250ms ease;
+}
+
 /* ---------- 27. MOBILE POST NAVIGATION ---------- */
 
 @media (max-width: 480px) {
   .post-actions {
-    grid-template-columns: auto repeat(4, 40px);
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 40px);
+    column-gap: clamp(8px, 4vw, 22px);
 
-    gap: 8px;
     min-height: 62px;
     margin-top: 12px;
     padding: 6px 0;
+  }
+
+  .post-actions > button:not(:first-child) {
+    width: 40px;
+    min-width: 40px;
+    height: 44px;
+  }
+
+  .post-actions > button svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .post-actions .star-icon {
+    font-size: 36px;
+  }
+
+  .post-actions .star-count {
+    font-size: 25px;
   }
 }
 
@@ -1181,10 +1315,19 @@ a,
 
 @media (max-width: 360px) {
   .post-actions {
-    grid-template-columns: auto repeat(4, 34px);
-    justify-content: space-between;
-    gap: 5px;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 34px);
+    column-gap: 6px;
+  }
+
+  .post-actions > button:not(:first-child) {
+    width: 34px;
+    min-width: 34px;
+  }
+
+  .post-actions > button svg {
+    width: 32px;
+    height: 32px;
   }
 }
 
-/* ---------- END OF TWINKLE STYLE.CSS ---------- */
+/* ---------- END OF POST NAVIGATION ---------- */
