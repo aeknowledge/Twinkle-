@@ -1147,7 +1147,8 @@ a,
 
 .post-actions {
   display: grid;
-  grid-template-columns: auto 1fr repeat(4, 44px);
+  grid-template-columns: auto repeat(4, 44px);
+  justify-content: space-between;
   align-items: center;
 
   width: 100%;
@@ -1364,7 +1365,8 @@ a,
 @media (max-width: 480px) {
 
   .post-actions {
-    grid-template-columns: auto 1fr repeat(4, 40px);
+    grid-template-columns: auto repeat(4, 40px);
+    justify-content: space-between;
 
     gap: 8px;
 
@@ -1412,7 +1414,8 @@ a,
 @media (max-width: 360px) {
 
   .post-actions {
-    grid-template-columns: auto 1fr repeat(4, 34px);
+    grid-template-columns: auto repeat(4, 34px);
+    justify-content: space-between;
     gap: 5px;
   }
 
