@@ -1387,3 +1387,653 @@ a,
 .post-menu[hidden] {
   display: none !important;
 }
+
+/* =========================================================
+   TWINKLE — PREMIUM COSMIC INTERFACE
+   GOLDEN COSMOS / MIDNIGHT PURPLE
+   ========================================================= */
+
+/* 1. COSMIC THEME VARIABLES */
+
+:root {
+  --bg: #090817;
+  --surface: #100e24;
+  --surface-soft: #17132e;
+  --surface-hover: #211a40;
+
+  --text: #f7f3ff;
+  --text-secondary: #b8aedb;
+  --text-muted: #81769f;
+
+  --border: rgba(177, 145, 255, .17);
+  --border-soft: rgba(177, 145, 255, .09);
+
+  --accent: #c5a5ff;
+  --accent-strong: #8054ff;
+  --accent-soft: rgba(143, 91, 255, .16);
+
+  --header-height: clamp(76px, 9vw, 120px);
+  --nav-height: clamp(76px, 9vw, 110px);
+
+  --page-padding: clamp(16px, 4vw, 52px);
+  --content-width: 1100px;
+
+  --cosmic-glow: 0 0 35px rgba(137, 82, 255, .25);
+}
+
+/* 2. GOLDEN LIGHT THEME */
+
+html[data-theme="light"],
+body.light-theme,
+body[data-theme="light"] {
+
+  color-scheme: light;
+
+  --bg: #fff9ec;
+  --surface: #fff4db;
+  --surface-soft: #ffebc4;
+  --surface-hover: #ffe3a8;
+
+  --text: #38200b;
+  --text-secondary: #77502a;
+  --text-muted: #9b7952;
+
+  --border: rgba(153, 92, 22, .20);
+  --border-soft: rgba(153, 92, 22, .10);
+
+  --accent: #80501a;
+  --accent-strong: #c77b16;
+  --accent-soft: rgba(210, 143, 42, .14);
+
+  --cosmic-glow: 0 0 35px rgba(224, 157, 45, .22);
+}
+
+/* 3. GLOBAL TRANSITIONS */
+
+html,
+body,
+button,
+.app-main,
+.top-chrome,
+.bottom-nav,
+.post-card,
+.feature-card {
+  transition:
+    background-color .4s ease,
+    color .4s ease,
+    border-color .4s ease;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* 4. TOP HEADER */
+
+.top-chrome {
+  position: fixed;
+  z-index: 200;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  padding-top: var(--safe-top);
+
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
+
+  transform: translateY(0);
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.top-header {
+  height: var(--header-height);
+  padding: 0 var(--page-padding);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-header .brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 20px);
+
+  font-size: clamp(27px, 4vw, 52px);
+  font-weight: 900;
+  letter-spacing: .07em;
+  color: var(--text);
+}
+
+.brand-star {
+  font-size: .9em;
+  color: var(--accent);
+}
+
+/* 5. THEME BUTTON */
+
+[data-theme-toggle] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 8px;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1;
+
+  box-shadow: none;
+}
+
+[data-theme-toggle]:hover {
+  background: transparent;
+  transform: scale(1.08);
+}
+
+/* 6. CATEGORY NAVIGATION */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: clamp(12px, 3vw, 45px);
+
+  min-height: clamp(58px, 7vw, 95px);
+
+  padding: 0 var(--page-padding);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+}
+
+.section-heading::-webkit-scrollbar {
+  display: none;
+}
+
+.section-heading button {
+  flex: 0 0 auto;
+
+  min-height: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: var(--accent);
+
+  font-size: clamp(17px, 3.75vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+
+  white-space: nowrap;
+
+  transition:
+    color .3s ease,
+    opacity .3s ease;
+}
+
+.section-heading button.active,
+.section-heading button[aria-current="page"] {
+  color: var(--text);
+  background: transparent;
+}
+
+.section-heading button:hover {
+  background: transparent;
+  opacity: .8;
+}
+
+/* 7. FULL-SCREEN COMMUNITY FEED */
+
+.app-main {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  padding: 0;
+
+  padding-top:
+    calc(
+      var(--safe-top) +
+      var(--header-height) +
+      clamp(58px, 7vw, 95px)
+    );
+
+  padding-bottom:
+    calc(var(--nav-height) + var(--safe-bottom));
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--bg);
+
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page,
+[data-page] {
+  width: 100%;
+  max-width: none;
+
+  min-height: 100%;
+  padding: 0 var(--page-padding) 40px;
+
+  background: transparent;
+}
+
+.post-card {
+  max-width: var(--content-width);
+
+  margin: 0 auto;
+
+  padding: 24px 0;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  background: transparent;
+}
+
+/* 8. COSMIC POST COLORS */
+
+.post-author strong,
+.post-content,
+.post-content p {
+  color: var(--text);
+}
+
+.post-author p {
+  color: var(--text-secondary);
+}
+
+.feature-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 14px;
+}
+
+.avatar,
+.profile-avatar {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+/* 9. FLOATING CREATE BUTTON */
+
+.floating-create {
+  position: fixed;
+  z-index: 250;
+
+  top: auto;
+  right: clamp(18px, 4vw, 55px);
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 28px);
+
+  left: auto;
+
+  width: clamp(58px, 11.8vw, 150px);
+  height: clamp(58px, 11.8vw, 150px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #a48aff,
+    #7650ff,
+    #6038df
+  );
+
+  color: white;
+
+  box-shadow:
+    0 0 25px rgba(133, 92, 255, .3),
+    0 0 65px rgba(133, 92, 255, .18);
+
+  transition:
+    left .45s cubic-bezier(.22, 1, .36, 1),
+    right .45s cubic-bezier(.22, 1, .36, 1),
+    bottom .45s cubic-bezier(.22, 1, .36, 1),
+    top .45s cubic-bezier(.22, 1, .36, 1),
+    transform .35s ease,
+    opacity .3s ease;
+}
+
+html[data-theme="light"] .floating-create,
+body.light-theme .floating-create {
+  background: linear-gradient(
+    145deg,
+    #f6c96c,
+    #d9952c,
+    #a96b19
+  );
+
+  box-shadow:
+    0 0 25px rgba(224, 157, 45, .35),
+    0 0 65px rgba(224, 157, 45, .2);
+}
+
+.floating-create svg {
+  width: 48%;
+  height: 48%;
+
+  fill: none;
+  stroke: white;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.floating-create:active {
+  transform: scale(.92);
+}
+
+/* 10. SCROLLING HEADER BEHAVIOUR */
+
+body.is-scrolling .top-chrome {
+  transform: translateY(-110%);
+}
+
+body.is-scrolling .bottom-nav {
+  transform: translateY(110%);
+}
+
+/* Plus moves to bottom-left while scrolling */
+
+body.is-scrolling .floating-create {
+  top: auto;
+  right: auto;
+
+  left: 12px;
+  bottom: calc(var(--safe-bottom) + 12px);
+
+  transform: scale(.78);
+}
+
+/* 11. PREMIUM BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 220;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  min-height: calc(var(--nav-height) + var(--safe-bottom));
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  gap: 0;
+
+  padding:
+    8px clamp(12px, 5vw, 65px)
+    calc(8px + var(--safe-bottom));
+
+  background: var(--bg);
+
+  border-top: 1px solid var(--border-soft);
+
+  transition:
+    transform .42s cubic-bezier(.22, 1, .36, 1),
+    background .4s ease;
+}
+
+.bottom-nav button {
+  flex: 1 1 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 58px;
+
+  padding: 5px;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: var(--accent);
+
+  transition:
+    color .3s ease,
+    transform .2s ease;
+}
+
+.bottom-nav button:hover,
+.bottom-nav button.active {
+  background: transparent;
+  color: var(--text);
+}
+
+.bottom-nav button:active {
+  transform: scale(.88);
+}
+
+/* 12. BOTTOM NAV ICONS */
+
+.bottom-nav button svg {
+  display: block;
+
+  width: clamp(27px, 4.7vw, 60px);
+  height: clamp(27px, 4.7vw, 60px);
+
+  fill: none;
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Messages emoji */
+
+.bottom-nav button .message-emoji {
+  font-size: clamp(27px, 4.7vw, 60px);
+  line-height: 1;
+}
+
+/* 13. POST ACTIONS */
+
+.post-actions {
+  border: 0;
+  background: transparent;
+}
+
+.post-actions button {
+  color: var(--accent);
+}
+
+.post-actions button:hover {
+  color: var(--text);
+}
+
+.post-actions .star-count {
+  color: var(--text-secondary);
+}
+
+/* 14. CREATE PAGE */
+
+.create-page {
+  background: var(--bg);
+}
+
+.create-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.create-tool {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* 15. INPUTS */
+
+input,
+textarea,
+select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+/* 16. PROFILE */
+
+.profile-card,
+.profile-stats {
+  color: var(--text);
+}
+
+.profile-avatar {
+  border: 1px solid var(--border);
+}
+
+/* 17. RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+
+  :root {
+    --header-height: 64px;
+    --nav-height: 66px;
+    --page-padding: 15px;
+  }
+
+  .top-header .brand {
+    font-size: 25px;
+    gap: 9px;
+  }
+
+  [data-theme-toggle] {
+    font-size: 29px;
+  }
+
+  .section-heading {
+    justify-content: flex-start;
+    gap: clamp(20px, 6vw, 34px);
+
+    min-height: 55px;
+    padding: 0 15px;
+  }
+
+  .section-heading button {
+    font-size: clamp(16px, 4.4vw, 23px);
+  }
+
+  .app-main {
+    padding-top:
+      calc(
+        var(--safe-top) +
+        var(--header-height) +
+        55px
+      );
+  }
+
+  .bottom-nav {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .bottom-nav button {
+    min-height: 48px;
+  }
+
+  .floating-create {
+    right: 18px;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+  }
+
+  .post-actions {
+    gap: 3px;
+  }
+}
+
+/* 18. SMALL DEVICES */
+
+@media (max-width: 360px) {
+
+  .top-header .brand {
+    font-size: 22px;
+  }
+
+  .section-heading {
+    gap: 18px;
+  }
+
+  .section-heading button {
+    font-size: 15px;
+  }
+
+  .bottom-nav button svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* 19. DESKTOP */
+
+@media (min-width: 1100px) {
+
+  .post-card {
+    padding: 32px 0;
+  }
+
+  .bottom-nav {
+    justify-content: space-around;
+  }
+}
+
+/* 20. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .top-chrome,
+  .bottom-nav,
+  .floating-create,
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
