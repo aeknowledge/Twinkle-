@@ -1,55 +1,200 @@
-async toggleStar(id) {
-  const post = this.posts.find(p => p.id === id);
 
-  if (!post) return;
+/* TWINKLE — Post Actions
+   Frontend-only demo. No backend or database required.
+*/
 
-  const starred = !post.starred;
+document.addEventListener("DOMContentLoaded", () => {
+  const post = document.querySelector("[data-welcome-post]");
 
-  post.starred = starred;
-  post.starCount = Math.max(
-    0,
-    (post.starCount || 0) + (starred ? 1 : -1)
-  );
+  if (!post) {
+    console.warn("TWINKLE: Welcome post was not found.");
+    return;
+  }
 
-  try {
-    // Save without re-rendering or removing the post.
-    await this.saveToDatabase(post);
+  const starButton = post.querySelector("[data-demo-star]");
+  const starIcon = starButton?.querySelector(".star-icon");
+  const starCount = post.querySelector("[data-demo-star-count]");
+  const commentButton = post.querySelector("[data-demo-comment]");
+  const repostButton = post.querySelector("[data-demo-repost]");
+  const saveButton = post.querySelector("[data-demo-save]");
+  const shareButton = post.querySelector("[data-demo-share]");
 
-    // Update only the clicked post's star button.
-    document.querySelectorAll(
-      `.post-card[data-post-id="${CSS.escape(id)}"]`
-    ).forEach(card => {
-      const star = card.querySelector(".star-action");
-      const icon = card.querySelector(".star-icon");
-      const count = card.querySelector(".star-count");
+  let starred = starButton?.getAttribute("aria-pressed") === "true";
+  let reposted = false;
+  let saved = false;
 
-      if (star) {
-        star.classList.toggle("starred", starred);
-        star.setAttribute("aria-pressed", String(starred));
+  let currentStarCount = Number(starCount?.textContent) || 0;
 
-        star.setAttribute(
-          "aria-label",
-          starred ? "Remove star" : "Star this post"
-        );
-      }
+  // Small status message for local feedback.
+  function showMessage(message) {
+    let notice = post.querySelector(".twinkle-action-notice");
 
-      if (icon) {
-        icon.textContent = starred ? "💫" : "⭐️";
-      }
+    if (!notice) {
+      notice = document.createElement("p");
+      notice.className = "twinkle-action-notice";
+      notice.setAttribute("role", "status");
+      notice.style.margin = "8px 0";
+      notice.style.fontSize = "13px";
+      notice.style.textAlign = "center";
+      post.appendChild(notice);
+    }
 
-      if (count) {
-        count.textContent = post.starCount;
-      }
-    });
+    notice.textContent = message;
 
-  } catch (error) {
-    // Restore the previous state if saving fails.
-    post.starred = !starred;
-    post.starCount = Math.max(
+    clearTimeout(notice.hideTimer);
+    notice.hideTimer = setTimeout(() => {
+      notice.textContent = "";
+    }, 2500);
+  }
+
+  // STAR
+  starButton?.addEventListener("click", () => {
+    starred = !starred;
+    currentStarCount = Math.max(
       0,
-      post.starCount + (starred ? -1 : 1)
+      currentStarCount + (starred ? 1 : -1)
     );
 
-    console.error("Unable to update star:", error);
-  }
-},
+    starButton.setAttribute("aria-pressed", String(starred));
+    starButton.setAttribute(
+      "aria-label",
+      starred ? "Remove star" : "Star this post"
+    );
+
+    starButton.classList.toggle("starred", starred);
+
+    if (starIcon) {
+      starIcon.textContent = starred ? "💫" : "⭐️";
+      starIcon.animate(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.35)" },
+          { transform: "scale(1)" }
+        ],
+        { duration: 280, easing: "ease-out" }
+      );
+    }
+
+    if (starCount) {
+      starCount.textContent = currentStarCount;
+    }
+  });
+
+  // COMMENT
+  commentButton?.addEventListener("click", () => {
+    let comments = post.querySelector(".twinkle-demo-comments");
+
+    if (!comments) {
+      comments = document.createElement("div");
+      comments.className = "twinkle-demo-comments";
+      comments.style.marginTop = "12px";
+
+      const heading = document.createElement("strong");
+      heading.textContent = "Comments";
+
+      const form = document.createElement("form");
+      form.style.display = "flex";
+      form.style.gap = "8px";
+      form.style.marginTop = "8px";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Write a comment...";
+      input.setAttribute("aria-label", "Write a comment");
+      input.style.flex = "1";
+      input.style.minWidth = "0";
+
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.textContent = "Send";
+
+      const list = document.createElement("div");
+      list.className = "twinkle-demo-comment-list";
+      list.style.marginTop = "10px";
+
+      form.append(input, submit);
+      comments.append(heading, form, list);
+      post.appendChild(comments);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const message = input.value.trim();
+        if (!message) return;
+
+        const item = document.createElement("p");
+        item.textContent = message;
+        item.style.margin = "8px 0";
+
+        list.appendChild(item);
+        input.value = "";
+        input.focus();
+      });
+    }
+
+    comments.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+    comments.querySelector("input")?.focus();
+  });
+
+  // REPOST
+  repostButton?.addEventListener("click", () => {
+    reposted = !reposted;
+
+    repostButton.setAttribute("aria-pressed", String(reposted));
+    repostButton.classList.toggle("reposted", reposted);
+    repostButton.setAttribute(
+      "aria-label",
+      reposted ? "Undo repost" : "Repost"
+    );
+
+    showMessage(
+      reposted ? "Post reposted locally." : "Repost undone."
+    );
+  });
+
+  // BOOKMARK
+  saveButton?.addEventListener("click", () => {
+    saved = !saved;
+
+    saveButton.setAttribute("aria-pressed", String(saved));
+    saveButton.classList.toggle("saved", saved);
+    saveButton.setAttribute(
+      "aria-label",
+      saved ? "Remove bookmark" : "Save post"
+    );
+
+    showMessage(
+      saved ? "Post saved locally." : "Post removed from saved items."
+    );
+  });
+
+  // SHARE
+  shareButton?.addEventListener("click", async () => {
+    const shareData = {
+      title: "TWINKLE",
+      text: "Check out this post on TWINKLE!"
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(
+          `${shareData.title}: ${shareData.text}`
+        );
+        showMessage("Share text copied.");
+      } else {
+        showMessage("Sharing is not available in this browser.");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        showMessage("Unable to share this post.");
+        console.error("TWINKLE share error:", error);
+      }
+    }
+  });
+});
