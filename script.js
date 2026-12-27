@@ -1,4 +1,3 @@
-
 /* =========================================================
    TWINKLE — COMPLETE COSMIC SCRIPT.JS
    Theme • Navigation • Scrolling • Post Actions
@@ -65,7 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
     applyTheme(currentTheme === "dark" ? "light" : "dark");
 
   });
-
 
   /* =======================================================
      3. PAGE NAVIGATION
@@ -145,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   navigateTo("hub");
 
-
   /* =======================================================
      4. SCROLLING HEADER AND BOTTOM NAVIGATION
      ======================================================= */
@@ -183,7 +180,6 @@ document.addEventListener("DOMContentLoaded", () => {
     passive: true
   });
 
-
   /* =======================================================
      5. FLOATING CREATE BUTTON
      ======================================================= */
@@ -217,7 +213,6 @@ document.addEventListener("DOMContentLoaded", () => {
       navigateTo("hub");
 
     });
-
 
   /* =======================================================
      6. CREATE POST
@@ -332,7 +327,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
   /* =======================================================
      7. ADD FEELING / EMOJI
      ======================================================= */
@@ -356,7 +350,6 @@ document.addEventListener("DOMContentLoaded", () => {
       text.focus();
 
     });
-
 
   /* =======================================================
      8. PUBLISH POST
@@ -450,7 +443,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-
   /* =======================================================
      9. POST ACTIONS — WELCOME POST
      ======================================================= */
@@ -498,7 +490,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* STAR */
 
     starButton?.addEventListener("click", () => {
@@ -540,7 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
     });
-
 
     /* COMMENT */
 
@@ -605,7 +595,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     /* REPOST */
 
     repostButton?.addEventListener("click", () => {
@@ -626,7 +615,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
     });
-
 
     /* BOOKMARK */
 
@@ -652,7 +640,6 @@ document.addEventListener("DOMContentLoaded", () => {
       renderSavedPosts();
 
     });
-
 
     /* SHARE */
 
@@ -693,7 +680,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     /* SAVED POSTS */
 
     function renderSavedPosts() {
@@ -726,7 +712,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-
   /* =======================================================
      10. SEARCH
      ======================================================= */
@@ -755,7 +740,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   });
-
 
   /* =======================================================
      11. GLOBAL STATUS MESSAGE
@@ -804,7 +788,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2800);
 
   }
-
 
   /* =======================================================
      12. INITIAL STATE
