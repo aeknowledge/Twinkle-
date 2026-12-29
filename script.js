@@ -1,63 +1,28 @@
-
-/* =========================================================
-   TWINKLE — PERMANENT POST STORAGE AND NAVIGATION
-   Browser storage • Posts • Comments • Stars • Reposts
-   Bookmarks • Full-screen navigation • Post management
-   ========================================================= */
-
+/* TWINKLE — integrated browser app. Local-only persistence; no server required. */
 document.addEventListener("DOMContentLoaded", () => {
-
-  /* =======================================================
-     1. ELEMENTS AND STORAGE
-     ======================================================= */
-
-  const body = document.body;
-  const html = document.documentElement;
-
+  const body = document.body, html = document.documentElement;
   const appMain = document.querySelector("[data-scroll-area]");
   const themeButton = document.querySelector("[data-theme-toggle]");
   const feed = document.querySelector("[data-feed]");
-
-  const STORAGE_KEY = "twinkle-permanent-data-v1";
-  const USER_KEY = "twinkle-browser-user-v1";
-
-  let currentPage = "hub";
-  let previousPage = "hub";
-  let currentPostId = null;
-  let navigationHistory = [];
-
-  let selectedMedia = null;
-  let selectedMediaType = null;
-
-  let posts = [];
-
-  /* Each browser gets a persistent local user identity. */
+  const STORAGE_KEY = "twinkle-permanent-data-v1", USER_KEY = "twinkle-browser-user-v1";
+  let currentPage = "hub", currentPostId = null, navigationHistory = [];
+  let selectedMedia = null, selectedMediaType = null, posts = [];
+  const uid = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   function getUserId() {
     try {
       let id = localStorage.getItem(USER_KEY);
-
       if (!id) {
-        id = "user-" + (
-          crypto.randomUUID
-            ? crypto.randomUUID()
-            : Date.now() + "-" + Math.random().toString(36).slice(2)
-        );
-
+        id = "user-" + uid();
         localStorage.setItem(USER_KEY, id);
       }
-
       return id;
-    } catch (error) {
+    } catch {
       return "temporary-user";
     }
   }
 
   const userId = getUserId();
-
-  /* =======================================================
-     2. PERMANENT STORAGE
-     ======================================================= */
 
   const welcomePost = {
     id: "twinkle-welcome",
@@ -78,124 +43,67 @@ document.addEventListener("DOMContentLoaded", () => {
     createdAt: Date.now()
   };
 
-  function loadPosts() {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-
-      if (stored) {
-        const parsed = JSON.parse(stored);
-
-        if (Array.isArray(parsed)) {
-          posts = parsed;
-        }
-      } else {
-        posts = [welcomePost];
-        savePosts();
-      }
-
-    } catch (error) {
-      console.warn("TWINKLE: Could not load saved posts.", error);
-      posts = [welcomePost];
+  function showGlobalMessage(message) {
+    let n = document.querySelector(".twinkle-global-notice");
+    if (!n) {
+      n = document.createElement("div");
+      n.className = "twinkle-global-notice";
+      n.setAttribute("role", "status");
+      body.append(n);
     }
-
-    if (!posts.some(post => post.id === "twinkle-welcome")) {
-      posts.unshift(welcomePost);
-      savePosts();
-    }
+    n.textContent = message;
+    n.style.display = "block";
+    clearTimeout(n.hideTimer);
+    n.hideTimer = setTimeout(() => n.style.display = "none", 2800);
   }
 
   function savePosts() {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(posts)
-      );
-
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
       return true;
-
-    } catch (error) {
-      console.error("TWINKLE: Storage limit reached.", error);
-
-      showGlobalMessage(
-        "Your browser storage is full. Please remove some large attachments."
-      );
-
+    } catch (e) {
+      showGlobalMessage("Browser storage is full. Remove a large attachment.");
       return false;
     }
   }
 
-  function getPost(id) {
-    return posts.find(post => post.id === id);
-  }
-
-  function getSavedCount(post) {
-    return post.savedBy?.length || 0;
-  }
-
-  function isStarred(post) {
-    return post.stars?.includes(userId) || false;
-  }
-
-  function isReposted(post) {
-    return post.reposts?.includes(userId) || false;
-  }
-
-  function isSaved(post) {
-    return post.savedBy?.includes(userId) || false;
-  }
-
-  /* =======================================================
-     3. THEME SWITCHING
-     ======================================================= */
-
-  function applyTheme(theme) {
-    html.dataset.theme = theme;
-    body.dataset.theme = theme;
-    body.classList.toggle("light-theme", theme === "light");
-
-    if (themeButton) {
-      themeButton.innerHTML =
-        theme === "dark"
-          ? "<span>🌙</span>"
-          : "<span>✨</span>";
-
-      themeButton.setAttribute(
-        "aria-label",
-        theme === "dark"
-          ? "Switch to light theme"
-          : "Switch to dark theme"
-      );
-    }
-
+  function loadPosts() {
     try {
-      localStorage.setItem("twinkle-theme", theme);
-    } catch (error) {
-      console.warn("TWINKLE: Theme preference unavailable.");
+      const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      posts = Array.isArray(p) ? p : [welcomePost];
+      if (!posts.some(x => x.id === "twinkle-welcome")) posts.unshift(welcomePost);
+      savePosts();
+    } catch {
+      posts = [welcomePost];
     }
   }
 
-  let savedTheme = "dark";
+  const getPost = id => posts.find(p => p.id === id);
+  const has = (p, k) => Array.isArray(p[k]) && p[k].includes(userId);
 
-  try {
-    savedTheme = localStorage.getItem("twinkle-theme") || "dark";
-  } catch (error) {}
-
-  applyTheme(savedTheme);
-
-  themeButton?.addEventListener("click", () => {
-    applyTheme(
-      html.dataset.theme === "dark" ? "light" : "dark"
+  function applyTheme(t) {
+    html.dataset.theme = t;
+    body.dataset.theme = t;
+    themeButton.textContent = t === "dark" ? "🌙" : "✨";
+    themeButton.setAttribute(
+      "aria-label",
+      t === "dark" ? "Switch to light theme" : "Switch to dark theme"
     );
-  });
+    try {
+      localStorage.setItem("twinkle-theme", t);
+    } catch {}
+  }
 
-  /* =======================================================
-     4. PAGE NAVIGATION AND FULL-SCREEN SCREENS
-     ======================================================= */
+  applyTheme(localStorage.getItem("twinkle-theme") || "dark");
 
-  const pages = document.querySelectorAll("[data-page]");
-  const navigationButtons = document.querySelectorAll("[data-nav]");
+  themeButton.addEventListener("click", () =>
+    applyTheme(html.dataset.theme === "dark" ? "light" : "dark")
+  );
 
-  const fullScreenPages = [
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const nav = [...document.querySelectorAll("[data-nav]")];
+
+  const full = [
     "ai",
     "search",
     "messages",
@@ -207,648 +115,319 @@ document.addEventListener("DOMContentLoaded", () => {
     "explore"
   ];
 
-  function navigateTo(pageName, remember = true) {
-    const target = document.querySelector(
-      `[data-page="${pageName}"]`
-    );
+  function navigateTo(name, remember = true) {
+    if (!pages.some(p => p.dataset.page === name)) return;
 
-    if (!target) return;
-
-    if (remember && currentPage !== pageName) {
+    if (remember && currentPage !== name) {
       navigationHistory.push(currentPage);
     }
 
-    currentPage = pageName;
+    currentPage = name;
 
-    pages.forEach(page => {
-      const active = page.dataset.page === pageName;
-
-      page.hidden = !active;
-      page.classList.remove("is-entering");
-
-      if (active) {
-        void page.offsetWidth;
-        page.classList.add("is-entering");
-      }
+    pages.forEach(p => {
+      p.hidden = p.dataset.page !== name;
+      p.classList.toggle("is-entering", !p.hidden);
     });
 
-    navigationButtons.forEach(button => {
-      const active = button.dataset.nav === pageName;
+    nav.forEach(b => {
+      const active = b.dataset.nav === name;
+      b.classList.toggle("active", active);
 
-      button.classList.toggle("active", active);
-
-      if (active) {
-        button.setAttribute("aria-current", "page");
-      } else {
-        button.removeAttribute("aria-current");
-      }
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
     });
 
-    body.classList.toggle(
-      "is-fullscreen",
-      fullScreenPages.includes(pageName)
-    );
+    body.classList.toggle("is-fullscreen", full.includes(name));
+    body.classList.toggle("is-composing", name === "create");
+    body.classList.toggle("is-detail", name === "post-detail");
 
-    body.classList.toggle(
-      "is-composing",
-      pageName === "create"
-    );
-
-    body.classList.toggle(
-      "is-detail",
-      pageName === "post-detail"
-    );
-
-    body.classList.remove("is-scrolling");
-
-    if (appMain) {
-      appMain.scrollTo({
-        top: 0,
-        behavior: "instant"
-      });
-    }
-
+    appMain.scrollTo({ top: 0, behavior: "instant" });
     updateFloatingButton();
   }
 
   function goBack() {
-    const previous = navigationHistory.pop() || "hub";
-
-    if (currentPage === "post-detail") {
-      currentPostId = null;
-    }
-
-    navigateTo(previous, false);
+    navigateTo(navigationHistory.pop() || "hub", false);
+    if (currentPage !== "post-detail") currentPostId = null;
   }
 
-  navigationButtons.forEach(button => {
-    button.addEventListener("click", event => {
-      event.preventDefault();
-
-      const destination = button.dataset.nav;
-
-      if (destination === currentPage) return;
-
-      navigateTo(destination);
-    });
-  });
-
-  document.querySelectorAll("[data-screen-back]").forEach(button => {
-    button.addEventListener("click", goBack);
-  });
-
-  document.querySelector("[data-post-back]")
-    ?.addEventListener("click", goBack);
-
-  navigateTo("hub", false);
-
-  /* =======================================================
-     5. SCROLLING
-     ======================================================= */
-
-  let scrollTimer = null;
-  let previousScrollPosition = 0;
-
-  function handleScroll() {
-    if (!appMain || body.classList.contains("is-fullscreen")
-        || body.classList.contains("is-detail")) {
-      return;
-    }
-
-    const position = appMain.scrollTop;
-
-    if (Math.abs(position - previousScrollPosition) > 1) {
-      body.classList.add("is-scrolling");
-      previousScrollPosition = position;
-    }
-
-    clearTimeout(scrollTimer);
-
-    scrollTimer = setTimeout(() => {
-      body.classList.remove("is-scrolling");
-      previousScrollPosition = appMain.scrollTop;
-    }, 650);
-  }
-
-  appMain?.addEventListener("scroll", handleScroll, {
-    passive: true
-  });
-
-  /* =======================================================
-     6. FLOATING CREATE BUTTON
-     ======================================================= */
-
-  const floatingCreate = document.querySelector(
-    ".floating-create"
+  nav.forEach(b =>
+    b.addEventListener("click", e => {
+      e.preventDefault();
+      navigateTo(b.dataset.nav);
+    })
   );
 
-  function updateFloatingButton() {
-    if (!floatingCreate) return;
+  document.querySelectorAll("[data-screen-back]").forEach(b =>
+    b.addEventListener("click", goBack)
+  );
 
-    const hide = [
-      "create",
-      "post-detail",
-      ...fullScreenPages
-    ].includes(currentPage);
+  document.querySelector("[data-post-back]").addEventListener("click", goBack);
 
-    floatingCreate.style.opacity = hide ? "0" : "";
-    floatingCreate.style.pointerEvents = hide ? "none" : "";
-  }
-
-  floatingCreate?.addEventListener("click", () => {
-    navigateTo("create");
+  document.querySelector("[data-cancel-create]").addEventListener("click", () => {
+    clearComposer();
+    navigateTo("hub");
   });
 
-  document.querySelector("[data-cancel-create]")
-    ?.addEventListener("click", () => {
-      selectedMedia = null;
-      selectedMediaType = null;
-      navigateTo("hub");
-    });
+  const floating = document.querySelector(".floating-create");
 
-  /* =======================================================
-     7. POST HTML GENERATION
-     ======================================================= */
+  function updateFloatingButton() {
+    floating.style.display =
+      ["create", "post-detail", ...full].includes(currentPage) ? "none" : "";
+  }
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
+  floating.addEventListener("click", () => navigateTo("create"));
+
+  function escapeHTML(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#039;"
-    })[character]);
+    }[c]));
   }
 
-  function renderPost(post) {
-    const starred = isStarred(post);
-    const reposted = isReposted(post);
-    const saved = isSaved(post);
+  function renderPost(p) {
+    const star = has(p, "stars");
+    const repost = has(p, "reposts");
+    const saved = has(p, "savedBy");
 
-    const starCount =
-      (Number(post.starBaseCount) || 0) +
-      (post.stars?.length || 0);
-
-    const commentCount = post.comments?.length || 0;
-    const repostCount = post.reposts?.length || 0;
-
-    const content = (post.text || [])
-      .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
-      .join("");
-
-    let mediaHTML = "";
-
-    if (post.media) {
-      mediaHTML = post.mediaType === "video"
-        ? `<video class="post-media" src="${post.media}" controls playsinline></video>`
-        : `<img class="post-media" src="${post.media}" alt="Post attachment">`;
-    }
-
-    const welcomeVisual = post.isWelcome
-      ? `<div class="post-image">
-           <span class="post-star">✦</span>
-           <strong>CONNECT. DISCOVER. CREATE.</strong>
-           <small>A world of possibilities.</small>
-         </div>`
+    const media = p.media
+      ? p.mediaType === "video"
+        ? `<video class="post-media" src="${p.media}" controls playsinline></video>`
+        : `<img class="post-media" src="${p.media}" alt="Post attachment">`
       : "";
 
     return `
-      <article class="post-card"
-        data-post-id="${escapeHTML(post.id)}">
-
+      <article class="post-card" data-post-id="${escapeHTML(p.id)}">
         <div class="post-top-row">
-
           <div class="post-header">
             <div class="avatar post-avatar">✦</div>
             <div class="post-author">
-              <strong>${escapeHTML(post.author || "TWINKLE User")}</strong>
-              <small>${escapeHTML(post.username || "@you")}</small>
+              <strong>${escapeHTML(p.author || "TWINKLE User")}</strong>
+              <small>${escapeHTML(p.username || "@you")}</small>
             </div>
           </div>
-
-          <button class="post-menu-button"
-            data-open-post-menu
-            aria-label="Post options"
-            type="button">⋯</button>
-
+          <button class="post-menu-button" data-open-post-menu aria-label="Post options" type="button">⋯</button>
         </div>
 
         <div class="post-content">
-          ${content}
-          ${mediaHTML}
+          ${(p.text || []).map(x => `<p>${escapeHTML(x)}</p>`).join("")}
+          ${media}
         </div>
 
-        ${welcomeVisual}
+        ${p.isWelcome
+          ? '<div class="post-image"><span class="post-star">✦</span><strong>CONNECT. DISCOVER. CREATE.</strong><small>A world of possibilities.</small></div>'
+          : ""}
 
         <div class="post-actions">
-
-          <button class="star-action ${starred ? "starred" : ""}"
-            data-post-star
-            aria-pressed="${starred}"
-            aria-label="${starred ? "Remove star" : "Star this post"}"
-            type="button">
-
-            <span class="star-icon" aria-hidden="true">
-              ${starred ? "💫" : "⭐️"}
-            </span>
-
-            <span class="star-count">${starCount}</span>
-
+          <button class="star-action ${star ? "starred" : ""}" data-post-star aria-pressed="${star}" type="button">
+            <span class="star-icon">${star ? "💫" : "⭐️"}</span>
+            <span>${(Number(p.starBaseCount) || 0) + (p.stars?.length || 0)}</span>
           </button>
 
-          <button data-post-comment
-            aria-label="Comment" title="Comment" type="button">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
-            </svg>
-
-            <span class="action-count">${commentCount}</span>
-
+          <button data-post-comment type="button" aria-label="Comment">
+            ♡ <span>${p.comments?.length || 0}</span>
           </button>
 
-          <button data-post-repost
-            class="${reposted ? "reposted" : ""}"
-            aria-pressed="${reposted}"
-            aria-label="${reposted ? "Undo repost" : "Repost"}"
-            title="Repost" type="button">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 7V3l-4 4"/>
-              <path d="M4 17v4l4-4"/>
-              <path d="M20 7a8 8 0 0 0-14-3"/>
-              <path d="M4 17a8 8 0 0 0 14 3"/>
-            </svg>
-
-            <span class="action-count">${repostCount}</span>
-
+          <button data-post-repost class="${repost ? "reposted" : ""}" aria-pressed="${repost}" type="button">
+            ⇄ <span>${p.reposts?.length || 0}</span>
           </button>
 
-          <button data-post-save
-            class="${saved ? "saved" : ""}"
-            aria-pressed="${saved}"
-            aria-label="${saved ? "Remove bookmark" : "Save post"}"
-            title="Save post" type="button">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
-            </svg>
-
-          </button>
-
-          <button data-post-share
-            aria-label="Share post" title="Share post" type="button">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <path d="m8.7 10.6 6.6-4.2"/>
-              <path d="m8.7 13.4 6.6 4.2"/>
-            </svg>
-
-          </button>
-
+          <button data-post-save class="${saved ? "saved" : ""}" aria-pressed="${saved}" type="button">▣</button>
+          <button data-post-share type="button" aria-label="Share">↗</button>
         </div>
       </article>
     `;
   }
 
-  /* =======================================================
-     8. RENDER AND RESTORE ALL POSTS
-     ======================================================= */
-
   function renderFeed() {
     if (!feed) return;
 
-    const welcome = posts.find(
-      post => post.id === "twinkle-welcome"
-    );
+    const welcome = posts.find(p => p.id === "twinkle-welcome");
+    const other = posts
+      .filter(p => p.id !== "twinkle-welcome")
+      .sort((a, b) => b.createdAt - a.createdAt);
 
-    const otherPosts = posts.filter(
-      post => post.id !== "twinkle-welcome"
-    );
-
-    const ordered = [
-      ...(welcome ? [welcome] : []),
-      ...otherPosts.sort((a, b) => b.createdAt - a.createdAt)
-    ];
-
-    feed.innerHTML = ordered
+    feed.innerHTML = [...(welcome ? [welcome] : []), ...other]
       .map(renderPost)
       .join("");
   }
 
-  /* =======================================================
-     9. POST DETAIL SCREEN
-     ======================================================= */
+  function renderSavedPosts() {
+    const box = document.querySelector("[data-saved-feed]");
+    const empty = document.querySelector("[data-saved-empty]");
+    const saved = posts.filter(p => has(p, "savedBy"));
 
-  function openPost(postId) {
-    const post = getPost(postId);
+    box.innerHTML = saved.map(renderPost).join("");
+    empty.hidden = saved.length > 0;
+  }
 
-    if (!post) return;
+  function renderComments() {
+    const list = document.querySelector("[data-comments-list]");
+    const p = getPost(currentPostId);
 
-    currentPostId = postId;
+    if (!list || !p) return;
 
-    const detailContainer = document.querySelector(
-      "[data-detail-post]"
-    );
+    list.innerHTML = p.comments?.length
+      ? p.comments.map(c => `
+          <div class="comment-item" data-comment-id="${escapeHTML(c.id)}">
+            <p>
+              <strong>${escapeHTML(c.author)}</strong><br>
+              ${escapeHTML(c.text)}
+            </p>
+            ${c.userId === userId
+              ? '<button class="delete-comment" data-delete-comment type="button">Delete</button>'
+              : ""}
+          </div>
+        `).join("")
+      : '<div class="empty-state"><p>No comments yet. Start the conversation.</p></div>';
+  }
 
-    if (!detailContainer) return;
+  function openPost(id) {
+    const p = getPost(id);
+    if (!p) return;
 
-    detailContainer.innerHTML = renderPost(post);
-
+    currentPostId = id;
+    document.querySelector("[data-detail-post]").innerHTML = renderPost(p);
     renderComments();
 
-    const menu = document.querySelector("[data-detail-menu]");
+    document.querySelector("[data-save-detail]").textContent =
+      has(p, "savedBy") ? "Remove saved post" : "Save post";
 
-    if (menu) menu.hidden = true;
-
-    const saveButton = document.querySelector("[data-save-detail]");
-
-    if (saveButton) {
-      saveButton.textContent = isSaved(post)
-        ? "Remove saved post"
-        : "Save post";
-    }
-
+    document.querySelector("[data-detail-menu]").hidden = true;
     navigateTo("post-detail");
   }
 
-  /* =======================================================
-     10. POST INTERACTIONS
-     ======================================================= */
-
-  function animateCount(element) {
-    if (!element) return;
-
-    element.classList.remove("count-pop");
-
-    void element.offsetWidth;
-
-    element.classList.add("count-pop");
-  }
-
-  function updatePostViews(post) {
+  function refresh(p) {
     renderFeed();
-
-    if (currentPage === "post-detail" &&
-        currentPostId === post.id) {
-
-      const detail = document.querySelector("[data-detail-post]");
-
-      if (detail) {
-        detail.innerHTML = renderPost(post);
-      }
-
-      renderComments();
-    }
-
     renderSavedPosts();
+
+    if (currentPage === "post-detail" && currentPostId === p.id) {
+      document.querySelector("[data-detail-post]").innerHTML = renderPost(p);
+      renderComments();
+
+      document.querySelector("[data-save-detail]").textContent =
+        has(p, "savedBy") ? "Remove saved post" : "Save post";
+    }
   }
 
-  function handlePostAction(event) {
-    const button = event.target.closest("button");
-
-    if (!button) return false;
-
-    const article = button.closest("[data-post-id]");
-
-    if (!article) return false;
-
-    const post = getPost(article.dataset.postId);
-
-    if (!post) return false;
-
-    /* STAR */
-
-    if (button.matches("[data-post-star]")) {
-
-      const wasStarred = isStarred(post);
-
-      post.stars = post.stars || [];
-
-      if (wasStarred) {
-        post.stars = post.stars.filter(id => id !== userId);
-      } else {
-        post.stars.push(userId);
-      }
-
-      savePosts();
-      updatePostViews(post);
-
-      const icon = document.querySelector(
-        `[data-post-id="${post.id}"] .star-icon`
-      );
-
-      icon?.classList.add("star-pop");
-
-      return true;
-    }
-
-    /* REPOST */
-
-    if (button.matches("[data-post-repost]")) {
-
-      post.reposts = post.reposts || [];
-
-      if (isReposted(post)) {
-        post.reposts = post.reposts.filter(id => id !== userId);
-      } else {
-        post.reposts.push(userId);
-      }
-
-      savePosts();
-      updatePostViews(post);
-
-      showGlobalMessage(
-        isReposted(post)
-          ? "Post reposted."
-          : "Repost removed."
-      );
-
-      return true;
-    }
-
-    /* BOOKMARK */
-
-    if (button.matches("[data-post-save]")) {
-
-      post.savedBy = post.savedBy || [];
-
-      if (isSaved(post)) {
-        post.savedBy = post.savedBy.filter(id => id !== userId);
-      } else {
-        post.savedBy.push(userId);
-      }
-
-      savePosts();
-      updatePostViews(post);
-
-      showGlobalMessage(
-        isSaved(post)
-          ? "Post saved."
-          : "Post removed from saved posts."
-      );
-
-      return true;
-    }
-
-    /* COMMENT */
-
-    if (button.matches("[data-post-comment]")) {
-      openPost(post.id);
-
-      setTimeout(() => {
-        document.querySelector("[data-comment-input]")?.focus();
-      }, 250);
-
-      return true;
-    }
-
-    /* SHARE */
-
-    if (button.matches("[data-post-share]")) {
-      sharePost(post);
-      return true;
-    }
-
-    /* OPEN POST MENU / DETAILS */
-
-    if (button.matches("[data-open-post-menu]")) {
-      openPost(post.id);
-      return true;
-    }
-
-    return false;
-  }
-
-  document.addEventListener("click", event => {
-    handlePostAction(event);
-  });
-
-  /* Open a post when its content is tapped. */
-
-  document.addEventListener("click", event => {
-
-    const article = event.target.closest(
-      ".post-card[data-post-id]"
-    );
-
-    if (!article) return;
-
-    if (event.target.closest("button, input, video, a")) {
-      return;
-    }
-
-    if (event.target.closest("[data-post-id]") !== article) {
-      return;
-    }
-
-    openPost(article.dataset.postId);
-
-  });
-
-  /* =======================================================
-     11. SHARE POST
-     ======================================================= */
-
-  async function sharePost(post) {
-
-    const shareData = {
+  async function sharePost(p) {
+    const data = {
       title: "TWINKLE",
-      text: (post.text || []).join("\n") ||
-        "Check out this post on TWINKLE!"
+      text: (p.text || []).join("\n") || "Check out this post on TWINKLE!"
     };
 
     try {
-
       if (navigator.share) {
-        await navigator.share(shareData);
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(
-          `${shareData.title}\n${shareData.text}`
-        );
-
-        showGlobalMessage("Post text copied.");
+        await navigator.share(data);
       } else {
-        showGlobalMessage("Sharing is unavailable.");
+        await navigator.clipboard.writeText(data.title + "\n" + data.text);
+        showGlobalMessage("Post text copied.");
       }
-
-    } catch (error) {
-      if (error.name !== "AbortError") {
+    } catch (e) {
+      if (e.name !== "AbortError") {
         showGlobalMessage("Unable to share this post.");
       }
     }
   }
 
-  /* =======================================================
-     12. COMMENTS
-     ======================================================= */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    const article = b?.closest("[data-post-id]");
 
-  function renderComments() {
+    if (b && article) {
+      const p = getPost(article.dataset.postId);
+      if (!p) return;
 
-    const list = document.querySelector("[data-comments-list]");
+      if (b.matches("[data-post-star],[data-post-repost],[data-post-save]")) {
+        const key = b.matches("[data-post-star]")
+          ? "stars"
+          : b.matches("[data-post-repost]")
+            ? "reposts"
+            : "savedBy";
 
-    if (!list || !currentPostId) return;
+        p[key] = p[key] || [];
+        p[key] = has(p, key)
+          ? p[key].filter(x => x !== userId)
+          : [...p[key], userId];
 
-    const post = getPost(currentPostId);
+        savePosts();
+        refresh(p);
 
-    if (!post) return;
-
-    post.comments = post.comments || [];
-
-    if (!post.comments.length) {
-      list.innerHTML = `
-        <div class="empty-state">
-          <p>No comments yet. Start the conversation.</p>
-        </div>
-      `;
-      return;
-    }
-
-    list.innerHTML = post.comments.map(comment => `
-      <div class="comment-item"
-        data-comment-id="${escapeHTML(comment.id)}">
-
-        <p>
-          <strong>${escapeHTML(comment.author)}</strong><br>
-          ${escapeHTML(comment.text)}
-        </p>
-
-        ${comment.userId === userId
-          ? `<button class="delete-comment"
-              data-delete-comment type="button">
-              Delete
-            </button>`
-          : ""
+        if (key !== "stars") {
+          showGlobalMessage(
+            key === "reposts"
+              ? (has(p, key) ? "Post reposted." : "Repost removed.")
+              : (has(p, key) ? "Post saved." : "Post removed from saved posts.")
+          );
         }
 
-      </div>
-    `).join("");
-  }
+        return;
+      }
 
-  const commentForm = document.querySelector("[data-comment-form]");
+      if (b.matches("[data-post-comment]")) {
+        openPost(p.id);
+        setTimeout(() => document.querySelector("[data-comment-input]").focus(), 150);
+        return;
+      }
 
-  commentForm?.addEventListener("submit", event => {
+      if (b.matches("[data-post-share]")) {
+        sharePost(p);
+        return;
+      }
 
-    event.preventDefault();
+      if (b.matches("[data-open-post-menu]")) {
+        openPost(p.id);
+        return;
+      }
+    }
+
+    const del = e.target.closest("[data-delete-comment]");
+
+    if (del) {
+      const row = del.closest("[data-comment-id]");
+      const p = getPost(currentPostId);
+
+      if (p && row) {
+        p.comments = p.comments.filter(
+          c => c.id !== row.dataset.commentId || c.userId !== userId
+        );
+
+        savePosts();
+        renderComments();
+        renderFeed();
+      }
+    }
+
+    if (e.target.closest("[data-detail-menu-button]")) {
+      const m = document.querySelector("[data-detail-menu]");
+      m.hidden = !m.hidden;
+    } else if (!e.target.closest("[data-detail-menu]")) {
+      document.querySelector("[data-detail-menu]").hidden = true;
+    }
+  });
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".post-card[data-post-id]");
+
+    if (a && !e.target.closest("button,input,video,a")) {
+      openPost(a.dataset.postId);
+    }
+  });
+
+  document.querySelector("[data-comment-form]").addEventListener("submit", e => {
+    e.preventDefault();
 
     const input = document.querySelector("[data-comment-input]");
-    const message = input?.value.trim();
+    const message = input.value.trim();
+    const p = getPost(currentPostId);
 
-    if (!message || !currentPostId) return;
+    if (!message || !p) return;
 
-    const post = getPost(currentPostId);
-
-    if (!post) return;
-
-    post.comments = post.comments || [];
-
-    post.comments.push({
-      id: crypto.randomUUID
-        ? crypto.randomUUID()
-        : String(Date.now()),
+    p.comments = p.comments || [];
+    p.comments.push({
+      id: uid(),
       userId,
       author: "You",
       text: message,
@@ -856,538 +435,245 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!savePosts()) {
-      post.comments.pop();
+      p.comments.pop();
       return;
     }
 
     input.value = "";
-
     renderComments();
     renderFeed();
-
     input.focus();
-
   });
 
-  document.addEventListener("click", event => {
+  document.querySelector("[data-edit-post]").addEventListener("click", () => {
+    const p = getPost(currentPostId);
 
-    const deleteButton = event.target.closest(
-      "[data-delete-comment]"
-    );
+    if (!p || p.author !== "Your TWINKLE space") {
+      showGlobalMessage("You can only edit your own posts.");
+      return;
+    }
 
-    if (!deleteButton) return;
+    const v = prompt("Edit your post:", (p.text || []).join("\n\n"));
+    if (v === null) return;
 
-    const commentItem = deleteButton.closest(
-      "[data-comment-id]"
-    );
+    const clean = v.trim();
 
-    const post = getPost(currentPostId);
+    if (!clean && !p.media) {
+      showGlobalMessage("A post cannot be empty.");
+      return;
+    }
 
-    if (!post || !commentItem) return;
+    p.text = clean ? clean.split(/\n\s*\n/) : [];
+    savePosts();
+    refresh(p);
+    showGlobalMessage("Post updated.");
 
-    const commentId = commentItem.dataset.commentId;
+    document.querySelector("[data-detail-menu]").hidden = true;
+  });
 
-    const comment = post.comments.find(
-      item => item.id === commentId
-    );
+  document.querySelector("[data-delete-post]").addEventListener("click", () => {
+    const p = getPost(currentPostId);
 
-    if (!comment || comment.userId !== userId) return;
+    if (!p || p.id === "twinkle-welcome" || p.author !== "Your TWINKLE space") {
+      showGlobalMessage("This post cannot be deleted.");
+      return;
+    }
 
-    post.comments = post.comments.filter(
-      item => item.id !== commentId
-    );
+    if (!confirm("Are you sure you want to delete this post?")) return;
+
+    posts = posts.filter(x => x.id !== p.id);
+    savePosts();
+    currentPostId = null;
+    renderFeed();
+    renderSavedPosts();
+    showGlobalMessage("Post deleted.");
+    goBack();
+  });
+
+  document.querySelector("[data-save-detail]").addEventListener("click", () => {
+    const p = getPost(currentPostId);
+    if (!p) return;
+
+    p.savedBy = p.savedBy || [];
+    p.savedBy = has(p, "savedBy")
+      ? p.savedBy.filter(x => x !== userId)
+      : [...p.savedBy, userId];
 
     savePosts();
+    refresh(p);
 
-    renderComments();
-    renderFeed();
-
+    showGlobalMessage(has(p, "savedBy") ? "Post saved." : "Post unsaved.");
+    document.querySelector("[data-detail-menu]").hidden = true;
   });
 
-  /* =======================================================
-     13. THREE-DOT POST MENU
-     ======================================================= */
-
-  const detailMenuButton = document.querySelector(
-    "[data-detail-menu-button]"
-  );
-
-  const detailMenu = document.querySelector(
-    "[data-detail-menu]"
-  );
-
-  detailMenuButton?.addEventListener("click", event => {
-    event.stopPropagation();
-
-    if (detailMenu) {
-      detailMenu.hidden = !detailMenu.hidden;
-    }
-  });
-
-  document.addEventListener("click", event => {
-
-    if (
-      detailMenu &&
-      !event.target.closest("[data-detail-menu]") &&
-      !event.target.closest("[data-detail-menu-button]")
-    ) {
-      detailMenu.hidden = true;
+  document.querySelector("[data-report-post]").addEventListener("click", () => {
+    if (confirm("Would you like to report this post?")) {
+      showGlobalMessage("Report recorded locally. Reporting requires a backend.");
     }
 
+    document.querySelector("[data-detail-menu]").hidden = true;
   });
 
-  /* EDIT POST */
+  const create = document.querySelector('[data-page="create"]');
+  const textInput = create.querySelector("[data-post-text]");
+  const publish = create.querySelector("[data-publish]");
+  const preview = create.querySelector("[data-media-preview]");
+  const previewContent = create.querySelector("[data-preview-content]");
 
-  document.querySelector("[data-edit-post]")
-    ?.addEventListener("click", () => {
-
-      const post = getPost(currentPostId);
-
-      if (!post) return;
-
-      if (post.author !== "Your TWINKLE space") {
-        showGlobalMessage("You can only edit your own posts.");
-        return;
-      }
-
-      const updatedText = prompt(
-        "Edit your post:",
-        (post.text || []).join("\n\n")
-      );
-
-      if (updatedText === null) return;
-
-      const cleaned = updatedText.trim();
-
-      if (!cleaned && !post.media) {
-        showGlobalMessage("A post cannot be empty.");
-        return;
-      }
-
-      post.text = cleaned
-        ? cleaned.split(/\n\s*\n/)
-        : [];
-
-      savePosts();
-
-      updatePostViews(post);
-
-      showGlobalMessage("Post updated.");
-
-      if (detailMenu) detailMenu.hidden = true;
-
-    });
-
-  /* DELETE POST */
-
-  document.querySelector("[data-delete-post]")
-    ?.addEventListener("click", () => {
-
-      const post = getPost(currentPostId);
-
-      if (!post) return;
-
-      if (post.id === "twinkle-welcome" ||
-          post.author !== "Your TWINKLE space") {
-        showGlobalMessage("This post cannot be deleted.");
-        return;
-      }
-
-      if (!confirm("Are you sure you want to delete this post?")) {
-        return;
-      }
-
-      posts = posts.filter(item => item.id !== post.id);
-
-      savePosts();
-
-      currentPostId = null;
-
-      renderFeed();
-      renderSavedPosts();
-
-      showGlobalMessage("Post deleted.");
-
-      goBack();
-
-    });
-
-  /* SAVE POST FROM DETAIL MENU */
-
-  document.querySelector("[data-save-detail]")
-    ?.addEventListener("click", () => {
-
-      const post = getPost(currentPostId);
-
-      if (!post) return;
-
-      post.savedBy = post.savedBy || [];
-
-      if (isSaved(post)) {
-        post.savedBy = post.savedBy.filter(id => id !== userId);
-      } else {
-        post.savedBy.push(userId);
-      }
-
-      savePosts();
-
-      updatePostViews(post);
-
-      const saveButton = document.querySelector("[data-save-detail]");
-
-      if (saveButton) {
-        saveButton.textContent = isSaved(post)
-          ? "Remove saved post"
-          : "Save post";
-      }
-
-      if (detailMenu) detailMenu.hidden = true;
-
-      showGlobalMessage(
-        isSaved(post) ? "Post saved." : "Post unsaved."
-      );
-
-    });
-
-  /* REPORT POST */
-
-  document.querySelector("[data-report-post]")
-    ?.addEventListener("click", () => {
-
-      const post = getPost(currentPostId);
-
-      if (!post) return;
-
-      if (!confirm("Would you like to report this post?")) {
-        return;
-      }
-
-      showGlobalMessage(
-        "Report recorded locally. Reporting requires a backend."
-      );
-
-      if (detailMenu) detailMenu.hidden = true;
-
-    });
-
-  /* =======================================================
-     14. SAVED POSTS
-     ======================================================= */
-
-  function renderSavedPosts() {
-
-    const savedFeed = document.querySelector("[data-saved-feed]");
-    const emptyState = document.querySelector("[data-saved-empty]");
-
-    if (!savedFeed || !emptyState) return;
-
-    const savedPosts = posts.filter(post => isSaved(post));
-
-    savedFeed.innerHTML = savedPosts
-      .map(renderPost)
-      .join("");
-
-    emptyState.hidden = savedPosts.length > 0;
-
+  function checkPublish() {
+    publish.disabled = !(textInput.value.trim() || selectedMedia);
   }
 
-  /* =======================================================
-     15. CREATE POST AND MEDIA
-     ======================================================= */
+  function clearComposer() {
+    selectedMedia = null;
+    selectedMediaType = null;
+    previewContent.innerHTML = "";
+    preview.hidden = true;
+    textInput.value = "";
 
-  const publishButton = document.querySelector("[data-publish]");
-  const createPage = document.querySelector('[data-page="create"]');
+    ["[data-image-input]", "[data-camera-input]", "[data-video-input]"]
+      .forEach(s => document.querySelector(s).value = "");
 
-  const mediaPreview = document.querySelector("[data-media-preview]");
-  const previewContent = document.querySelector("[data-preview-content]");
-
-  const imageInput = document.querySelector("[data-image-input]");
-  const cameraInput = document.querySelector("[data-camera-input]");
-  const videoInput = document.querySelector("[data-video-input]");
-
-  function checkPublishButton() {
-
-    const text = createPage?.querySelector("[data-post-text]");
-
-    const hasText = Boolean(text?.value.trim());
-
-    if (publishButton) {
-      publishButton.disabled = !(hasText || selectedMedia);
-    }
+    checkPublish();
   }
 
-  createPage?.querySelector("[data-post-text]")
-    ?.addEventListener("input", checkPublishButton);
+  textInput.addEventListener("input", checkPublish);
 
   function fileToDataURL(file) {
     return new Promise((resolve, reject) => {
-
-      const reader = new FileReader();
-
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(reader.error);
-
-      reader.readAsDataURL(file);
-
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
     });
   }
 
   async function showMedia(file, type) {
-
     if (!file) return;
 
     if (file.size > 15 * 1024 * 1024) {
-      showGlobalMessage(
-        "Please choose an attachment smaller than 15 MB."
-      );
+      showGlobalMessage("Please choose an attachment smaller than 15 MB.");
       return;
     }
 
     try {
-
       selectedMedia = await fileToDataURL(file);
       selectedMediaType = type;
-
       previewContent.innerHTML = "";
 
-      const media = document.createElement(
-        type === "video" ? "video" : "img"
-      );
-
-      media.src = selectedMedia;
+      const el = document.createElement(type === "video" ? "video" : "img");
+      el.src = selectedMedia;
 
       if (type === "video") {
-        media.controls = true;
-        media.playsInline = true;
+        el.controls = true;
+        el.playsInline = true;
       }
 
-      media.style.width = "100%";
-      media.style.maxHeight = "400px";
-      media.style.objectFit = "contain";
-
-      previewContent.appendChild(media);
-
-      mediaPreview.hidden = false;
-
-      checkPublishButton();
-
-    } catch (error) {
+      el.style.cssText = "width:100%;max-height:400px;object-fit:contain";
+      previewContent.append(el);
+      preview.hidden = false;
+      checkPublish();
+    } catch {
       showGlobalMessage("Unable to load this attachment.");
     }
   }
 
-  document.querySelector("[data-pick-image]")
-    ?.addEventListener("click", () => imageInput?.click());
+  document.querySelector("[data-pick-image]").addEventListener("click", () =>
+    document.querySelector("[data-image-input]").click()
+  );
 
-  document.querySelector("[data-pick-camera]")
-    ?.addEventListener("click", () => cameraInput?.click());
+  document.querySelector("[data-pick-camera]").addEventListener("click", () =>
+    document.querySelector("[data-camera-input]").click()
+  );
 
-  document.querySelector("[data-pick-video]")
-    ?.addEventListener("click", () => videoInput?.click());
+  document.querySelector("[data-pick-video]").addEventListener("click", () =>
+    document.querySelector("[data-video-input]").click()
+  );
 
-  imageInput?.addEventListener("change", () => {
-    showMedia(imageInput.files[0], "image");
+  document.querySelector("[data-image-input]").addEventListener("change", e =>
+    showMedia(e.target.files[0], "image")
+  );
+
+  document.querySelector("[data-camera-input]").addEventListener("change", e =>
+    showMedia(e.target.files[0], "image")
+  );
+
+  document.querySelector("[data-video-input]").addEventListener("change", e =>
+    showMedia(e.target.files[0], "video")
+  );
+
+  document.querySelector("[data-remove-media]").addEventListener("click", () => {
+    selectedMedia = null;
+    selectedMediaType = null;
+    previewContent.innerHTML = "";
+    preview.hidden = true;
+
+    ["[data-image-input]", "[data-camera-input]", "[data-video-input]"]
+      .forEach(s => document.querySelector(s).value = "");
+
+    checkPublish();
   });
 
-  cameraInput?.addEventListener("change", () => {
-    showMedia(cameraInput.files[0], "image");
+  document.querySelector("[data-add-emoji]").addEventListener("click", () => {
+    textInput.value += " ✨";
+    checkPublish();
+    textInput.focus();
   });
 
-  videoInput?.addEventListener("change", () => {
-    showMedia(videoInput.files[0], "video");
-  });
-
-  document.querySelector("[data-remove-media]")
-    ?.addEventListener("click", () => {
-
-      selectedMedia = null;
-      selectedMediaType = null;
-
-      previewContent.innerHTML = "";
-      mediaPreview.hidden = true;
-
-      if (imageInput) imageInput.value = "";
-      if (cameraInput) cameraInput.value = "";
-      if (videoInput) videoInput.value = "";
-
-      checkPublishButton();
-
-    });
-
-  /* ADD EMOJI */
-
-  document.querySelector("[data-add-emoji]")
-    ?.addEventListener("click", () => {
-
-      const text = createPage?.querySelector("[data-post-text]");
-
-      if (!text) return;
-
-      text.value += " ✨";
-
-      text.dispatchEvent(new Event("input", {
-        bubbles: true
-      }));
-
-      text.focus();
-
-    });
-
-  /* =======================================================
-     16. PUBLISH AND PERMANENTLY SAVE POSTS
-     ======================================================= */
-
-  publishButton?.addEventListener("click", () => {
-
-    const textInput = createPage?.querySelector("[data-post-text]");
-    const message = textInput?.value.trim() || "";
-
+  publish.addEventListener("click", () => {
+    const message = textInput.value.trim();
     if (!message && !selectedMedia) return;
 
-    const post = {
-      id: crypto.randomUUID
-        ? crypto.randomUUID()
-        : "post-" + Date.now(),
-
+    const p = {
+      id: uid(),
       author: "Your TWINKLE space",
       username: "@you · Just now",
-
-      text: message
-        ? message.split(/\n\s*\n/)
-        : [],
-
+      text: message ? message.split(/\n\s*\n/) : [],
       media: selectedMedia,
       mediaType: selectedMediaType,
-
       isWelcome: false,
-
       starBaseCount: 0,
       stars: [],
       reposts: [],
       comments: [],
       savedBy: [],
-
       createdAt: Date.now()
     };
 
-    posts.push(post);
+    posts.push(p);
 
     if (!savePosts()) {
       posts.pop();
       return;
     }
 
-    if (textInput) textInput.value = "";
-
-    selectedMedia = null;
-    selectedMediaType = null;
-
-    previewContent.innerHTML = "";
-    mediaPreview.hidden = true;
-
-    if (imageInput) imageInput.value = "";
-    if (cameraInput) cameraInput.value = "";
-    if (videoInput) videoInput.value = "";
-
-    checkPublishButton();
-
+    clearComposer();
     renderFeed();
-
     navigateTo("hub");
-
     showGlobalMessage("Your post has been published. ✨");
-
   });
-
-  /* =======================================================
-     17. SEARCH
-     ======================================================= */
 
   const searchInput = document.querySelector("[data-search-input]");
-  const searchSubmit = document.querySelector("[data-search-submit]");
 
   function performSearch() {
+    const q = searchInput.value.trim();
 
-    const query = searchInput?.value.trim();
-
-    if (!query) return;
-
-    showGlobalMessage(
-      `Search for "${query}" requires a connected backend.`
-    );
-
+    if (q) {
+      showGlobalMessage(`Search for "${q}" requires a connected backend.`);
+    }
   }
 
-  searchSubmit?.addEventListener("click", performSearch);
+  document.querySelector("[data-search-submit]").addEventListener("click", performSearch);
 
-  searchInput?.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      performSearch();
-    }
+  searchInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") performSearch();
   });
 
-  /* =======================================================
-     18. GLOBAL STATUS MESSAGE
-     ======================================================= */
-
-  function showGlobalMessage(message) {
-
-    let notice = document.querySelector(".twinkle-global-notice");
-
-    if (!notice) {
-
-      notice = document.createElement("div");
-
-      notice.className = "twinkle-global-notice";
-      notice.setAttribute("role", "status");
-
-      Object.assign(notice.style, {
-        position: "fixed",
-        zIndex: "1000",
-        left: "50%",
-        bottom: "calc(25px + var(--safe-bottom))",
-        transform: "translateX(-50%)",
-        padding: "12px 18px",
-        maxWidth: "90%",
-        borderRadius: "12px",
-        background: "var(--surface)",
-        color: "var(--text)",
-        border: "1px solid var(--border)",
-        boxShadow: "var(--cosmic-glow)",
-        textAlign: "center",
-        fontSize: "13px"
-      });
-
-      body.appendChild(notice);
-
-    }
-
-    notice.textContent = message;
-    notice.style.display = "block";
-
-    clearTimeout(notice.hideTimer);
-
-    notice.hideTimer = setTimeout(() => {
-      notice.style.display = "none";
-    }, 2800);
-
-  }
-
-  /* =======================================================
-     19. INITIALIZE APPLICATION
-     ======================================================= */
-
   loadPosts();
-
   renderFeed();
   renderSavedPosts();
-
-  checkPublishButton();
-
+  checkPublish();
   updateFloatingButton();
 
-  console.log(
-    "TWINKLE initialized — Browser-based permanent storage active."
-  );
-
+  console.log("TWINKLE initialized — browser-based storage active.");
 });
