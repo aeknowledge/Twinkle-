@@ -1,7 +1,8 @@
+
 /* =========================================================
-   TWINKLE — COMPLETE SCRIPT.JS (UPDATED)
-   Permanent storage, full-screen scrolling, clean post actions,
-   star toggle with counters, full-screen viewing, multiple images
+   TWINKLE — PERMANENT POST STORAGE AND NAVIGATION
+   Browser storage • Posts • Comments • Stars • Reposts
+   Bookmarks • Full-screen navigation • Post management
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -27,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let selectedMedia = null;
   let selectedMediaType = null;
-  let selectedMediaFiles = [];
 
   let posts = [];
 
@@ -69,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
     media: null,
     mediaType: null,
-    mediaFiles: [],
     isWelcome: true,
     starBaseCount: 128,
     stars: [],
@@ -304,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
   navigateTo("hub", false);
 
   /* =======================================================
-     5. SCROLLING — FULL SCREEN HIDE HEADER & NAV
+     5. SCROLLING
      ======================================================= */
 
   let scrollTimer = null;
@@ -364,12 +363,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ?.addEventListener("click", () => {
       selectedMedia = null;
       selectedMediaType = null;
-      selectedMediaFiles = [];
       navigateTo("hub");
     });
 
   /* =======================================================
-     7. POST HTML GENERATION (UPDATED WITH NEW ICONS)
+     7. POST HTML GENERATION
      ======================================================= */
 
   function escapeHTML(value) {
@@ -542,7 +540,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     9. POST DETAIL SCREEN (FULL-SCREEN VIEWING)
+     9. POST DETAIL SCREEN
      ======================================================= */
 
   function openPost(postId) {
@@ -578,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     10. POST INTERACTIONS (STAR TOGGLE WITH COUNTERS)
+     10. POST INTERACTIONS
      ======================================================= */
 
   function animateCount(element) {
@@ -622,7 +620,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!post) return false;
 
-    /* STAR — TOGGLE ⭐️ ↔ 💫 +1 / -1 */
+    /* STAR */
+
     if (button.matches("[data-post-star]")) {
 
       const wasStarred = isStarred(post);
@@ -648,6 +647,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* REPOST */
+
     if (button.matches("[data-post-repost]")) {
 
       post.reposts = post.reposts || [];
@@ -671,6 +671,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* BOOKMARK */
+
     if (button.matches("[data-post-save]")) {
 
       post.savedBy = post.savedBy || [];
@@ -694,6 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* COMMENT */
+
     if (button.matches("[data-post-comment]")) {
       openPost(post.id);
 
@@ -705,12 +707,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* SHARE */
+
     if (button.matches("[data-post-share]")) {
       sharePost(post);
       return true;
     }
 
     /* OPEN POST MENU / DETAILS */
+
     if (button.matches("[data-open-post-menu]")) {
       openPost(post.id);
       return true;
@@ -724,6 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* Open a post when its content is tapped. */
+
   document.addEventListener("click", event => {
 
     const article = event.target.closest(
@@ -900,7 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =======================================================
-     13. THREE-DOT POST MENU (EDIT / SAVE / REPORT / DELETE)
+     13. THREE-DOT POST MENU
      ======================================================= */
 
   const detailMenuButton = document.querySelector(
@@ -932,6 +937,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* EDIT POST */
+
   document.querySelector("[data-edit-post]")
     ?.addEventListener("click", () => {
 
@@ -973,6 +979,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   /* DELETE POST */
+
   document.querySelector("[data-delete-post]")
     ?.addEventListener("click", () => {
 
@@ -1006,6 +1013,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   /* SAVE POST FROM DETAIL MENU */
+
   document.querySelector("[data-save-detail]")
     ?.addEventListener("click", () => {
 
@@ -1042,6 +1050,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   /* REPORT POST */
+
   document.querySelector("[data-report-post]")
     ?.addEventListener("click", () => {
 
@@ -1083,7 +1092,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     15. CREATE POST — MULTIPLE IMAGES SUPPORT
+     15. CREATE POST AND MEDIA
      ======================================================= */
 
   const publishButton = document.querySelector("[data-publish]");
@@ -1103,7 +1112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hasText = Boolean(text?.value.trim());
 
     if (publishButton) {
-      publishButton.disabled = !(hasText || selectedMediaFiles.length > 0);
+      publishButton.disabled = !(hasText || selectedMedia);
     }
   }
 
@@ -1136,9 +1145,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
 
-      const dataUrl = await fileToDataURL(file);
-
-      selectedMedia = dataUrl;
+      selectedMedia = await fileToDataURL(file);
       selectedMediaType = type;
 
       previewContent.innerHTML = "";
@@ -1147,7 +1154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         type === "video" ? "video" : "img"
       );
 
-      media.src = dataUrl;
+      media.src = selectedMedia;
 
       if (type === "video") {
         media.controls = true;
@@ -1208,6 +1215,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   /* ADD EMOJI */
+
   document.querySelector("[data-add-emoji]")
     ?.addEventListener("click", () => {
 
@@ -1226,7 +1234,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   /* =======================================================
-     16. PUBLISH — MULTIPLE IMAGES SUPPORT
+     16. PUBLISH AND PERMANENTLY SAVE POSTS
      ======================================================= */
 
   publishButton?.addEventListener("click", () => {
@@ -1234,7 +1242,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const textInput = createPage?.querySelector("[data-post-text]");
     const message = textInput?.value.trim() || "";
 
-    if (!message && selectedMediaFiles.length === 0) return;
+    if (!message && !selectedMedia) return;
 
     const post = {
       id: crypto.randomUUID
@@ -1250,7 +1258,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       media: selectedMedia,
       mediaType: selectedMediaType,
-      mediaFiles: selectedMediaFiles,
 
       isWelcome: false,
 
@@ -1274,7 +1281,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     selectedMedia = null;
     selectedMediaType = null;
-    selectedMediaFiles = [];
 
     previewContent.innerHTML = "";
     mediaPreview.hidden = true;
@@ -1344,12 +1350,12 @@ document.addEventListener("DOMContentLoaded", () => {
         padding: "12px 18px",
         maxWidth: "90%",
         borderRadius: "12px",
-        background: var(--surface),
-        color: var(--text),
+        background: "var(--surface)",
+        color: "var(--text)",
         border: "1px solid var(--border)",
         boxShadow: "var(--cosmic-glow)",
-        text-align: "center",
-        font-size: "13px"
+        textAlign: "center",
+        fontSize: "13px"
       });
 
       body.appendChild(notice);
