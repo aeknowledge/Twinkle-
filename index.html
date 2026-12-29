@@ -79,34 +79,45 @@
             <small>A world of possibilities.</small>
           </div>
 
+          <!-- POST ACTIONS -->
           <div class="post-actions">
 
+            <!-- STAR -->
             <button class="star-action" data-post-star
               aria-pressed="false" aria-label="Star this post"
               type="button">
-              <span class="star-icon" aria-hidden="true">⭐️</span>
               <span class="star-count" data-star-count>128</span>
+              <span class="star-icon" aria-hidden="true">⭐️</span>
             </button>
 
+            <!-- COMMENT -->
             <button data-post-comment aria-label="Comment"
               title="Comment" type="button">
+
+              <span class="action-count" data-comment-count>0</span>
+
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
+                <path d="M15.5 11.5H8.5"/>
+                <path d="m11 8-3.5 3.5L11 15"/>
               </svg>
-              <span class="action-count" data-comment-count>0</span>
             </button>
 
+            <!-- REPOST -->
             <button data-post-repost aria-pressed="false"
               aria-label="Repost" title="Repost" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 7V3l-4 4"/>
-                <path d="M4 17v4l4-4"/>
-                <path d="M20 7a8 8 0 0 0-14-3"/>
-                <path d="M4 17a8 8 0 0 0 14 3"/>
-              </svg>
+
               <span class="action-count" data-repost-count>0</span>
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3v17"/>
+                <path d="m3 15 5 5 5-5"/>
+                <path d="M16 21V4"/>
+                <path d="m11 9 5-5 5 5"/>
+              </svg>
             </button>
 
+            <!-- BOOKMARK -->
             <button data-post-save aria-pressed="false"
               aria-label="Save post" title="Save post" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -114,14 +125,12 @@
               </svg>
             </button>
 
+            <!-- SHARE -->
             <button data-post-share aria-label="Share post"
               title="Share post" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="18" cy="5" r="3"/>
-                <circle cx="6" cy="12" r="3"/>
-                <circle cx="18" cy="19" r="3"/>
-                <path d="m8.7 10.6 6.6-4.2"/>
-                <path d="m8.7 13.4 6.6 4.2"/>
+                <path d="M21 3 10.5 13.5"/>
+                <path d="m21 3-6.7 18-3.8-7.5L3 9.7Z"/>
               </svg>
             </button>
 
@@ -150,8 +159,18 @@
 
     <!-- CONNECT -->
     <section data-page="connect" class="page" hidden>
+
+      <div class="fullscreen-header">
+        <button class="back-button" data-screen-back
+          type="button" aria-label="Go back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1>Connect.</h1>
+      </div>
+
       <p class="eyebrow">MEANINGFUL CONNECTIONS</p>
-      <h1>Connect.</h1>
       <p class="page-description">
         Discover people who can help you achieve more.
       </p>
@@ -165,8 +184,18 @@
 
     <!-- EXPLORE -->
     <section data-page="explore" class="page" hidden>
+
+      <div class="fullscreen-header">
+        <button class="back-button" data-screen-back
+          type="button" aria-label="Go back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1>Explore.</h1>
+      </div>
+
       <p class="eyebrow">DISCOVER MORE</p>
-      <h1>Explore.</h1>
       <p class="page-description">
         Discover knowledge, opportunities and new ideas.
       </p>
@@ -247,12 +276,21 @@
 
     <!-- CREATE POST -->
     <section data-page="create" class="page create-page" hidden>
+
       <div class="create-header">
-        <button data-cancel-create class="cancel-create"
-          aria-label="Cancel post" type="button">✕</button>
+
+        <button data-cancel-create class="back-button cancel-create"
+          aria-label="Go back" title="Go back" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+
         <h1>Create</h1>
+
         <button data-publish class="publish-button"
           disabled type="button">Publish</button>
+
       </div>
 
       <div class="create-author">
@@ -278,35 +316,42 @@
       <div class="create-tools">
         <h3>Add to your post</h3>
         <div class="create-tool-grid">
+
           <button data-pick-image class="create-tool" type="button">
             <span>🖼️</span>
             <strong>Photo</strong>
-            <small>Choose an image</small>
+            <small>Choose images</small>
           </button>
+
           <button data-pick-camera class="create-tool" type="button">
             <span>📷</span>
             <strong>Camera</strong>
             <small>Take a picture</small>
           </button>
+
           <button data-pick-video class="create-tool" type="button">
             <span>🎬</span>
             <strong>Video</strong>
             <small>Choose a video</small>
           </button>
+
           <button data-add-emoji class="create-tool" type="button">
             <span>✨</span>
             <strong>Feeling</strong>
             <small>Add some sparkle</small>
           </button>
+
         </div>
       </div>
 
       <input type="file" data-image-input class="file-input"
-        accept="image/*" hidden>
+        accept="image/*" multiple hidden>
+
       <input type="file" data-camera-input class="file-input"
-        accept="image/*" capture="environment" hidden>
+        accept="image/*" capture="environment" multiple hidden>
+
       <input type="file" data-video-input class="file-input"
-        accept="video/*" hidden>
+        accept="video/*" multiple hidden>
 
       <p class="create-note">
         Your ideas deserve a place to shine. ✨
@@ -397,6 +442,7 @@
       class="page post-detail-page fullscreen-page" hidden>
 
       <div class="detail-header">
+
         <button class="back-button" data-post-back
           type="button" aria-label="Go back">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -412,10 +458,12 @@
 
         <div class="post-menu detail-post-menu"
           data-detail-menu hidden>
+
           <button type="button" data-edit-post>Edit post</button>
           <button type="button" data-delete-post>Delete post</button>
           <button type="button" data-save-detail>Save post</button>
           <button type="button" data-report-post>Report post</button>
+
         </div>
       </div>
 
@@ -424,6 +472,7 @@
       <section class="comments-panel">
         <h2>Comments</h2>
         <div data-comments-list></div>
+
         <form data-comment-form class="comment-form">
           <input data-comment-input maxlength="1000"
             placeholder="Write a comment..."
