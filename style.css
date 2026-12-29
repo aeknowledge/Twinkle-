@@ -2481,3 +2481,408 @@ body.is-fullscreen .top-header {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   TWINKLE — FINAL FEATURE OVERRIDES
+   Preserve existing design and resolve conflicting styles
+   ========================================================= */
+
+/* 1. CLEAN POST ACTION BAR */
+
+.post-actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+
+  width: 100%;
+  min-height: 60px;
+
+  margin-top: 12px;
+  padding: 5px 0;
+
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.post-actions button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 2. STAR */
+
+.post-actions > .star-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+
+  gap: 9px;
+  min-height: 48px;
+  padding: 4px 0;
+
+  color: var(--text);
+}
+
+.post-actions .star-icon {
+  font-size: clamp(30px, 7vw, 42px);
+  line-height: 1;
+}
+
+.post-actions .star-count {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. COMMENT, REPOST, BOOKMARK AND SHARE */
+
+.post-actions > button:not(.star-action) {
+  display: inline-flex;
+  flex: 1 1 0;
+
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-width: 0;
+  min-height: 46px;
+  height: 48px;
+
+  padding: 3px;
+
+  border: 0 !important;
+  border-radius: 0;
+
+  background: transparent !important;
+  color: var(--text);
+
+  box-shadow: none !important;
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.post-actions > button:not(.star-action):active {
+  transform: scale(.88);
+}
+
+/* 4. COUNTERS BEFORE ICONS */
+
+.post-actions .action-count {
+  order: -1;
+
+  display: inline-block;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. POST ICONS */
+
+.post-actions > button:not(.star-action) svg {
+  display: block;
+
+  width: 25px;
+  height: 25px;
+
+  min-width: 25px;
+  min-height: 25px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 6. SAVED AND REPOSTED STATES */
+
+.post-actions button.saved,
+.post-actions button.reposted {
+  color: var(--accent);
+}
+
+.post-actions .star-action.starred {
+  color: #ffd45c;
+}
+
+/* 7. SCROLLING HEADER */
+
+body.is-scrolling .top-chrome {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+
+body.is-scrolling .bottom-nav {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 8. FLOATING PLUS BUTTON */
+
+body.is-scrolling .floating-create {
+  top: auto;
+  right: auto;
+  left: 12px;
+
+  bottom: calc(var(--safe-bottom) + 12px);
+
+  opacity: 1;
+  pointer-events: auto;
+
+  transform: scale(.85);
+}
+
+/* Restore normal plus position */
+
+body:not(.is-scrolling) .floating-create {
+  top: auto;
+  right: clamp(18px, 4vw, 55px);
+  left: auto;
+
+  bottom: calc(
+    var(--nav-height) +
+    var(--safe-bottom) +
+    28px
+  );
+
+  transform: scale(1);
+}
+
+/* 9. CREATE SCREEN HEADER */
+
+.create-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 60px;
+
+  padding: 5px 0;
+
+  background: var(--bg);
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.create-header h1 {
+  margin: 0;
+
+  font-size: 19px;
+  font-weight: 800;
+
+  color: var(--text);
+}
+
+/* CREATE BACK BUTTON */
+
+.create-header .cancel-create {
+  position: static !important;
+
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  transform: none !important;
+
+  color: var(--text);
+}
+
+.create-header .cancel-create svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* PUBLISH BUTTON */
+
+.create-header .publish-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 78px;
+  min-height: 38px;
+
+  padding: 8px 17px;
+
+  border: 0;
+  border-radius: 22px;
+
+  background: var(--accent-strong);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.create-header .publish-button:disabled {
+  opacity: .45;
+}
+
+/* 10. FULLSCREEN CREATE PAGE */
+
+body.is-composing .app-main {
+  inset: 0 !important;
+
+  width: 100%;
+  height: 100dvh;
+
+  padding: 0 !important;
+
+  overflow-y: auto;
+}
+
+body.is-composing .create-page {
+  min-height: 100dvh;
+
+  padding-top: calc(var(--safe-top) + 8px);
+  padding-bottom: calc(var(--safe-bottom) + 25px);
+}
+
+/* 11. MULTIPLE IMAGE PREVIEWS */
+
+[data-media-preview] {
+  width: 100%;
+  margin: 15px 0;
+}
+
+[data-preview-content] {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+[data-preview-content] img,
+[data-preview-content] video {
+  display: block;
+
+  width: 100%;
+  height: 180px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+[data-preview-content]:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+[data-preview-content] > :only-child img,
+[data-preview-content] > :only-child video {
+  height: auto;
+  max-height: 480px;
+}
+
+/* 12. FULLSCREEN POST MEDIA */
+
+.post-detail-page .post-content img,
+.post-detail-page .post-media {
+  width: 100%;
+  max-height: 75dvh;
+
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* 13. BACK BUTTON VISIBILITY */
+
+.fullscreen-header .back-button,
+.detail-header .back-button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* 14. POST DETAIL MENU */
+
+.detail-post-menu {
+  z-index: 500;
+}
+
+.detail-post-menu[hidden] {
+  display: none !important;
+}
+
+/* 15. MOBILE ADJUSTMENTS */
+
+@media (max-width: 480px) {
+
+  .post-actions {
+    gap: 2px;
+    min-height: 54px;
+  }
+
+  .post-actions > button:not(.star-action) {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .post-actions .star-icon {
+    font-size: 32px;
+  }
+
+  .post-actions .star-count {
+    font-size: 16px;
+  }
+
+  .post-actions .action-count {
+    font-size: 11px;
+  }
+
+  .post-actions > button:not(.star-action) svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  [data-preview-content] img,
+  [data-preview-content] video {
+    height: 145px;
+  }
+
+  body.is-scrolling .floating-create {
+    left: 12px;
+    bottom: calc(var(--safe-bottom) + 12px);
+  }
+}
+
+/* 16. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .top-chrome,
+  .bottom-nav,
+  .floating-create,
+  .post-actions button {
+    transition: none !important;
+  }
+
+}
