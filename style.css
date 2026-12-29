@@ -1,7 +1,1442 @@
 /* =========================================================
    TWINKLE — COMPLETE STYLE.CSS (UPDATED)
    Full-screen layout, responsive design and smooth UI
+/* =========================================================
+   TWINKLE — COMPLETE STYLE.CSS (FINAL VERSION - YOUR ORIGINAL)
    ========================================================= */
+
+/* ---------- 1. ROOT VARIABLES ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #080a12;
+  --surface: #101421;
+  --surface-soft: #151b2b;
+  --surface-hover: #1b2234;
+
+  --text: #f5f6fb;
+  --text-secondary: #a3abc0;
+  --text-muted: #737d95;
+
+  --border: rgba(255, 255, 255, 0.10);
+  --border-soft: rgba(255, 255, 255, 0.065);
+
+  --accent: #9b8cff;
+  --accent-strong: #7865ff;
+  --accent-soft: rgba(155, 140, 255, 0.14);
+
+  --success: #52d6a1;
+  --danger: #ff7188;
+
+  --header-height: 62px;
+  --nav-height: 66px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --page-padding: 18px;
+  --content-width: 780px;
+
+  --transition-fast: 180ms ease;
+  --transition-normal: 280ms ease;
+  --transition-smooth: 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- 2. LIGHT THEME ---------- */
+
+html[data-theme="light"],
+body.light-theme,
+body[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-soft: #f0f2f9;
+  --surface-hover: #e9ecf5;
+
+  --text: #171a27;
+  --text-secondary: #5f6679;
+  --text-muted: #858da0;
+
+  --border: rgba(20, 25, 45, 0.12);
+  --border-soft: rgba(20, 25, 45, 0.07);
+
+  --accent: #7662ee;
+  --accent-strong: #604be0;
+  --accent-soft: rgba(118, 98, 238, 0.11);
+}
+
+/* ---------- 3. GLOBAL RESET ---------- */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 15px;
+  line-height: 1.5;
+
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app,
+.app,
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+/* ---------- 4. TOP HEADER ---------- */
+
+.top-chrome {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  padding-top: var(--safe-top);
+
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
+
+  transition:
+    transform var(--transition-smooth),
+    background var(--transition-normal);
+}
+
+.top-header {
+  width: 100%;
+  height: var(--header-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 0 var(--page-padding);
+}
+
+.top-header h1,
+.top-header h2,
+.top-header .logo,
+.top-header .brand {
+  margin: 0;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.top-header .logo,
+.top-header .brand {
+  font-size: 22px;
+}
+
+.top-header button,
+.top-header .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 40px;
+  min-height: 40px;
+
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text);
+
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.top-header button:hover,
+.top-header .icon-button:hover {
+  background: var(--surface-hover);
+}
+
+.top-header button:active,
+.top-header .icon-button:active {
+  transform: scale(.92);
+}
+
+.theme-toggle,
+[data-theme-toggle] {
+  flex-shrink: 0;
+}
+
+/* ---------- 5. MAIN NAVIGATION / CATEGORY NAV ---------- */
+
+.top-nav,
+.category-nav,
+.section-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 0 var(--page-padding);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.top-nav::-webkit-scrollbar,
+.category-nav::-webkit-scrollbar,
+.section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.top-nav button,
+.category-nav button,
+.section-nav button {
+  flex: 0 0 auto;
+
+  min-height: 36px;
+  padding: 7px 13px;
+
+  border: 0;
+  border-radius: 20px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.top-nav button.active,
+.category-nav button.active,
+.section-nav button.active,
+.top-nav button[aria-current="page"],
+.category-nav button[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.top-nav button:hover,
+.category-nav button:hover,
+.section-nav button:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+/* ---------- 6. MAIN CONTENT AREA ---------- */
+
+.app-main {
+  position: fixed;
+
+  top: calc(
+    var(--safe-top) +
+    var(--header-height) +
+    48px
+  );
+
+  right: 0;
+  bottom: calc(var(--nav-height) + var(--safe-bottom));
+  left: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--bg);
+
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+
+  scroll-behavior: smooth;
+}
+
+.app-main::-webkit-scrollbar {
+  width: 4px;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.page,
+[data-page] {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--page-padding) 32px;
+
+  background: transparent;
+
+  animation: pageFadeIn 300ms ease both;
+}
+
+.page[hidden],
+[data-page][hidden] {
+  display: none !important;
+}
+
+.page-content {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.section-heading {
+  width: 100%;
+  margin: 0;
+  padding: 18px 0 14px;
+}
+
+.section-heading h1,
+.section-heading h2,
+.section-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.section-heading p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+}
+
+/* ---------- 7. SMOOTH PAGE TRANSITIONS ---------- */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+.page.is-entering,
+[data-page].is-entering {
+  animation: pageFadeIn 360ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.page.is-exiting,
+[data-page].is-exiting {
+  animation: pageFadeOut 180ms ease both;
+  pointer-events: none;
+}
+
+/* ---------- 8. POSTS — YOUR WORLD ---------- */
+
+.post-card {
+  position: relative;
+
+  width: 100%;
+  max-width: var(--content-width);
+
+  margin: 0 auto;
+  padding: 18px 0;
+
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  border-radius: 0;
+  box-shadow: none;
+
+  background: transparent;
+  color: var(--text);
+}
+
+.post-card + .post-card {
+  border-top: 0;
+}
+
+.post-card:hover {
+  box-shadow: none;
+  background: transparent;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.post-header img,
+.post-avatar,
+.avatar {
+  flex: 0 0 auto;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-author,
+.post-user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.post-author strong,
+.post-user-info strong {
+  display: block;
+  color: var(--text);
+  font-weight: 750;
+}
+
+.post-author small,
+.post-user-info small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.post-content {
+  width: 100%;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.post-content p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+
+.post-content img,
+.post-media {
+  display: block;
+
+  width: 100%;
+  max-height: 560px;
+
+  margin: 12px 0;
+
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ---------- 9. GENERAL CARDS ---------- */
+
+.feature-card {
+  width: 100%;
+  margin: 14px 0;
+  padding: 16px;
+
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+.feature-card h2,
+.feature-card h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+.feature-card p {
+  color: var(--text-secondary);
+}
+
+/* ---------- 10. PROFILE SECTION ---------- */
+
+.profile-card {
+  width: 100%;
+  margin: 0;
+  padding: 18px 0;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  background: transparent;
+}
+
+.profile-card h2,
+.profile-card h3 {
+  color: var(--text);
+}
+
+.profile-card p {
+  color: var(--text-secondary);
+}
+
+.profile-cover,
+.profile-banner {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.profile-details {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.profile-details img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 16px 0;
+}
+
+.profile-stats strong {
+  display: block;
+  color: var(--text);
+}
+
+.profile-stats span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- 11. BUTTONS ---------- */
+
+.primary-button,
+button.primary,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 18px;
+
+  border: 0;
+  border-radius: 24px;
+
+  background: var(--accent-strong);
+  color: #fff;
+
+  font-weight: 700;
+
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.primary-button:hover,
+button.primary:hover,
+.btn-primary:hover {
+  opacity: .9;
+}
+
+.primary-button:active,
+button.primary:active,
+.btn-primary:active {
+  transform: scale(.97);
+}
+
+.secondary-button,
+button.secondary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 9px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 22px;
+
+  background: transparent;
+  color: var(--text);
+
+  font-weight: 650;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ---------- 12. INPUTS AND FORMS ---------- */
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  outline: none;
+
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* ---------- 13. FLOATING CREATE BUTTON ---------- */
+
+.floating-create {
+  position: fixed;
+  z-index: 120;
+
+  right: 20px;
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: var(--accent-strong);
+  color: #fff;
+
+  font-size: 27px;
+  font-weight: 400;
+
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .25);
+
+  transition:
+    left var(--transition-smooth),
+    right var(--transition-smooth),
+    bottom var(--transition-smooth),
+    transform var(--transition-smooth),
+    opacity var(--transition-normal);
+}
+
+.floating-create:hover {
+  transform: scale(1.06);
+}
+
+.floating-create:active {
+  transform: scale(.92);
+}
+
+/* ---------- 14. BOTTOM NAVIGATION — ROUNDED PILL STYLE (YOUR SECOND SCREENSHOT) ---------- */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 110;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  min-height: calc(var(--nav-height) + var(--safe-bottom));
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  gap: 4px;
+
+  padding:
+    6px 8px
+    calc(6px + var(--safe-bottom));
+
+  border-top: 1px solid var(--border-soft);
+
+  background: var(--bg);
+
+  transition:
+    transform var(--transition-smooth),
+    opacity var(--transition-normal);
+}
+
+.bottom-nav button,
+.bottom-nav a {
+  display: flex;
+  flex: 1 1 0;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 4px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 650;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.bottom-nav button.active,
+.bottom-nav a.active,
+.bottom-nav button[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.bottom-nav button:active,
+.bottom-nav a:active {
+  transform: scale(.94);
+}
+
+/* ---------- 15. DETAIL PAGE ---------- */
+
+.detail-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+  width: 100%;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.detail-header h1,
+.detail-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.detail-header .back-button,
+.back-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ---------- 16. MODALS AND OVERLAYS ---------- */
+
+.modal,
+.dialog,
+.overlay {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, .65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content,
+.dialog-content {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+
+  padding: 22px;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---------- 17. COMPOSING AND DETAIL STATES ---------- */
+
+body.is-composing .floating-create,
+body.is-detail .floating-create {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.8);
+}
+
+/* ---------- 18. NOTIFICATIONS AND MESSAGES ---------- */
+
+.notification-item,
+.message-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--border-soft);
+
+  background: transparent;
+}
+
+.notification-item p,
+.message-item p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.notification-item strong,
+.message-item strong {
+  color: var(--text);
+}
+
+/* ---------- 19. EMPTY STATES ---------- */
+
+.empty-state,
+.no-results,
+.empty-message {
+  width: 100%;
+  padding: 42px 18px;
+
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-state h2,
+.no-results h2 {
+  color: var(--text);
+}
+
+/* ---------- 20. PREMIUM SECTION NAVIGATION ---------- */
+
+.premium-nav,
+.premium-section-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 10px 0;
+
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.premium-nav::-webkit-scrollbar,
+.premium-section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.premium-nav button,
+.premium-section-nav button {
+  flex: 0 0 auto;
+
+  padding: 9px 15px;
+
+  border: 1px solid transparent;
+  border-radius: 22px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.premium-nav button.active,
+.premium-section-nav button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- 21. SCROLLBAR AND TOUCH BEHAVIOUR ---------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+button,
+a,
+.post-card,
+.feature-card {
+  touch-action: manipulation;
+}
+
+.app-main,
+.top-nav,
+.category-nav,
+.section-nav {
+  overscroll-behavior: contain;
+}
+
+/* ---------- 22. RESPONSIVE TABLET ---------- */
+
+@media (min-width: 700px) {
+  :root {
+    --page-padding: 28px;
+    --header-height: 68px;
+  }
+
+  .page,
+  [data-page] {
+    padding-top: 8px;
+  }
+
+  .post-card {
+    padding: 22px 0;
+  }
+
+  .floating-create {
+    right: 20px;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+  }
+}
+
+/* ---------- 23. POST ICONS (YOUR REFERENCE IMAGES) ---------- */
+
+[data-post-comment] svg {
+  width: 28px;
+  height: 28px;
+}
+
+[data-post-repost] svg {
+  width: 28px;
+  height: 28px;
+}
+
+[data-post-share] svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- 24. POST ACTIONS BAR (CLEAN, NO BOX, LEFT-CENTERED) ---------- */
+
+.post-actions {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 78px;
+  padding: 8px 10px;
+  position: relative;
+}
+
+.post-actions button {
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-actions button:hover {
+  background: var(--surface-hover);
+}
+
+.post-actions button:active {
+  transform: scale(0.92);
+}
+
+.post-actions .star-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 68px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  transition: background var(--transition-fast);
+}
+
+.post-actions .star-action.starred {
+  background: rgba(255, 215, 0, 0.12);
+}
+
+.post-actions .star-icon {
+  font-size: 32px;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+  color: var(--accent);
+}
+
+.post-actions .star-action.starred .star-icon {
+  transform: scale(1.2);
+}
+
+.post-actions .star-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-actions .action-count {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-actions button:not(.star-action) svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-actions button[data-post-save] svg {
+  width: 24px;
+  height: 24px;
+}
+
+.post-actions button[data-post-share] svg {
+  width: 24px;
+  height: 24px;
+}
+
+.post-actions button.reposted,
+.post-actions button.saved {
+  color: var(--accent);
+}
+
+.post-actions .star-action.starred {
+  color: #ffd45c;
+}
+
+/* ---------- 25. CREATE POST SCREEN (FULL-SCREEN, NO CANCEL BUTTON) ---------- */
+
+.create-page {
+  background: var(--bg);
+}
+
+.create-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.create-header button[data-cancel-create] {
+  display: none !important;
+}
+
+.create-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.create-header .publish-button {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+  transition: color var(--transition-fast);
+}
+
+.create-header .publish-button:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
+.create-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+}
+
+.create-author .avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.create-page > [data-post-text] {
+  display: block;
+  min-height: 150px;
+  margin: 18px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  resize: vertical;
+}
+
+/* ---------- 26. VIEWING POSTS (FULL-SCREEN DETAIL) ---------- */
+
+body.is-detail .top-chrome,
+body.is-detail .bottom-nav,
+body.is-detail .floating-create {
+  display: none !important;
+}
+
+body.is-detail .app-main {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  overflow-y: auto;
+}
+
+body.is-detail .post-detail-page {
+  min-height: 100dvh;
+  padding:
+    calc(var(--safe-top) + 8px)
+    var(--page-padding)
+    calc(var(--safe-bottom) + 30px);
+}
+
+body.is-detail .detail-header {
+  position: relative;
+  min-height: 54px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+body.is-detail .detail-header h1 {
+  font-size: 18px;
+}
+
+body.is-detail .detail-header .back-button {
+  display: inline-flex !important;
+}
+
+.detail-menu-button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  font-size: 30px;
+}
+
+.detail-post-menu {
+  position: absolute;
+  z-index: 500;
+  top: 48px;
+  right: 0;
+  min-width: 180px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 10px 35px rgba(0,0,0,.4);
+}
+
+.detail-post-menu[hidden] {
+  display: none !important;
+}
+
+.detail-post-menu button,
+.post-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 14px;
+}
+
+.detail-post-menu button:hover,
+.post-menu button:hover {
+  background: var(--surface-hover);
+}
+
+.detail-post-menu button[data-delete-post] {
+  color: var(--danger);
+}
+
+/* ---------- 27. FULL-SCREEN COMMUNITY FEED (DISABLED - KEEP ORIGINAL LOOK) ---------- */
+
+body.is-fullscreen .top-chrome {
+  display: none !important;
+}
+
+body.is-fullscreen .bottom-nav {
+  display: none !important;
+}
+
+body.is-fullscreen .floating-create {
+  display: none !important;
+}
+
+body.is-fullscreen .app-main {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body.is-fullscreen .page,
+body.is-fullscreen [data-page] {
+  width: 100%;
+  min-height: 100%;
+  padding:
+    calc(var(--safe-top) + 12px)
+    var(--page-padding)
+    calc(var(--safe-bottom) + 24px);
+}
+
+.fullscreen-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 55px;
+  margin-bottom: 22px;
+}
+
+.fullscreen-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.back-button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.back-button svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-button:active {
+  transform: translateY(-50%) scale(.88);
+}
+
+/* ---------- 28. MOBILE RESPONSIVENESS (UPDATED) ---------- */
+
+@media (max-width: 480px) {
+  .post-actions {
+    min-height: 68px;
+    padding: 5px 4px;
+  }
+
+  .post-actions > button:not(.star-action) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .post-actions .star-action {
+    gap: 8px;
+  }
+
+  body.is-detail .post-detail-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-actions *,
+  .back-button {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}   ========================================================= */
 
 /* ---------- 1. ROOT VARIABLES ---------- */
 
