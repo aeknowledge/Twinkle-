@@ -1,5 +1,5 @@
 /* =========================================================
-   TWINKLE — COMPLETE STYLE.CSS
+   TWINKLE — COMPLETE STYLE.CSS (UPDATED)
    Full-screen layout, responsive design and smooth UI
    ========================================================= */
 
@@ -1048,712 +1048,32 @@ a,
   }
 
   .floating-create {
-    right: 28px;
-    width: 62px;
-    height: 62px;
-  }
-
-  .bottom-nav {
-    justify-content: center;
-    gap: 18px;
-  }
-
-  .bottom-nav button,
-  .bottom-nav a {
-    flex: 0 1 90px;
+    right: 20px;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
   }
 }
 
-/* ---------- 23. RESPONSIVE DESKTOP ---------- */
+/* ---------- 23. POST ICONS (YOUR REFERENCE IMAGES) ---------- */
 
-@media (min-width: 1100px) {
-  :root {
-    --page-padding: 36px;
-    --content-width: 820px;
-  }
-
-  .app-main {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .page,
-  [data-page] {
-    padding-left: var(--page-padding);
-    padding-right: var(--page-padding);
-  }
-
-  .top-header {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-  .floating-create {
-    right: 34px;
-    bottom: calc(var(--nav-height) + 26px);
-  }
+/* Comment icon - speech bubble with curved back arrow */
+[data-post-comment] svg {
+  width: 28px;
+  height: 28px;
 }
 
-/* ---------- 24. SMALL MOBILE SCREENS ---------- */
-
-@media (max-width: 380px) {
-  :root {
-    --page-padding: 13px;
-    --header-height: 58px;
-    --nav-height: 62px;
-  }
-
-  .top-header .logo,
-  .top-header .brand {
-    font-size: 20px;
-  }
-
-  .post-card {
-    padding: 15px 0;
-  }
-
-  .post-actions {
-    gap: 3px;
-  }
-
-  .post-actions button {
-    min-width: 34px;
-    padding: 5px;
-  }
-
-  .floating-create {
-    width: 53px;
-    height: 53px;
-  }
+/* Repost icon - vertical up/down arrows */
+[data-post-repost] svg {
+  width: 28px;
+  height: 28px;
 }
 
-/* ---------- 25. REDUCED MOTION ACCESSIBILITY ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+/* Share icon - paper plane */
+[data-post-share] svg {
+  width: 28px;
+  height: 28px;
 }
 
-/* =========================================================
-   26. TWINKLE — POST NAVIGATION POSITION
-   STAR LEFT | FOUR ICONS RIGHT
-   ========================================================= */
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  width: 100%;
-  min-height: 68px;
-
-  margin-top: 14px;
-  padding: 8px 0;
-
-  background: transparent;
-  border: 0;
-}
-
-/* STAR — FAR LEFT */
-
-.post-actions > .star-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 auto;
-
-  gap: 12px;
-  min-width: 0;
-  min-height: 48px;
-  padding: 4px 0;
-
-  border: 0;
-  background: transparent;
-  color: var(--text);
-
-  white-space: nowrap;
-}
-
-.post-actions .star-icon {
-  display: inline-block;
-  font-size: 42px;
-  line-height: 1;
-
-  transform-origin: center;
-}
-
-.post-actions .star-count {
-  color: var(--text-secondary);
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* FOUR NAVIGATION BUTTONS — RIGHT */
-
-.post-actions > button:not(.star-action) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 44px;
-
-  width: 44px;
-  height: 48px;
-  min-width: 44px;
-  padding: 0;
-
-  border: 0;
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--text);
-
-  transition: transform 180ms ease;
-}
-
-.post-actions > button:not(.star-action):active {
-  transform: scale(.88);
-}
-
-/* ICONS — EXACTLY 24 × 24 PIXELS */
-
-.post-actions > button:not(.star-action) svg {
-  display: block;
-
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
-  min-height: 24px;
-
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* STAR ANIMATIONS */
-
-@keyframes twinkleStarPop {
-  0% {
-    transform: scale(.75) rotate(-12deg);
-  }
-
-  60% {
-    transform: scale(1.18) rotate(7deg);
-  }
-
-  100% {
-    transform: scale(1) rotate(0);
-  }
-}
-
-@keyframes twinkleCountChange {
-  0% {
-    transform: translateY(5px);
-    opacity: .4;
-  }
-
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.post-actions .star-icon.star-pop {
-  animation: twinkleStarPop 320ms
-    cubic-bezier(.22, 1, .36, 1);
-}
-
-.post-actions .star-count.count-pop {
-  animation: twinkleCountChange 250ms ease;
-}
-
-/* MOBILE POST NAVIGATION */
-
-@media (max-width: 480px) {
-  .post-actions {
-    min-height: 62px;
-    margin-top: 12px;
-    padding: 6px 0;
-  }
-
-  .post-actions > button:not(.star-action) {
-    flex-basis: 40px;
-    width: 40px;
-    min-width: 40px;
-    height: 44px;
-  }
-
-  .post-actions > button:not(.star-action) svg {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
-  }
-
-  .post-actions .star-icon {
-    font-size: 36px;
-  }
-
-  .post-actions .star-count {
-    font-size: 25px;
-  }
-}
-
-/* VERY SMALL MOBILE SCREENS */
-
-@media (max-width: 360px) {
-  .post-actions > button:not(.star-action) {
-    flex-basis: 34px;
-    width: 34px;
-    min-width: 34px;
-  }
-
-  .post-actions > button:not(.star-action) svg {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
-  }
-}
-
-/* =========================================================
-   27. POST MENU — THREE DOTS
-   ========================================================= */
-
-.post-top-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.post-author {
-  flex: 1;
-  min-width: 0;
-}
-
-.post-menu-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-
-  margin-left: auto;
-  padding: 0;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-  color: var(--text);
-
-  font-size: 26px;
-  line-height: 1;
-
-  box-shadow: none;
-}
-
-/* EDIT AND DELETE MENU */
-
-.post-menu {
-  position: absolute;
-  z-index: 50;
-  top: 48px;
-  right: 0;
-
-  min-width: 150px;
-  padding: 6px;
-
-  border: 1px solid var(--border);
-  border-radius: 10px;
-
-  background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
-}
-
-.post-menu[hidden] {
-  display: none !important;
-}
-
-/* =========================================================
-   TWINKLE — PREMIUM COSMIC INTERFACE
-   GOLDEN COSMOS / MIDNIGHT PURPLE
-   ========================================================= */
-
-/* 1. COSMIC THEME VARIABLES */
-
-:root {
-  --bg: #090817;
-  --surface: #100e24;
-  --surface-soft: #17132e;
-  --surface-hover: #211a40;
-
-  --text: #f7f3ff;
-  --text-secondary: #b8aedb;
-  --text-muted: #81769f;
-
-  --border: rgba(177, 145, 255, .17);
-  --border-soft: rgba(177, 145, 255, .09);
-
-  --accent: #c5a5ff;
-  --accent-strong: #8054ff;
-  --accent-soft: rgba(143, 91, 255, .16);
-
-  --header-height: clamp(76px, 9vw, 120px);
-  --nav-height: clamp(76px, 9vw, 110px);
-
-  --page-padding: clamp(16px, 4vw, 52px);
-  --content-width: 1100px;
-
-  --cosmic-glow: 0 0 35px rgba(137, 82, 255, .25);
-}
-
-/* 2. GOLDEN LIGHT THEME */
-
-html[data-theme="light"],
-body.light-theme,
-body[data-theme="light"] {
-
-  color-scheme: light;
-
-  --bg: #fff9ec;
-  --surface: #fff4db;
-  --surface-soft: #ffebc4;
-  --surface-hover: #ffe3a8;
-
-  --text: #38200b;
-  --text-secondary: #77502a;
-  --text-muted: #9b7952;
-
-  --border: rgba(153, 92, 22, .20);
-  --border-soft: rgba(153, 92, 22, .10);
-
-  --accent: #80501a;
-  --accent-strong: #c77b16;
-  --accent-soft: rgba(210, 143, 42, .14);
-
-  --cosmic-glow: 0 0 35px rgba(224, 157, 45, .22);
-}
-
-/* 3. GLOBAL TRANSITIONS */
-
-html,
-body,
-button,
-.app-main,
-.top-chrome,
-.bottom-nav,
-.post-card,
-.feature-card {
-  transition:
-    background-color .4s ease,
-    color .4s ease,
-    border-color .4s ease;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  overflow: hidden;
-}
-
-/* 4. TOP HEADER */
-
-.top-chrome {
-  position: fixed;
-  z-index: 200;
-  top: 0;
-  left: 0;
-  right: 0;
-
-  padding-top: var(--safe-top);
-
-  background: var(--bg);
-  border-bottom: 1px solid var(--border-soft);
-
-  transform: translateY(0);
-  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
-}
-
-.top-header {
-  height: var(--header-height);
-  padding: 0 var(--page-padding);
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.top-header .brand {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.5vw, 20px);
-
-  font-size: clamp(27px, 4vw, 52px);
-  font-weight: 900;
-  letter-spacing: .07em;
-  color: var(--text);
-}
-
-.brand-star {
-  font-size: .9em;
-  color: var(--accent);
-}
-
-/* 5. THEME BUTTON */
-
-[data-theme-toggle] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: auto;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-
-  padding: 8px;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-  color: var(--text-secondary);
-
-  font-size: clamp(30px, 4vw, 54px);
-  line-height: 1;
-
-  box-shadow: none;
-}
-
-[data-theme-toggle]:hover {
-  background: transparent;
-  transform: scale(1.08);
-}
-
-/* 6. CATEGORY NAVIGATION */
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: clamp(12px, 3vw, 45px);
-
-  min-height: clamp(58px, 7vw, 95px);
-
-  padding: 0 var(--page-padding);
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  scrollbar-width: none;
-}
-
-.section-heading::-webkit-scrollbar {
-  display: none;
-}
-
-.section-heading button {
-  flex: 0 0 auto;
-
-  min-height: 44px;
-  padding: 0;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-
-  color: var(--accent);
-
-  font-size: clamp(17px, 3.75vw, 48px);
-  font-weight: 800;
-  letter-spacing: -.035em;
-
-  white-space: nowrap;
-
-  transition:
-    color .3s ease,
-    opacity .3s ease;
-}
-
-.section-heading button.active,
-.section-heading button[aria-current="page"] {
-  color: var(--text);
-  background: transparent;
-}
-
-.section-heading button:hover {
-  background: transparent;
-  opacity: .8;
-}
-
-/* 7. FULL-SCREEN COMMUNITY FEED */
-
-.app-main {
-  position: fixed;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100dvh;
-
-  padding: 0;
-
-  padding-top:
-    calc(
-      var(--safe-top) +
-      var(--header-height) +
-      clamp(58px, 7vw, 95px)
-    );
-
-  padding-bottom:
-    calc(var(--nav-height) + var(--safe-bottom));
-
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  background: var(--bg);
-
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-.page,
-[data-page] {
-  width: 100%;
-  max-width: none;
-
-  min-height: 100%;
-  padding: 0 var(--page-padding) 40px;
-
-  background: transparent;
-}
-
-.post-card {
-  max-width: var(--content-width);
-
-  margin: 0 auto;
-
-  padding: 24px 0;
-
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-
-  background: transparent;
-}
-
-/* 8. COSMIC POST COLORS */
-
-.post-author strong,
-.post-content,
-.post-content p {
-  color: var(--text);
-}
-
-.post-author p {
-  color: var(--text-secondary);
-}
-
-.feature-card {
-  background: var(--surface);
-  border-color: var(--border);
-  border-radius: 14px;
-}
-
-.avatar,
-.profile-avatar {
-  background: var(--surface-soft);
-  color: var(--accent);
-}
-
-/* 9. FLOATING CREATE BUTTON */
-
-.floating-create {
-  position: fixed;
-  z-index: 250;
-
-  top: auto;
-  right: clamp(18px, 4vw, 55px);
-  bottom: calc(var(--nav-height) + var(--safe-bottom) + 28px);
-
-  left: auto;
-
-  width: clamp(58px, 11.8vw, 150px);
-  height: clamp(58px, 11.8vw, 150px);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 0;
-  border-radius: 50%;
-
-  background: linear-gradient(
-    145deg,
-    #a48aff,
-    #7650ff,
-    #6038df
-  );
-
-  color: white;
-
-  box-shadow:
-    0 0 25px rgba(133, 92, 255, .3),
-    0 0 65px rgba(133, 92, 255, .18);
-
-  transition:
-    left .45s cubic-bezier(.22, 1, .36, 1),
-    right .45s cubic-bezier(.22, 1, .36, 1),
-    bottom .45s cubic-bezier(.22, 1, .36, 1),
-    top .45s cubic-bezier(.22, 1, .36, 1),
-    transform .35s ease,
-    opacity .3s ease;
-}
-
-html[data-theme="light"] .floating-create,
-body.light-theme .floating-create {
-  background: linear-gradient(
-    145deg,
-    #f6c96c,
-    #d9952c,
-    #a96b19
-  );
-
-  box-shadow:
-    0 0 25px rgba(224, 157, 45, .35),
-    0 0 65px rgba(224, 157, 45, .2);
-}
-
-.floating-create svg {
-  width: 48%;
-  height: 48%;
-
-  fill: none;
-  stroke: white;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-}
-
-.floating-create:active {
-  transform: scale(.92);
-}
-
-/* 10. SCROLLING HEADER BEHAVIOUR */
+/* ---------- 24. SCROLLING HEADER BEHAVIOUR (YOUR REQUEST) ---------- */
 
 body.is-scrolling .top-chrome {
   transform: translateY(-110%);
@@ -1763,130 +1083,114 @@ body.is-scrolling .bottom-nav {
   transform: translateY(110%);
 }
 
-/* Plus moves to bottom-left while scrolling */
-
 body.is-scrolling .floating-create {
-  top: auto;
-  right: auto;
-
   left: 12px;
   bottom: calc(var(--safe-bottom) + 12px);
-
   transform: scale(.78);
 }
 
-/* 11. PREMIUM BOTTOM NAVIGATION */
-
-.bottom-nav {
-  position: fixed;
-  z-index: 220;
-
-  right: 0;
-  bottom: 0;
-  left: 0;
-
-  width: 100%;
-
-  min-height: calc(var(--nav-height) + var(--safe-bottom));
-
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-
-  gap: 0;
-
-  padding:
-    8px clamp(12px, 5vw, 65px)
-    calc(8px + var(--safe-bottom));
-
-  background: var(--bg);
-
-  border-top: 1px solid var(--border-soft);
-
-  transition:
-    transform .42s cubic-bezier(.22, 1, .36, 1),
-    background .4s ease;
-}
-
-.bottom-nav button {
-  flex: 1 1 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: auto;
-  height: 100%;
-  min-width: 0;
-  min-height: 58px;
-
-  padding: 5px;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-
-  color: var(--accent);
-
-  transition:
-    color .3s ease,
-    transform .2s ease;
-}
-
-.bottom-nav button:hover,
-.bottom-nav button.active {
-  background: transparent;
-  color: var(--text);
-}
-
-.bottom-nav button:active {
-  transform: scale(.88);
-}
-
-/* 12. BOTTOM NAV ICONS */
-
-.bottom-nav button svg {
-  display: block;
-
-  width: clamp(27px, 4.7vw, 60px);
-  height: clamp(27px, 4.7vw, 60px);
-
-  fill: none;
-  stroke: currentColor;
-
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Messages emoji */
-
-.bottom-nav button .message-emoji {
-  font-size: clamp(27px, 4.7vw, 60px);
-  line-height: 1;
-}
-
-/* 13. POST ACTIONS */
+/* ---------- 25. POST ACTIONS BAR (CLEAN, NO BOX, LEFT-CENTERED) ---------- */
 
 .post-actions {
   border: 0;
   background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 78px;
+  padding: 8px 10px;
+  position: relative;
 }
 
 .post-actions button {
-  color: var(--accent);
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .post-actions button:hover {
-  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.post-actions button:active {
+  transform: scale(0.92);
+}
+
+.post-actions .star-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 68px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  transition: background var(--transition-fast);
+}
+
+.post-actions .star-action.starred {
+  background: rgba(255, 215, 0, 0.12);
+}
+
+.post-actions .star-icon {
+  font-size: 32px;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.post-actions .star-action.starred .star-icon {
+  transform: scale(1.2);
 }
 
 .post-actions .star-count {
-  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
-/* 14. CREATE PAGE */
+.post-actions .action-count {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-actions button:not(.star-action) svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-actions button[data-post-save] svg {
+  width: 24px;
+  height: 24px;
+}
+
+.post-actions button[data-post-share] svg {
+  width: 24px;
+  height: 24px;
+}
+
+.post-actions button.reposted,
+.post-actions button.saved {
+  color: var(--accent);
+}
+
+.post-actions .star-action.starred {
+  color: #ffd45c;
+}
+
+/* ---------- 26. CREATE POST SCREEN (FULL-SCREEN, NO CANCEL BUTTON) ---------- */
 
 .create-page {
   background: var(--bg);
@@ -1897,152 +1201,158 @@ body.is-scrolling .floating-create {
   border-bottom: 1px solid var(--border-soft);
 }
 
-.create-tool {
-  background: var(--surface);
+.create-header button[data-cancel-create] {
+  display: none !important;
+}
+
+.create-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.create-header .publish-button {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+  transition: color var(--transition-fast);
+}
+
+.create-header .publish-button:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
+.create-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+}
+
+.create-author .avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.create-page > [data-post-text] {
+  display: block;
+  min-height: 150px;
+  margin: 18px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  resize: vertical;
+}
+
+/* ---------- 27. VIEWING POSTS (FULL-SCREEN DETAIL) ---------- */
+
+body.is-detail .top-chrome,
+body.is-detail .bottom-nav,
+body.is-detail .floating-create {
+  display: none !important;
+}
+
+body.is-detail .app-main {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  overflow-y: auto;
+}
+
+body.is-detail .post-detail-page {
+  min-height: 100dvh;
+  padding:
+    calc(var(--safe-top) + 8px)
+    var(--page-padding)
+    calc(var(--safe-bottom) + 30px);
+}
+
+body.is-detail .detail-header {
+  position: relative;
+  min-height: 54px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+body.is-detail .detail-header h1 {
+  font-size: 18px;
+}
+
+body.is-detail .detail-header .back-button {
+  display: inline-flex !important;
+}
+
+.detail-menu-button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  font-size: 30px;
+}
+
+.detail-post-menu {
+  position: absolute;
+  z-index: 500;
+  top: 48px;
+  right: 0;
+  min-width: 180px;
+  padding: 7px;
   border: 1px solid var(--border);
-  color: var(--text);
-}
-
-/* 15. INPUTS */
-
-input,
-textarea,
-select {
+  border-radius: 12px;
   background: var(--surface);
+  box-shadow: 0 10px 35px rgba(0,0,0,.4);
+}
+
+.detail-post-menu[hidden] {
+  display: none !important;
+}
+
+.detail-post-menu button,
+.post-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
   color: var(--text);
-  border-color: var(--border);
+  text-align: left;
+  font-size: 14px;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--accent);
+.detail-post-menu button:hover,
+.post-menu button:hover {
+  background: var(--surface-hover);
 }
 
-/* 16. PROFILE */
-
-.profile-card,
-.profile-stats {
-  color: var(--text);
+.detail-post-menu button[data-delete-post] {
+  color: var(--danger);
 }
 
-.profile-avatar {
-  border: 1px solid var(--border);
-}
-
-/* 17. RESPONSIVE MOBILE */
-
-@media (max-width: 600px) {
-
-  :root {
-    --header-height: 64px;
-    --nav-height: 66px;
-    --page-padding: 15px;
-  }
-
-  .top-header .brand {
-    font-size: 25px;
-    gap: 9px;
-  }
-
-  [data-theme-toggle] {
-    font-size: 29px;
-  }
-
-  .section-heading {
-    justify-content: flex-start;
-    gap: clamp(20px, 6vw, 34px);
-
-    min-height: 55px;
-    padding: 0 15px;
-  }
-
-  .section-heading button {
-    font-size: clamp(16px, 4.4vw, 23px);
-  }
-
-  .app-main {
-    padding-top:
-      calc(
-        var(--safe-top) +
-        var(--header-height) +
-        55px
-      );
-  }
-
-  .bottom-nav {
-    padding-left: 7px;
-    padding-right: 7px;
-  }
-
-  .bottom-nav button {
-    min-height: 48px;
-  }
-
-  .floating-create {
-    right: 18px;
-    bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
-  }
-
-  .post-actions {
-    gap: 3px;
-  }
-}
-
-/* 18. SMALL DEVICES */
-
-@media (max-width: 360px) {
-
-  .top-header .brand {
-    font-size: 22px;
-  }
-
-  .section-heading {
-    gap: 18px;
-  }
-
-  .section-heading button {
-    font-size: 15px;
-  }
-
-  .bottom-nav button svg {
-    width: 25px;
-    height: 25px;
-  }
-}
-
-/* 19. DESKTOP */
-
-@media (min-width: 1100px) {
-
-  .post-card {
-    padding: 32px 0;
-  }
-
-  .bottom-nav {
-    justify-content: space-around;
-  }
-}
-
-/* 20. ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .top-chrome,
-  .bottom-nav,
-  .floating-create,
-  * {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* =========================================================
-   TWINKLE — REQUESTED NAVIGATION AND POST UPDATES
-   ========================================================= */
-
-/* FULL-SCREEN NAVIGATION */
+/* ---------- 28. FULL-SCREEN COMMUNITY FEED (YOUR REQUEST) ---------- */
 
 body.is-fullscreen .top-chrome {
   display: none !important;
@@ -2129,329 +1439,7 @@ body.is-fullscreen [data-page] {
   transform: translateY(-50%) scale(.88);
 }
 
-/* FULL-SCREEN POST */
-
-body.is-detail .top-chrome {
-  display: none !important;
-}
-
-body.is-detail .bottom-nav {
-  display: none !important;
-}
-
-body.is-detail .app-main {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100dvh !important;
-  padding: 0 !important;
-  overflow-y: auto;
-}
-
-body.is-detail .post-detail-page {
-  min-height: 100dvh;
-  padding:
-    calc(var(--safe-top) + 8px)
-    var(--page-padding)
-    calc(var(--safe-bottom) + 30px);
-}
-
-body.is-detail .detail-header {
-  position: relative;
-  min-height: 54px;
-  justify-content: center;
-  margin-bottom: 15px;
-}
-
-body.is-detail .detail-header h1 {
-  font-size: 18px;
-}
-
-body.is-detail .detail-header .back-button {
-  display: inline-flex !important;
-}
-
-.detail-menu-button {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 42px;
-  height: 42px;
-  margin: 0;
-  font-size: 30px;
-}
-
-.detail-post-menu {
-  position: absolute;
-  z-index: 500;
-  top: 48px;
-  right: 0;
-  min-width: 180px;
-  padding: 7px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 10px 35px rgba(0,0,0,.4);
-}
-
-.detail-post-menu[hidden] {
-  display: none !important;
-}
-
-.detail-post-menu button,
-.post-menu button {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text);
-  text-align: left;
-  font-size: 14px;
-}
-
-.detail-post-menu button:hover,
-.post-menu button:hover {
-  background: var(--surface-hover);
-}
-
-.detail-post-menu button[data-delete-post] {
-  color: var(--danger);
-}
-
-/* POST NAVIGATION COUNTERS */
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0;
-  width: 100%;
-  min-height: 78px;
-  padding: 8px 10px;
-  background: #000;
-  border: 0;
-  border-radius: 0;
-}
-
-.post-actions > .star-action {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  min-height: 55px;
-  padding: 4px;
-  border: 0;
-  background: transparent;
-}
-
-.post-actions .star-icon {
-  display: inline-block;
-  font-size: clamp(36px, 7vw, 55px);
-  line-height: 1;
-  transform-origin: center;
-}
-
-.post-actions .star-count {
-  font-size: clamp(23px, 4vw, 30px);
-  color: #aaa;
-  font-variant-numeric: tabular-nums;
-}
-
-.post-actions > button:not(.star-action) {
-  position: relative;
-  display: inline-flex;
-  flex: 0 1 48px;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 34px;
-  height: 54px;
-  padding: 3px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: white;
-  transition: transform .2s ease, color .2s ease;
-}
-
-.post-actions > button:not(.star-action) svg {
-  width: clamp(25px, 5vw, 34px);
-  height: clamp(25px, 5vw, 34px);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.post-actions .action-count {
-  font-size: 11px;
-  line-height: 1;
-  color: #aaa;
-  font-variant-numeric: tabular-nums;
-}
-
-.post-actions button:active {
-  transform: scale(.88);
-}
-
-.post-actions button.reposted,
-.post-actions button.saved {
-  color: var(--accent);
-}
-
-.post-actions .star-action.starred {
-  color: #ffd45c;
-}
-
-.post-actions .star-count {
-  color: #aaa;
-}
-
-.post-actions .star-icon.star-pop {
-  animation: twinkleStarPop 320ms cubic-bezier(.22,1,.36,1);
-}
-
-.post-actions .star-count.count-pop,
-.post-actions .action-count.count-pop {
-  animation: twinkleCountChange 250ms ease;
-}
-
-/* COMMENTS */
-
-.comments-panel {
-  width: 100%;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-soft);
-}
-
-.comments-panel h2 {
-  font-size: 18px;
-  color: var(--text);
-}
-
-.comment-item {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.comment-item p {
-  flex: 1;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.delete-comment {
-  border: 0;
-  background: transparent;
-  color: var(--danger);
-  font-size: 12px;
-}
-
-.comment-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.comment-form input {
-  flex: 1;
-  min-width: 0;
-}
-
-.comment-form button {
-  flex: 0 0 auto;
-  padding: 11px 17px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--accent-strong);
-  color: white;
-}
-
-/* CREATE POST TEXT AREA */
-
-.create-page > [data-post-text] {
-  display: block;
-  min-height: 150px;
-  margin: 18px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 17px;
-  resize: vertical;
-}
-
-/* POST MEDIA */
-
-.post-image {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 220px;
-  margin: 15px 0;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at center, #30215d, #100e24 70%);
-  color: white;
-  text-align: center;
-}
-
-.post-image .post-star {
-  font-size: 55px;
-  color: #ffd45c;
-}
-
-.post-image strong {
-  letter-spacing: 2px;
-}
-
-.post-image small {
-  color: #c7bce7;
-}
-
-.post-media {
-  display: block;
-  width: 100%;
-  max-height: 560px;
-  margin: 12px 0;
-  border-radius: 12px;
-  object-fit: contain;
-}
-
-/* SAVED POSTS */
-
-[data-saved-feed] .post-card {
-  margin-bottom: 20px;
-}
-
-[data-saved-empty][hidden] {
-  display: none !important;
-}
-
-/* HIDE NORMAL NAVIGATION ON FULL-SCREEN PAGES */
-
-body.is-fullscreen .category-nav {
-  display: none !important;
-}
-
-body.is-fullscreen .top-header {
-  display: none !important;
-}
-
-/* MOBILE RESPONSIVENESS */
+/* ---------- 29. MOBILE RESPONSIVENESS (UPDATED) ---------- */
 
 @media (max-width: 480px) {
   .post-actions {
