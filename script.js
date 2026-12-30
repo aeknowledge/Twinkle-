@@ -1,14 +1,17 @@
 
 /* =========================================================
-   TWINKLE — IMPROVED APP ENGINE
-   Posts • Comments • Stars • Reposts • Bookmarks
-   Navigation • Search • Media • Local persistence
+   TWINKLE — COMPLETE UPDATED APP ENGINE
+   Immersive Scrolling • Navigation • Posts • Comments
+   Stars • Reposts • Bookmarks • Post Details • Create
+   Full-screen Composer • Search • Media • Local Storage
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  /* 1. ELEMENTS AND CONFIGURATION */
+  /* =======================================================
+     1. ELEMENTS AND CONFIGURATION
+     ======================================================= */
 
   const body = document.body;
   const html = document.documentElement;
@@ -17,11 +20,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const feed = document.querySelector("[data-feed]");
   const themeButton = document.querySelector("[data-theme-toggle]");
 
+  const floatingCreate = document.querySelector("[data-nav='create']");
+  const bottomNav = document.querySelector(".bottom-nav");
+
+  const createPage = document.querySelector('[data-page="create"]');
+  const publishButton = document.querySelector("[data-publish]");
+  const textInput = createPage?.querySelector("[data-post-text]");
+
+  const mediaPreview = document.querySelector("[data-media-preview]");
+  const previewContent = document.querySelector("[data-preview-content]");
+
+  const imageInput = document.querySelector("[data-image-input]");
+  const cameraInput = document.querySelector("[data-camera-input]");
+  const videoInput = document.querySelector("[data-video-input]");
+
+  const searchInput = document.querySelector("[data-search-input]");
+  const searchSubmit = document.querySelector("[data-search-submit]");
+
   const STORAGE_KEY = "twinkle-permanent-data-v1";
   const USER_KEY = "twinkle-browser-user-v1";
   const THEME_KEY = "twinkle-theme";
 
-  // localStorage is relatively small. Keep uploads conservative.
   const MAX_MEDIA_SIZE = 3 * 1024 * 1024;
 
   let currentPage = "hub";
@@ -33,14 +52,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let posts = [];
 
-  const createId = () => {
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const navigationButtons = [
+    ...document.querySelectorAll("[data-nav]")
+  ];
+
+  const fullScreenPages = [
+    "ai",
+    "search",
+    "messages",
+    "notifications",
+    "profile",
+    "saved",
+    "following",
+    "connect",
+    "explore",
+    "post-detail",
+    "create"
+  ];
+
+  /* =======================================================
+     2. UTILITIES
+     ======================================================= */
+
+  function createId() {
     if (globalThis.crypto?.randomUUID) {
       return crypto.randomUUID();
     }
 
     return "twinkle-" + Date.now() + "-" +
       Math.random().toString(36).slice(2);
-  };
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
 
   function getUserId() {
     try {
@@ -59,39 +111,93 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const userId = getUserId();
 
-  /* 2. DEFAULT POST */
+  /* =======================================================
+     3. NOTIFICATIONS
+     ======================================================= */
+
+  let noticeTimer = null;
+
+  function showGlobalMessage(message) {
+    let notice = document.querySelector(".twinkle-global-notice");
+
+    if (!notice) {
+      notice = document.createElement("div");
+
+      notice.className = "twinkle-global-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+
+      Object.assign(notice.style, {
+        position: "fixed",
+        zIndex: "10000",
+        left: "50%",
+        bottom: "calc(25px + env(safe-area-inset-bottom, 0px))",
+        transform: "translateX(-50%)",
+        padding: "12px 18px",
+        maxWidth: "90%",
+        borderRadius: "12px",
+        background: "var(--surface)",
+        color: "var(--text)",
+        border: "1px solid var(--border)",
+        boxShadow: "var(--cosmic-glow)",
+        textAlign: "center",
+        fontSize: "13px"
+      });
+
+      body.appendChild(notice);
+    }
+
+    notice.textContent = message;
+    notice.style.display = "block";
+
+    clearTimeout(noticeTimer);
+
+    noticeTimer = setTimeout(() => {
+      notice.style.display = "none";
+    }, 3000);
+  }
+
+  /* =======================================================
+     4. DEFAULT POST
+     ======================================================= */
 
   const welcomePost = {
     id: "twinkle-welcome",
     ownerId: null,
     author: "TWINKLE Community",
     username: "@twinkle · Welcome",
+
     text: [
       "Every great connection begins with an idea. Every great journey begins with one step.",
       "Welcome to TWINKLE — a place where people, knowledge and opportunities meet."
     ],
+
     media: null,
     mediaType: null,
     isWelcome: true,
-    starBaseCount: 128,
+
+    starBaseCount: 0,
     stars: [],
     reposts: [],
     comments: [],
     savedBy: [],
+
     createdAt: Date.now()
   };
 
-  /* 3. DATA VALIDATION AND STORAGE */
+  /* =======================================================
+     5. POST DATA AND STORAGE
+     ======================================================= */
 
   function normalizePost(post) {
-    if (!post || typeof post !== "object") return null;
-    if (!post.id) return null;
+    if (!post || typeof post !== "object" || !post.id) {
+      return null;
+    }
 
     return {
       ...post,
 
       id: String(post.id),
-
       ownerId: post.ownerId || null,
 
       author: String(post.author || "TWINKLE User"),
@@ -107,11 +213,9 @@ document.addEventListener("DOMContentLoaded", () => {
         ? post.media
         : null,
 
-      mediaType: post.mediaType === "video"
-        ? "video"
-        : post.mediaType === "image"
-          ? "image"
-          : null,
+      mediaType: ["image", "video"].includes(post.mediaType)
+        ? post.mediaType
+        : null,
 
       stars: Array.isArray(post.stars)
         ? [...new Set(post.stars.map(String))]
@@ -127,11 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       comments: Array.isArray(post.comments)
         ? post.comments
-            .filter(comment =>
-              comment &&
-              typeof comment === "object" &&
-              comment.id
-            )
+            .filter(comment => comment && comment.id)
             .map(comment => ({
               id: String(comment.id),
               userId: comment.userId || null,
@@ -150,52 +250,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  function loadPosts() {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-
-      if (stored) {
-        const parsed = JSON.parse(stored);
-
-        if (Array.isArray(parsed)) {
-          posts = parsed
-            .map(normalizePost)
-            .filter(Boolean);
-        } else {
-          posts = [];
-        }
-      } else {
-        posts = [];
-      }
-    } catch (error) {
-      console.error("TWINKLE: Unable to load posts.", error);
-      posts = [];
-      showGlobalMessage("Some saved data could not be loaded.");
-    }
-
-    if (!posts.some(post => post.id === welcomePost.id)) {
-      posts.unshift(welcomePost);
-    }
-
-    // Remove duplicate IDs.
-    const seen = new Set();
-
-    posts = posts.filter(post => {
-      if (seen.has(post.id)) return false;
-      seen.add(post.id);
-      return true;
-    });
-
-    savePosts(false);
-  }
-
   function savePosts(showError = true) {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(posts)
-      );
-
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
       return true;
     } catch (error) {
       console.error("TWINKLE storage error:", error);
@@ -210,7 +267,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Perform a mutation and restore the previous state if saving fails.
+  function loadPosts() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+
+      posts = stored ? JSON.parse(stored) : [];
+
+      if (!Array.isArray(posts)) posts = [];
+
+      posts = posts.map(normalizePost).filter(Boolean);
+
+    } catch (error) {
+      console.error("Unable to load posts:", error);
+      posts = [];
+    }
+
+    if (!posts.some(post => post.id === welcomePost.id)) {
+      posts.unshift(welcomePost);
+    }
+
+    const seen = new Set();
+
+    posts = posts.filter(post => {
+      if (seen.has(post.id)) return false;
+      seen.add(post.id);
+      return true;
+    });
+
+    savePosts(false);
+  }
+
   function updateData(callback) {
     const previous = JSON.stringify(posts);
 
@@ -223,10 +309,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       return true;
+
     } catch (error) {
       console.error("TWINKLE update failed:", error);
       posts = JSON.parse(previous);
+
       showGlobalMessage("Unable to complete that action.");
+
       return false;
     }
   }
@@ -251,7 +340,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return post.ownerId === userId;
   }
 
-  /* 4. THEME */
+  /* =======================================================
+     6. THEME
+     ======================================================= */
 
   function applyTheme(theme) {
     theme = theme === "light" ? "light" : "dark";
@@ -275,9 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       localStorage.setItem(THEME_KEY, theme);
-    } catch (error) {
-      console.warn("Theme preference could not be saved.");
-    }
+    } catch {}
   }
 
   let initialTheme = "dark";
@@ -294,30 +383,34 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
-  /* 5. NAVIGATION */
+  /* =======================================================
+     7. IMMERSIVE NAVIGATION
+     ======================================================= */
 
-  const pages = document.querySelectorAll("[data-page]");
-  const navigationButtons = document.querySelectorAll("[data-nav]");
+  function updateFloatingButton() {
+    if (!floatingCreate) return;
 
-  const fullScreenPages = [
-    "ai",
-    "search",
-    "messages",
-    "notifications",
-    "profile",
-    "saved",
-    "following",
-    "connect",
-    "explore"
-  ];
+    const isFeed =
+      currentPage === "hub" ||
+      currentPage === "following";
+
+    const isFullscreen = fullScreenPages.includes(currentPage);
+
+    floatingCreate.hidden = isFullscreen;
+
+    body.classList.toggle("is-feed-page", isFeed);
+    body.classList.toggle("is-create-screen", currentPage === "create");
+    body.classList.toggle("is-fullscreen", isFullscreen);
+    body.classList.toggle("is-detail", currentPage === "post-detail");
+  }
 
   function navigateTo(pageName, remember = true) {
-    const target = [...pages].find(
+    const target = pages.find(
       page => page.dataset.page === pageName
     );
 
     if (!target) {
-      console.warn("TWINKLE: Page not found:", pageName);
+      console.warn("Page not found:", pageName);
       return false;
     }
 
@@ -355,15 +448,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    body.classList.toggle(
-      "is-fullscreen",
-      fullScreenPages.includes(pageName)
+    body.classList.remove(
+      "is-scrolling",
+      "is-feed-scrolling"
     );
-
-    body.classList.toggle("is-composing", pageName === "create");
-    body.classList.toggle("is-detail", pageName === "post-detail");
-
-    body.classList.remove("is-scrolling");
 
     if (appMain) {
       appMain.scrollTo({
@@ -372,9 +460,15 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    lastScrollPosition = 0;
+
     updateFloatingButton();
 
     if (pageName === "saved") renderSavedPosts();
+
+    if (pageName === "hub") renderFeed();
+
+    if (pageName === "following") renderFollowingFeed();
 
     return true;
   }
@@ -382,7 +476,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function goBack() {
     const previous = navigationHistory.pop();
 
-    currentPostId = null;
+    if (currentPage === "post-detail") {
+      currentPostId = null;
+    }
 
     navigateTo(previous || "hub", false);
   }
@@ -392,6 +488,11 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
 
       const destination = button.dataset.nav;
+
+      if (destination === "create") {
+        openComposer();
+        return;
+      }
 
       if (destination !== currentPage) {
         navigateTo(destination);
@@ -403,159 +504,138 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", goBack);
   });
 
-  document.querySelector("[data-post-back]")
-    ?.addEventListener("click", goBack);
+  window.addEventListener("popstate", goBack);
 
-  /* Browser back button support. */
+  /* =======================================================
+     8. IMMERSIVE FEED SCROLLING
+     ======================================================= */
 
-  window.addEventListener("popstate", () => {
-    goBack();
+  let scrollTimer = null;
+  let lastScrollPosition = 0;
+
+  function handleFeedScroll() {
+    const immersiveFeed =
+      currentPage === "hub" ||
+      currentPage === "following";
+
+    if (!immersiveFeed || !appMain) {
+      body.classList.remove("is-feed-scrolling");
+      return;
+    }
+
+    const position = appMain.scrollTop;
+    const moving = Math.abs(position - lastScrollPosition) > 1;
+
+    if (moving) {
+      body.classList.add("is-feed-scrolling");
+      body.classList.add("is-scrolling");
+
+      body.classList.toggle(
+        "is-scroll-down",
+        position > lastScrollPosition
+      );
+    }
+
+    lastScrollPosition = position;
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(() => {
+      body.classList.remove(
+        "is-feed-scrolling",
+        "is-scrolling",
+        "is-scroll-down"
+      );
+
+      lastScrollPosition = appMain.scrollTop;
+    }, 650);
+  }
+
+  appMain?.addEventListener("scroll", handleFeedScroll, {
+    passive: true
   });
 
+  /* =======================================================
+     9. FLOATING PLUS BUTTON BESIDE TWINKLE AI
+     ======================================================= */
 
-/* 6. IMMERSIVE FEED SCROLLING */
+  function dockCreateButton() {
+    if (!floatingCreate || !bottomNav) return;
 
-let scrollTimer = null;
-let lastScrollPosition = 0;
+    const aiButton = bottomNav.querySelector('[data-nav="ai"]');
 
-function handleFeedScroll() {
-  const immersiveFeed =
-    currentPage === "hub" ||
-    currentPage === "following";
+    if (!aiButton) return;
 
-  if (!immersiveFeed || !appMain) {
-    body.classList.remove("is-feed-scrolling");
-    return;
+    // Keep the floating button beside TWINKLE AI.
+    if (floatingCreate.parentElement !== bottomNav) {
+      bottomNav.insertBefore(
+        floatingCreate,
+        aiButton.nextSibling
+      );
+    }
+
+    floatingCreate.classList.add("is-docked-create");
   }
 
-  const position = appMain.scrollTop;
-  const moving = Math.abs(position - lastScrollPosition) > 1;
+  function undockCreateButton() {
+    if (!floatingCreate) return;
 
-  if (moving) {
-    body.classList.add("is-feed-scrolling");
-    body.classList.add("is-scrolling");
+    floatingCreate.classList.remove("is-docked-create");
   }
 
-  lastScrollPosition = position;
-
-  clearTimeout(scrollTimer);
-
-  scrollTimer = setTimeout(() => {
-    body.classList.remove("is-feed-scrolling");
-    body.classList.remove("is-scrolling");
-    lastScrollPosition = appMain.scrollTop;
-  }, 700);
-}
-
-appMain?.addEventListener("scroll", handleFeedScroll, {
-  passive: true
-});
-
-  /* 7. FLOATING CREATE BUTTON */
-
-  
-function updateFloatingButton() {
-  if (!floatingCreate) return;
-
-  const hide = [
-    "create",
-    "post-detail",
-    ...fullScreenPages
-  ].includes(currentPage);
-
-  floatingCreate.style.opacity = hide ? "0" : "";
-  floatingCreate.style.pointerEvents = hide ? "none" : "";
-
-  body.classList.toggle(
-    "is-create-screen",
-    currentPage === "create"
-  );
-
-  body.classList.toggle(
-    "is-feed-page",
-    currentPage === "hub" || currentPage === "following"
-  );
-}
-
-/* FULL-SCREEN CREATE TOOLBAR */
-
-function setupCreateToolbar() {
-  if (!createPage || !publishButton) return;
-
-  let toolbar = createPage.querySelector(
-    "[data-create-toolbar]"
-  );
-
-  if (!toolbar) {
-    toolbar = document.createElement("div");
-
-    toolbar.className = "twinkle-create-toolbar";
-    toolbar.dataset.createToolbar = "";
-
-    const backButton = document.createElement("button");
-
-    backButton.type = "button";
-    backButton.className = "create-back-button";
-    backButton.setAttribute("aria-label", "Go back");
-    backButton.textContent = "←";
-
-    backButton.addEventListener("click", () => {
-      resetComposer();
-      goBack();
-    });
-
-    toolbar.appendChild(backButton);
-
-    // Move the existing publish button into the top toolbar.
-    publishButton.classList.add("create-publish-button");
-    toolbar.appendChild(publishButton);
-
-    createPage.prepend(toolbar);
+  function updateCreateDock() {
+    if (
+      currentPage === "hub" ||
+      currentPage === "following"
+    ) {
+      dockCreateButton();
+    } else {
+      undockCreateButton();
+    }
   }
-}
 
-setupCreateToolbar();
-
-
-  /* 8. SAFE HTML RENDERING */
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
+  /* =======================================================
+     10. MEDIA RENDERING
+     ======================================================= */
 
   function safeMedia(post) {
     if (!post.media) return "";
 
-    const validImage = /^data:image\/(jpeg|jpg|png|gif|webp);base64,/i;
-    const validVideo = /^data:video\/(mp4|webm|ogg);base64,/i;
+    const validImage =
+      /^data:image\/(jpeg|jpg|png|gif|webp);base64,/i;
+
+    const validVideo =
+      /^data:video\/(mp4|webm|ogg);base64,/i;
 
     if (
       post.mediaType === "image" &&
       validImage.test(post.media)
     ) {
-      return `<img class="post-media"
-        src="${escapeHTML(post.media)}"
-        alt="Post attachment"
-        loading="lazy">`;
+      return `
+        <img class="post-media"
+          src="${escapeHTML(post.media)}"
+          alt="Post attachment"
+          loading="lazy">
+      `;
     }
 
     if (
       post.mediaType === "video" &&
       validVideo.test(post.media)
     ) {
-      return `<video class="post-media"
-        src="${escapeHTML(post.media)}"
-        controls playsinline preload="metadata"></video>`;
+      return `
+        <video class="post-media"
+          src="${escapeHTML(post.media)}"
+          controls playsinline preload="metadata"></video>
+      `;
     }
 
     return "";
   }
+
+  /* =======================================================
+     11. POST RENDERING
+     ======================================================= */
 
   function renderPost(post) {
     const starred = isStarred(post);
@@ -565,16 +645,21 @@ setupCreateToolbar();
     const starCount =
       post.starBaseCount + post.stars.length;
 
+    const commentCount = post.comments.length;
+    const repostCount = post.reposts.length;
+
     const content = post.text
       .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
       .join("");
 
     const welcomeVisual = post.isWelcome
-      ? `<div class="post-image">
-           <span class="post-star">✦</span>
-           <strong>CONNECT. DISCOVER. CREATE.</strong>
-           <small>A world of possibilities.</small>
-         </div>`
+      ? `
+        <div class="post-image">
+          <span class="post-star">✦</span>
+          <strong>CONNECT. DISCOVER. CREATE.</strong>
+          <small>A world of possibilities.</small>
+        </div>
+      `
       : "";
 
     return `
@@ -582,6 +667,7 @@ setupCreateToolbar();
         data-post-id="${escapeHTML(post.id)}">
 
         <div class="post-top-row">
+
           <div class="post-header">
             <div class="avatar post-avatar">✦</div>
 
@@ -595,6 +681,7 @@ setupCreateToolbar();
             data-open-post-menu
             aria-label="Post options"
             type="button">⋯</button>
+
         </div>
 
         <div class="post-content">
@@ -612,25 +699,36 @@ setupCreateToolbar();
             aria-label="${starred ? "Remove star" : "Star this post"}"
             type="button">
 
-            <span class="star-icon">${starred ? "💫" : "⭐️"}</span>
-            <span class="star-count">${starCount}</span>
+            <span class="star-icon">
+              ${starred ? "💫" : "⭐️"}
+            </span>
+
+            ${starCount > 0
+              ? `<span class="star-count">${starCount}</span>`
+              : ""}
+
           </button>
 
           <button data-post-comment
             aria-label="Comment"
+            title="Comment"
             type="button">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
             </svg>
 
-            <span class="action-count">${post.comments.length}</span>
+            ${commentCount > 0
+              ? `<span class="action-count">${commentCount}</span>`
+              : ""}
+
           </button>
 
           <button data-post-repost
             class="${reposted ? "reposted" : ""}"
             aria-pressed="${reposted}"
             aria-label="${reposted ? "Undo repost" : "Repost"}"
+            title="Repost"
             type="button">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -640,22 +738,28 @@ setupCreateToolbar();
               <path d="M4 17a8 8 0 0 0 14 3"/>
             </svg>
 
-            <span class="action-count">${post.reposts.length}</span>
+            ${repostCount > 0
+              ? `<span class="action-count">${repostCount}</span>`
+              : ""}
+
           </button>
 
           <button data-post-save
             class="${saved ? "saved" : ""}"
             aria-pressed="${saved}"
             aria-label="${saved ? "Remove bookmark" : "Save post"}"
+            title="Save post"
             type="button">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
             </svg>
+
           </button>
 
           <button data-post-share
             aria-label="Share post"
+            title="Share post"
             type="button">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -665,14 +769,18 @@ setupCreateToolbar();
               <path d="m8.7 10.6 6.6-4.2"/>
               <path d="m8.7 13.4 6.6 4.2"/>
             </svg>
+
           </button>
 
         </div>
+
       </article>
     `;
   }
 
-  /* 9. FEED */
+  /* =======================================================
+     12. FEED
+     ======================================================= */
 
   function getOrderedPosts() {
     const welcome = posts.filter(
@@ -694,7 +802,41 @@ setupCreateToolbar();
       .join("");
   }
 
-  /* 10. POST DETAIL */
+  function renderFollowingFeed() {
+    const followingPage = document.querySelector(
+      '[data-page="following"]'
+    );
+
+    if (!followingPage) return;
+
+    let followingFeed = followingPage.querySelector(
+      "[data-following-feed]"
+    );
+
+    if (!followingFeed) {
+      followingFeed = document.createElement("div");
+      followingFeed.dataset.followingFeed = "";
+
+      const featureCard = followingPage.querySelector(".feature-card");
+
+      if (featureCard) {
+        followingPage.insertBefore(followingFeed, featureCard);
+      } else {
+        followingPage.appendChild(followingFeed);
+      }
+    }
+
+    // No following relationship or backend is connected yet.
+    followingFeed.innerHTML = `
+      <div class="empty-state">
+        <p>Posts from people you follow will appear here.</p>
+      </div>
+    `;
+  }
+
+  /* =======================================================
+     13. POST DETAILS
+     ======================================================= */
 
   function openPost(postId) {
     const post = getPost(postId);
@@ -720,20 +862,38 @@ setupCreateToolbar();
 
     if (menu) menu.hidden = true;
 
+    updateDetailMenu();
+
+    navigateTo("post-detail");
+  }
+
+  function updateDetailMenu() {
+    const post = getPost(currentPostId);
+
+    const editButton = document.querySelector("[data-edit-post]");
+    const deleteButton = document.querySelector("[data-delete-post]");
     const saveButton = document.querySelector("[data-save-detail]");
 
-    if (saveButton) {
+    if (editButton) {
+      editButton.hidden = !post || !isOwner(post);
+    }
+
+    if (deleteButton) {
+      deleteButton.hidden =
+        !post || !isOwner(post) || post.isWelcome;
+    }
+
+    if (saveButton && post) {
       saveButton.textContent = isSaved(post)
         ? "Remove saved post"
         : "Save post";
     }
-
-    navigateTo("post-detail");
   }
 
   function refreshViews() {
     renderFeed();
     renderSavedPosts();
+    renderFollowingFeed();
 
     if (currentPage === "post-detail" && currentPostId) {
       const post = getPost(currentPostId);
@@ -741,39 +901,49 @@ setupCreateToolbar();
       if (post) {
         const detail = document.querySelector("[data-detail-post]");
 
-        if (detail) detail.innerHTML = renderPost(post);
+        if (detail) {
+          detail.innerHTML = renderPost(post);
+        }
 
         renderComments();
+        updateDetailMenu();
+
+      } else {
+        goBack();
       }
     }
   }
 
-  /* 11. POST ACTIONS */
+  document.querySelector("[data-post-back]")
+    ?.addEventListener("click", goBack);
+
+  /* =======================================================
+     14. POST ACTIONS
+     ======================================================= */
 
   function handlePostAction(event) {
     const button = event.target.closest("button");
 
-    if (!button) return false;
+    if (!button) return;
 
     const article = button.closest("[data-post-id]");
 
-    if (!article) return false;
+    if (!article) return;
 
     const post = getPost(article.dataset.postId);
 
-    if (!post) return false;
+    if (!post) return;
 
     if (button.matches("[data-post-star]")) {
       const success = updateData(() => {
-        if (isStarred(post)) {
-          post.stars = post.stars.filter(id => id !== userId);
-        } else {
-          post.stars.push(userId);
-        }
+        post.stars = isStarred(post)
+          ? post.stars.filter(id => id !== userId)
+          : [...post.stars, userId];
       });
 
       if (success) refreshViews();
-      return true;
+
+      return;
     }
 
     if (button.matches("[data-post-repost]")) {
@@ -787,12 +957,13 @@ setupCreateToolbar();
 
       if (success) {
         refreshViews();
+
         showGlobalMessage(
           wasReposted ? "Repost removed." : "Post reposted."
         );
       }
 
-      return true;
+      return;
     }
 
     if (button.matches("[data-post-save]")) {
@@ -806,12 +977,13 @@ setupCreateToolbar();
 
       if (success) {
         refreshViews();
+
         showGlobalMessage(
           wasSaved ? "Post removed from saved posts." : "Post saved."
         );
       }
 
-      return true;
+      return;
     }
 
     if (button.matches("[data-post-comment]")) {
@@ -821,20 +993,17 @@ setupCreateToolbar();
         document.querySelector("[data-comment-input]")?.focus();
       }, 200);
 
-      return true;
+      return;
     }
 
     if (button.matches("[data-post-share]")) {
       sharePost(post);
-      return true;
+      return;
     }
 
     if (button.matches("[data-open-post-menu]")) {
       openPost(post.id);
-      return true;
     }
-
-    return false;
   }
 
   document.addEventListener("click", handlePostAction);
@@ -851,29 +1020,31 @@ setupCreateToolbar();
     openPost(article.dataset.postId);
   });
 
-  /* 12. SHARE */
+  /* =======================================================
+     15. SHARE POST
+     ======================================================= */
 
   async function sharePost(post) {
     const shareData = {
       title: "TWINKLE",
-      text: [
-        ...(post.text || []),
-        post.media ? "[Post includes an attachment]" : ""
-      ].filter(Boolean).join("\n")
+      text: (post.text || []).join("\n")
     };
 
     try {
       if (navigator.share) {
         await navigator.share(shareData);
+
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(
           `${shareData.title}\n${shareData.text}`
         );
 
         showGlobalMessage("Post copied to clipboard.");
+
       } else {
         showGlobalMessage("Sharing is unavailable on this browser.");
       }
+
     } catch (error) {
       if (error.name !== "AbortError") {
         showGlobalMessage("Unable to share this post.");
@@ -881,7 +1052,9 @@ setupCreateToolbar();
     }
   }
 
-  /* 13. COMMENTS */
+  /* =======================================================
+     16. COMMENTS
+     ======================================================= */
 
   function renderComments() {
     const list = document.querySelector("[data-comments-list]");
@@ -898,6 +1071,7 @@ setupCreateToolbar();
           <p>No comments yet. Start the conversation.</p>
         </div>
       `;
+
       return;
     }
 
@@ -911,11 +1085,13 @@ setupCreateToolbar();
         </p>
 
         ${comment.userId === userId
-          ? `<button class="delete-comment"
-              data-delete-comment type="button">
-              Delete
-            </button>`
+          ? `
+            <button class="delete-comment"
+              data-delete-comment
+              type="button">Delete</button>
+          `
           : ""}
+
       </div>
     `).join("");
   }
@@ -946,7 +1122,9 @@ setupCreateToolbar();
 
     if (success) {
       input.value = "";
+
       refreshViews();
+
       input.focus();
     }
   });
@@ -976,7 +1154,9 @@ setupCreateToolbar();
     if (success) refreshViews();
   });
 
-  /* 14. DETAIL MENU */
+  /* =======================================================
+     17. POST DETAIL MENU
+     ======================================================= */
 
   const detailMenuButton = document.querySelector(
     "[data-detail-menu-button]"
@@ -1072,7 +1252,7 @@ setupCreateToolbar();
       goBack();
     });
 
-  /* SAVE FROM DETAIL MENU */
+  /* SAVE POST */
 
   document.querySelector("[data-save-detail]")
     ?.addEventListener("click", () => {
@@ -1099,13 +1279,17 @@ setupCreateToolbar();
       if (detailMenu) detailMenu.hidden = true;
     });
 
-  /* REPORT */
+  /* REPORT POST */
 
   document.querySelector("[data-report-post]")
     ?.addEventListener("click", () => {
       if (!getPost(currentPostId)) return;
 
-      if (!confirm("Would you like to report this post?")) return;
+      const confirmed = confirm(
+        "Would you like to report this post?"
+      );
+
+      if (!confirmed) return;
 
       showGlobalMessage(
         "Report noted on this device. Server-side reporting is not connected."
@@ -1114,7 +1298,9 @@ setupCreateToolbar();
       if (detailMenu) detailMenu.hidden = true;
     });
 
-  /* 15. SAVED POSTS */
+  /* =======================================================
+     18. SAVED POSTS
+     ======================================================= */
 
   function renderSavedPosts() {
     const savedFeed = document.querySelector("[data-saved-feed]");
@@ -1129,19 +1315,9 @@ setupCreateToolbar();
     emptyState.hidden = saved.length > 0;
   }
 
-  /* 16. MEDIA AND COMPOSER */
-
-  const publishButton = document.querySelector("[data-publish]");
-  const createPage = document.querySelector('[data-page="create"]');
-
-  const mediaPreview = document.querySelector("[data-media-preview]");
-  const previewContent = document.querySelector("[data-preview-content]");
-
-  const imageInput = document.querySelector("[data-image-input]");
-  const cameraInput = document.querySelector("[data-camera-input]");
-  const videoInput = document.querySelector("[data-video-input]");
-
-  const textInput = createPage?.querySelector("[data-post-text]");
+  /* =======================================================
+     19. FULL-SCREEN COMPOSER
+     ======================================================= */
 
   function checkPublishButton() {
     if (!publishButton) return;
@@ -1151,7 +1327,13 @@ setupCreateToolbar();
     publishButton.disabled = !(hasText || selectedMedia);
   }
 
-  textInput?.addEventListener("input", checkPublishButton);
+  function openComposer() {
+    navigateTo("create");
+
+    updateFloatingButton();
+
+    textInput?.focus();
+  }
 
   function resetComposer() {
     selectedMedia = null;
@@ -1169,6 +1351,28 @@ setupCreateToolbar();
 
     checkPublishButton();
   }
+
+  textInput?.addEventListener("input", checkPublishButton);
+
+  document.querySelector("[data-cancel-create]")
+    ?.addEventListener("click", () => {
+      const hasContent =
+        Boolean(textInput?.value.trim()) || Boolean(selectedMedia);
+
+      if (
+        hasContent &&
+        !confirm("Discard your unpublished post?")
+      ) {
+        return;
+      }
+
+      resetComposer();
+      goBack();
+    });
+
+  /* =======================================================
+     20. CREATE MEDIA
+     ======================================================= */
 
   function fileToDataURL(file) {
     return new Promise((resolve, reject) => {
@@ -1197,6 +1401,7 @@ setupCreateToolbar();
       showGlobalMessage(
         "Please choose a file smaller than 3 MB for browser storage."
       );
+
       return;
     }
 
@@ -1222,9 +1427,11 @@ setupCreateToolbar();
           media.alt = "Selected post image";
         }
 
-        media.style.width = "100%";
-        media.style.maxHeight = "400px";
-        media.style.objectFit = "contain";
+        Object.assign(media.style, {
+          width: "100%",
+          maxHeight: "400px",
+          objectFit: "contain"
+        });
 
         previewContent.appendChild(media);
       }
@@ -1232,6 +1439,7 @@ setupCreateToolbar();
       if (mediaPreview) mediaPreview.hidden = false;
 
       checkPublishButton();
+
     } catch (error) {
       console.error(error);
       showGlobalMessage("Unable to load this attachment.");
@@ -1265,6 +1473,7 @@ setupCreateToolbar();
       selectedMediaType = null;
 
       if (previewContent) previewContent.innerHTML = "";
+
       if (mediaPreview) mediaPreview.hidden = true;
 
       [imageInput, cameraInput, videoInput].forEach(input => {
@@ -1282,14 +1491,16 @@ setupCreateToolbar();
 
       textInput.value += " ✨";
 
-      textInput.dispatchEvent(new Event("input", {
-        bubbles: true
-      }));
+      textInput.dispatchEvent(
+        new Event("input", { bubbles: true })
+      );
 
       textInput.focus();
     });
 
-  /* 17. PUBLISH */
+  /* =======================================================
+     21. PUBLISH POST
+     ======================================================= */
 
   publishButton?.addEventListener("click", () => {
     const message = textInput?.value.trim() || "";
@@ -1338,10 +1549,9 @@ setupCreateToolbar();
     showGlobalMessage("Your post has been published. ✨");
   });
 
-  /* 18. FUNCTIONAL LOCAL SEARCH */
-
-  const searchInput = document.querySelector("[data-search-input]");
-  const searchSubmit = document.querySelector("[data-search-submit]");
+  /* =======================================================
+     22. SEARCH
+     ======================================================= */
 
   function performSearch() {
     const query = searchInput?.value.trim().toLowerCase();
@@ -1361,26 +1571,29 @@ setupCreateToolbar();
       return content.includes(query);
     });
 
-    const resultsContainer = document.querySelector(
+    const searchPage = document.querySelector(
+      '[data-page="search"]'
+    );
+
+    let resultsContainer = searchPage?.querySelector(
       "[data-search-results]"
     );
+
+    if (searchPage && !resultsContainer) {
+      resultsContainer = document.createElement("div");
+      resultsContainer.dataset.searchResults = "";
+
+      searchPage.appendChild(resultsContainer);
+    }
 
     if (resultsContainer) {
       resultsContainer.innerHTML = results.length
         ? results.map(renderPost).join("")
-        : `<div class="empty-state">
-             <p>No matching posts found.</p>
-           </div>`;
-    }
-
-    // If the HTML doesn't have a dedicated results container,
-    // show matching posts in the existing main feed.
-    if (!resultsContainer && feed) {
-      feed.innerHTML = results.length
-        ? results.map(renderPost).join("")
-        : `<div class="empty-state">
-             <p>No matching posts found.</p>
-           </div>`;
+        : `
+          <div class="empty-state">
+            <p>No matching posts found.</p>
+          </div>
+        `;
     }
 
     navigateTo("search");
@@ -1399,63 +1612,25 @@ setupCreateToolbar();
     }
   });
 
-  /* 19. GLOBAL NOTICE */
-
-  let noticeTimer = null;
-
-  function showGlobalMessage(message) {
-    let notice = document.querySelector(".twinkle-global-notice");
-
-    if (!notice) {
-      notice = document.createElement("div");
-
-      notice.className = "twinkle-global-notice";
-      notice.setAttribute("role", "status");
-      notice.setAttribute("aria-live", "polite");
-
-      Object.assign(notice.style, {
-        position: "fixed",
-        zIndex: "10000",
-        left: "50%",
-        bottom: "calc(25px + var(--safe-bottom, 0px))",
-        transform: "translateX(-50%)",
-        padding: "12px 18px",
-        maxWidth: "90%",
-        borderRadius: "12px",
-        background: "var(--surface)",
-        color: "var(--text)",
-        border: "1px solid var(--border)",
-        boxShadow: "var(--cosmic-glow)",
-        textAlign: "center",
-        fontSize: "13px"
-      });
-
-      body.appendChild(notice);
-    }
-
-    notice.textContent = message;
-    notice.style.display = "block";
-
-    clearTimeout(noticeTimer);
-
-    noticeTimer = setTimeout(() => {
-      notice.style.display = "none";
-    }, 3000);
-  }
-
-  /* 20. INITIALIZATION */
+  /* =======================================================
+     23. INITIALIZATION
+     ======================================================= */
 
   loadPosts();
 
   renderFeed();
   renderSavedPosts();
+  renderFollowingFeed();
 
   checkPublishButton();
-  updateFloatingButton();
 
   navigateTo("hub", false);
 
+  updateFloatingButton();
+  updateCreateDock();
+
   console.log(
-    "TWINKLE initialized — improved browser storage and navigation active."
+    "TWINKLE — Complete updated app engine initialized."
   );
+
 });
