@@ -412,51 +412,110 @@ document.addEventListener("DOMContentLoaded", () => {
     goBack();
   });
 
-  /* 6. SCROLLING */
 
-  let scrollTimer;
+/* 6. IMMERSIVE FEED SCROLLING */
 
-  appMain?.addEventListener("scroll", () => {
-    if (
-      body.classList.contains("is-fullscreen") ||
-      body.classList.contains("is-detail")
-    ) return;
+let scrollTimer = null;
+let lastScrollPosition = 0;
 
+function handleFeedScroll() {
+  const immersiveFeed =
+    currentPage === "hub" ||
+    currentPage === "following";
+
+  if (!immersiveFeed || !appMain) {
+    body.classList.remove("is-feed-scrolling");
+    return;
+  }
+
+  const position = appMain.scrollTop;
+  const moving = Math.abs(position - lastScrollPosition) > 1;
+
+  if (moving) {
+    body.classList.add("is-feed-scrolling");
     body.classList.add("is-scrolling");
+  }
 
-    clearTimeout(scrollTimer);
+  lastScrollPosition = position;
 
-    scrollTimer = setTimeout(() => {
-      body.classList.remove("is-scrolling");
-    }, 650);
-  }, { passive: true });
+  clearTimeout(scrollTimer);
+
+  scrollTimer = setTimeout(() => {
+    body.classList.remove("is-feed-scrolling");
+    body.classList.remove("is-scrolling");
+    lastScrollPosition = appMain.scrollTop;
+  }, 700);
+}
+
+appMain?.addEventListener("scroll", handleFeedScroll, {
+  passive: true
+});
 
   /* 7. FLOATING CREATE BUTTON */
 
-  const floatingCreate = document.querySelector(".floating-create");
+  
+function updateFloatingButton() {
+  if (!floatingCreate) return;
 
-  function updateFloatingButton() {
-    if (!floatingCreate) return;
+  const hide = [
+    "create",
+    "post-detail",
+    ...fullScreenPages
+  ].includes(currentPage);
 
-    const hide = [
-      "create",
-      "post-detail",
-      ...fullScreenPages
-    ].includes(currentPage);
+  floatingCreate.style.opacity = hide ? "0" : "";
+  floatingCreate.style.pointerEvents = hide ? "none" : "";
 
-    floatingCreate.style.opacity = hide ? "0" : "";
-    floatingCreate.style.pointerEvents = hide ? "none" : "";
-  }
+  body.classList.toggle(
+    "is-create-screen",
+    currentPage === "create"
+  );
 
-  floatingCreate?.addEventListener("click", () => {
-    navigateTo("create");
-  });
+  body.classList.toggle(
+    "is-feed-page",
+    currentPage === "hub" || currentPage === "following"
+  );
+}
 
-  document.querySelector("[data-cancel-create]")
-    ?.addEventListener("click", () => {
+/* FULL-SCREEN CREATE TOOLBAR */
+
+function setupCreateToolbar() {
+  if (!createPage || !publishButton) return;
+
+  let toolbar = createPage.querySelector(
+    "[data-create-toolbar]"
+  );
+
+  if (!toolbar) {
+    toolbar = document.createElement("div");
+
+    toolbar.className = "twinkle-create-toolbar";
+    toolbar.dataset.createToolbar = "";
+
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "create-back-button";
+    backButton.setAttribute("aria-label", "Go back");
+    backButton.textContent = "←";
+
+    backButton.addEventListener("click", () => {
       resetComposer();
-      navigateTo("hub");
+      goBack();
     });
+
+    toolbar.appendChild(backButton);
+
+    // Move the existing publish button into the top toolbar.
+    publishButton.classList.add("create-publish-button");
+    toolbar.appendChild(publishButton);
+
+    createPage.prepend(toolbar);
+  }
+}
+
+setupCreateToolbar();
+
 
   /* 8. SAFE HTML RENDERING */
 
