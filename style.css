@@ -2886,3 +2886,95 @@ body.is-composing .create-page {
   }
 
 }
+
+/* =====================================
+   TWINKLE IMMERSIVE FEED
+   ===================================== */
+
+.floating-create {
+  transition:
+    left 0.35s ease,
+    right 0.35s ease,
+    bottom 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.3s ease;
+}
+
+/* Move plus beside the AI button during feed scrolling. */
+
+body.is-feed-scrolling .floating-create {
+  left: 16px;
+  right: auto;
+  bottom: calc(85px + var(--safe-bottom, 0px));
+  transform: scale(0.92);
+}
+
+/* =====================================
+   FULL-SCREEN CREATE
+   ===================================== */
+
+body.is-create-screen {
+  overflow: hidden;
+}
+
+body.is-create-screen [data-page="create"] {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+.twinkle-create-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.create-back-button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.create-publish-button {
+  min-width: 90px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 22px;
+  padding: 0 18px;
+  background: var(--accent, #d99528);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-publish-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ensure the composer uses the available screen width. */
+
+body.is-create-screen [data-page="create"] > * {
+  max-width: 100%;
+}
