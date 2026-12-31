@@ -561,6 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("popstate", goBack);
 
  
+ 
   /* =======================================================
      8. IMMERSIVE FEED SCROLLING + FLOATING CREATE BUTTON
      ======================================================= */
@@ -597,7 +598,12 @@ document.addEventListener("DOMContentLoaded", () => {
         body.classList.add("is-scroll-up");
         body.classList.remove("is-scroll-down");
 
-    
+      } else {
+        // Scrolling DOWN: restore the original plus position.
+        body.classList.add("is-scroll-down");
+        body.classList.remove("is-scroll-up");
+      }
+    }
 
     lastScrollPosition = position;
 
@@ -621,6 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
   appMain?.addEventListener("scroll", handleFeedScroll, {
     passive: true
   });
+
 
 
   /* =======================================================
