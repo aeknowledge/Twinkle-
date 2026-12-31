@@ -560,8 +560,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("popstate", goBack);
 
+ 
   /* =======================================================
-     8. IMMERSIVE FEED SCROLLING
+     8. IMMERSIVE FEED SCROLLING + FLOATING CREATE BUTTON
      ======================================================= */
 
   let scrollTimer = null;
@@ -573,21 +574,34 @@ document.addEventListener("DOMContentLoaded", () => {
       currentPage === "following";
 
     if (!immersiveFeed || !appMain) {
-      body.classList.remove("is-feed-scrolling");
+      body.classList.remove(
+        "is-feed-scrolling",
+        "is-scrolling",
+        "is-scroll-down",
+        "is-scroll-up"
+      );
+
       return;
     }
 
     const position = appMain.scrollTop;
-    const moving = Math.abs(position - lastScrollPosition) > 1;
+    const difference = position - lastScrollPosition;
 
-    if (moving) {
+    if (Math.abs(difference) > 1) {
+
       body.classList.add("is-feed-scrolling");
       body.classList.add("is-scrolling");
 
-      body.classList.toggle(
-        "is-scroll-down",
-        position > lastScrollPosition
-      );
+      if (difference < 0) {
+        // Scrolling UP: move the plus button to the bottom-left.
+        body.classList.add("is-scroll-up");
+        body.classList.remove("is-scroll-down");
+
+      } else {
+        // Scrolling DOWN: restore the original plus position.
+        body.classList.add("is-scroll-down");
+        body.classList.remove("is-scroll-up");
+      }
     }
 
     lastScrollPosition = position;
@@ -595,19 +609,24 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(scrollTimer);
 
     scrollTimer = setTimeout(() => {
+
+      // Scrolling stopped: restore the original position.
       body.classList.remove(
         "is-feed-scrolling",
         "is-scrolling",
-        "is-scroll-down"
+        "is-scroll-down",
+        "is-scroll-up"
       );
 
       lastScrollPosition = appMain.scrollTop;
+
     }, 650);
   }
 
   appMain?.addEventListener("scroll", handleFeedScroll, {
     passive: true
   });
+
 
   /* =======================================================
      9. MEDIA RENDERING
