@@ -2150,20 +2150,6 @@ body.is-scroll-up .floating-create {
   transform: scale(1);
 }
 
-/* Scrolling DOWN: return to bottom-right */
-
-body.is-scroll-down .floating-create {
-  top: auto !important;
-  right: clamp(18px, 4vw, 55px) !important;
-  bottom: calc(
-    var(--nav-height) +
-    var(--safe-bottom) +
-    28px
-  ) !important;
-  left: auto !important;
-
-  transform: scale(1);
-}
 
 /* When scrolling stops: return to bottom-right */
 
