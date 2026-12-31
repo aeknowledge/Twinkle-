@@ -1,4 +1,3 @@
-
 /* =========================================================
    TWINKLE — COMPLETE UPDATED APP ENGINE
    Immersive Scrolling • Navigation • Posts • Comments
@@ -64,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "notifications",
     "profile",
     "saved",
-    "following",
     "connect",
     "explore",
     "post-detail",
@@ -680,6 +678,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <button class="post-menu-button"
             data-open-post-menu
             aria-label="Post options"
+            aria-haspopup="menu"
+            aria-expanded="false"
             type="button">⋯</button>
 
         </div>
@@ -1002,11 +1002,176 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (button.matches("[data-open-post-menu]")) {
-      openPost(post.id);
+      toggleFeedPostMenu(post, button);
+      return;
+    }
+
+    if (button.matches("[data-feed-menu-action]")) {
+      handleFeedMenuAction(post, button.dataset.feedMenuAction);
+      return;
+    }
+  }
+
+  function closeFeedPostMenus(except = null) {
+    document.querySelectorAll("[data-feed-post-menu]").forEach(menu => {
+      if (menu !== except) menu.remove();
+    });
+
+    document.querySelectorAll("[data-open-post-menu][aria-expanded='true']")
+      .forEach(button => {
+        if (!except || !except.contains(button)) {
+          button.setAttribute("aria-expanded", "false");
+        }
+      });
+  }
+
+  function toggleFeedPostMenu(post, button) {
+    const existing = button.parentElement.querySelector("[data-feed-post-menu]");
+
+    if (existing) {
+      existing.remove();
+      button.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    closeFeedPostMenus();
+
+    const menu = document.createElement("div");
+    menu.className = "post-options-menu";
+    menu.dataset.feedPostMenu = "";
+    menu.setAttribute("role", "menu");
+
+    const actions = [];
+
+    if (isOwner(post)) {
+      actions.push(
+        { action: "edit", label: "Edit post" },
+        { action: "delete", label: "Delete post", danger: true }
+      );
+    }
+
+    actions.push(
+      {
+        action: "save",
+        label: isSaved(post) ? "Remove saved post" : "Save post"
+      },
+      { action: "report", label: "Report post", danger: true }
+    );
+
+    menu.innerHTML = actions.map(item => `
+      <button type="button"
+        role="menuitem"
+        data-feed-menu-action="${item.action}"
+        class="${item.danger ? "menu-danger" : ""}">
+        ${item.label}
+      </button>
+    `).join("");
+
+    button.parentElement.appendChild(menu);
+    button.setAttribute("aria-expanded", "true");
+  }
+
+  function handleFeedMenuAction(post, action) {
+    closeFeedPostMenus();
+
+    if (action === "edit") {
+      if (!isOwner(post)) {
+        showGlobalMessage("You can only edit your own posts.");
+        return;
+      }
+
+      const updatedText = prompt(
+        "Edit your post:",
+        post.text.join("\n\n")
+      );
+
+      if (updatedText === null) return;
+
+      const cleaned = updatedText.trim();
+
+      if (!cleaned && !post.media) {
+        showGlobalMessage("A post cannot be empty.");
+        return;
+      }
+
+      const success = updateData(() => {
+        post.text = cleaned
+          ? cleaned.split(/\n\s*\n/)
+          : [];
+      });
+
+      if (success) {
+        refreshViews();
+        showGlobalMessage("Post updated.");
+      }
+
+      return;
+    }
+
+    if (action === "delete") {
+      if (!isOwner(post) || post.isWelcome) {
+        showGlobalMessage("This post cannot be deleted.");
+        return;
+      }
+
+      if (!confirm("Are you sure you want to delete this post?")) {
+        return;
+      }
+
+      const success = updateData(() => {
+        posts = posts.filter(item => item.id !== post.id);
+      });
+
+      if (success) {
+        refreshViews();
+        showGlobalMessage("Post deleted.");
+      }
+
+      return;
+    }
+
+    if (action === "save") {
+      const wasSaved = isSaved(post);
+
+      const success = updateData(() => {
+        post.savedBy = wasSaved
+          ? post.savedBy.filter(id => id !== userId)
+          : [...post.savedBy, userId];
+      });
+
+      if (success) {
+        refreshViews();
+
+        showGlobalMessage(
+          wasSaved ? "Post removed from saved posts." : "Post saved."
+        );
+      }
+
+      return;
+    }
+
+    if (action === "report") {
+      if (!confirm("Would you like to report this post?")) {
+        return;
+      }
+
+      showGlobalMessage(
+        "Report noted on this device. Server-side reporting is not connected."
+      );
     }
   }
 
   document.addEventListener("click", handlePostAction);
+
+  document.addEventListener("click", event => {
+    if (event.target.closest(
+      "[data-open-post-menu], [data-feed-post-menu]"
+    )) {
+      return;
+    }
+
+    closeFeedPostMenus();
+  });
 
   document.addEventListener("click", event => {
     const article = event.target.closest(
@@ -1627,7 +1792,6 @@ document.addEventListener("DOMContentLoaded", () => {
   navigateTo("hub", false);
 
   updateFloatingButton();
-  updateCreateDock();
 
   console.log(
     "TWINKLE — Complete updated app engine initialized."
