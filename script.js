@@ -554,46 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =======================================================
-     9. FLOATING PLUS BUTTON BESIDE TWINKLE AI
-     ======================================================= */
-
-  function dockCreateButton() {
-    if (!floatingCreate || !bottomNav) return;
-
-    const aiButton = bottomNav.querySelector('[data-nav="ai"]');
-
-    if (!aiButton) return;
-
-    // Keep the floating button beside TWINKLE AI.
-    if (floatingCreate.parentElement !== bottomNav) {
-      bottomNav.insertBefore(
-        floatingCreate,
-        aiButton.nextSibling
-      );
-    }
-
-    floatingCreate.classList.add("is-docked-create");
-  }
-
-  function undockCreateButton() {
-    if (!floatingCreate) return;
-
-    floatingCreate.classList.remove("is-docked-create");
-  }
-
-  function updateCreateDock() {
-    if (
-      currentPage === "hub" ||
-      currentPage === "following"
-    ) {
-      dockCreateButton();
-    } else {
-      undockCreateButton();
-    }
-  }
-
-  /* =======================================================
-     10. MEDIA RENDERING
+     9. MEDIA RENDERING
      ======================================================= */
 
   function safeMedia(post) {
@@ -632,7 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     11. POST RENDERING
+     10. POST RENDERING
      ======================================================= */
 
   function renderPost(post) {
@@ -779,7 +740,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     12. FEED
+     11. FEED
      ======================================================= */
 
   function getOrderedPosts() {
@@ -835,7 +796,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     13. POST DETAILS
+     12. POST DETAILS
      ======================================================= */
 
   function openPost(postId) {
@@ -918,7 +879,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ?.addEventListener("click", goBack);
 
   /* =======================================================
-     14. POST ACTIONS
+     13. POST ACTIONS
      ======================================================= */
 
   function handlePostAction(event) {
@@ -1002,27 +963,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (button.matches("[data-open-post-menu]")) {
+      event.stopPropagation();
       toggleFeedPostMenu(post, button);
       return;
     }
 
     if (button.matches("[data-feed-menu-action]")) {
+      event.stopPropagation();
       handleFeedMenuAction(post, button.dataset.feedMenuAction);
       return;
     }
   }
 
-  function closeFeedPostMenus(except = null) {
+  /* =======================================================
+     14. FUNCTIONAL PRE-OPEN POST MENU
+     ======================================================= */
+
+  function closeFeedPostMenus() {
     document.querySelectorAll("[data-feed-post-menu]").forEach(menu => {
-      if (menu !== except) menu.remove();
+      menu.remove();
     });
 
     document.querySelectorAll("[data-open-post-menu][aria-expanded='true']")
-      .forEach(button => {
-        if (!except || !except.contains(button)) {
-          button.setAttribute("aria-expanded", "false");
-        }
-      });
+      .forEach(button => button.setAttribute("aria-expanded", "false"));
   }
 
   function toggleFeedPostMenu(post, button) {
@@ -1059,15 +1022,53 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     menu.innerHTML = actions.map(item => `
-      <button type="button"
-        role="menuitem"
+      <button type="button" role="menuitem"
         data-feed-menu-action="${item.action}"
         class="${item.danger ? "menu-danger" : ""}">
         ${item.label}
       </button>
     `).join("");
 
-    button.parentElement.appendChild(menu);
+    Object.assign(menu.style, {
+      position: "absolute",
+      top: "calc(100% + 8px)",
+      right: "0",
+      zIndex: "500",
+      minWidth: "170px",
+      display: "grid",
+      gap: "4px",
+      padding: "8px",
+      border: "1px solid var(--border)",
+      borderRadius: "12px",
+      background: "var(--surface)",
+      boxShadow: "0 12px 32px rgba(0,0,0,.25)"
+    });
+
+    menu.querySelectorAll("button").forEach(item => {
+      Object.assign(item.style, {
+        width: "100%",
+        padding: "10px 12px",
+        border: "0",
+        borderRadius: "8px",
+        background: "transparent",
+        color: "var(--text)",
+        textAlign: "left",
+        cursor: "pointer"
+      });
+    });
+
+    const topRow = button.closest(".post-top-row");
+
+    if (topRow) {
+      if (getComputedStyle(topRow).position === "static") {
+        topRow.style.position = "relative";
+      }
+
+      topRow.appendChild(menu);
+    } else {
+      button.parentElement.appendChild(menu);
+    }
+
     button.setAttribute("aria-expanded", "true");
   }
 
@@ -1094,13 +1095,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const success = updateData(() => {
+      if (updateData(() => {
         post.text = cleaned
           ? cleaned.split(/\n\s*\n/)
           : [];
-      });
-
-      if (success) {
+      })) {
         refreshViews();
         showGlobalMessage("Post updated.");
       }
@@ -1118,11 +1117,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const success = updateData(() => {
+      if (updateData(() => {
         posts = posts.filter(item => item.id !== post.id);
-      });
-
-      if (success) {
+      })) {
         refreshViews();
         showGlobalMessage("Post deleted.");
       }
@@ -1133,17 +1130,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (action === "save") {
       const wasSaved = isSaved(post);
 
-      const success = updateData(() => {
+      if (updateData(() => {
         post.savedBy = wasSaved
           ? post.savedBy.filter(id => id !== userId)
           : [...post.savedBy, userId];
-      });
-
-      if (success) {
+      })) {
         refreshViews();
 
         showGlobalMessage(
-          wasSaved ? "Post removed from saved posts." : "Post saved."
+          wasSaved
+            ? "Post removed from saved posts."
+            : "Post saved."
         );
       }
 
@@ -1164,9 +1161,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", handlePostAction);
 
   document.addEventListener("click", event => {
-    if (event.target.closest(
-      "[data-open-post-menu], [data-feed-post-menu]"
-    )) {
+    if (
+      event.target.closest(
+        "[data-open-post-menu], [data-feed-post-menu]"
+      )
+    ) {
       return;
     }
 
