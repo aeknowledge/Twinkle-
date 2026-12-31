@@ -2089,10 +2089,10 @@ body[data-theme="light"] .bottom-nav button.active {
   align-items: center;
   justify-content: center;
 
-  width: 174px !important;
-  height: 174px !important;
-  min-width: 174px;
-  min-height: 174px;
+  width: 100px !important;
+  height: 100px !important;
+  min-width: 100px;
+  min-height: 100px;
 
   padding: 0;
   border: 0;
