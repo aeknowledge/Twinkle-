@@ -2081,7 +2081,7 @@ body[data-theme="light"] .bottom-nav button.active {
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
-    18px
+    10px
   ) !important;
   left: auto !important;
 
