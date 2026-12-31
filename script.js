@@ -597,12 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
         body.classList.add("is-scroll-up");
         body.classList.remove("is-scroll-down");
 
-      } else {
-        // Scrolling DOWN: restore the original plus position.
-        body.classList.add("is-scroll-down");
-        body.classList.remove("is-scroll-up");
-      }
-    }
+    
 
     lastScrollPosition = position;
 
