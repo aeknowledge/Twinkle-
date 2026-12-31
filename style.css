@@ -2081,7 +2081,7 @@ body[data-theme="light"] .bottom-nav button.active {
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
-    28px
+    18px
   ) !important;
   left: auto !important;
 
@@ -2089,10 +2089,10 @@ body[data-theme="light"] .bottom-nav button.active {
   align-items: center;
   justify-content: center;
 
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px;
-  min-height: 24px;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px;
+  min-height: 30px;
 
   padding: 0;
   border: 0;
