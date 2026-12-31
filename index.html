@@ -87,6 +87,7 @@
 
             <button
               class="post-menu-button"
+              data-open-post-menu
               type="button"
               aria-label="Post options"
               title="Post options">
@@ -214,30 +215,10 @@
     </section>
 
 
-    <!-- FOLLOWING -->
-    <section data-page="following" class="page" hidden>
+    <!-- FOLLOWING: SAME FEED-STYLE SCREEN CHROME AS YOUR WORLD -->
+    <section data-page="following" class="page following-page" hidden>
 
-      <p class="eyebrow">YOUR COMMUNITY</p>
-
-      <h1>Following.</h1>
-
-      <p class="page-description">
-        Stay connected with the people and communities you follow.
-      </p>
-
-      <div class="feature-card">
-        <span aria-hidden="true">✦</span>
-        <h2>Your Following Feed</h2>
-
-        <p>
-          Posts from people you follow will appear here.
-        </p>
-
-        <small>
-          Follow relationships and personalized feed functionality
-          have not yet been connected to a backend.
-        </small>
-      </div>
+      <div data-following-feed></div>
 
     </section>
 
