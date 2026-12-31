@@ -1970,30 +1970,19 @@ body.is-detail .detail-header h2 {
   }
 }
 
+
 /* =========================================================
-   33. REQUESTED FOLLOWING / SHARED SCREEN PRESENTATION
+   33. TWINKLE — FINAL REQUESTED NAVIGATION AND FAB STYLES
    ========================================================= */
 
-body:has([data-page="following"]:not([hidden])) .top-chrome {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-body:has([data-page="following"]:not([hidden])) .bottom-nav {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Four unboxed category labels. */
+/* ---------- CATEGORY NAVIGATION ---------- */
 
 .category-nav.section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 3vw, 44px);
-  min-height: clamp(64px, 7.5vw, 100px);
+  gap: clamp(10px, 3vw, 30px);
+  min-height: 58px;
   padding-left: var(--page-padding);
   padding-right: var(--page-padding);
 }
@@ -2005,35 +1994,34 @@ body:has([data-page="following"]:not([hidden])) .bottom-nav {
   border: 0;
   border-radius: 0;
   background: transparent !important;
-  font-size: clamp(18px, 3.75vw, 48px);
+  font-size: clamp(15px, 4vw, 23px);
   font-weight: 800;
   letter-spacing: -.035em;
   line-height: 1.12;
   white-space: nowrap;
-  transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
-/* Dark mode: golden cosmic navigation. */
+/* DARK MODE — ORIGINAL PURPLE NAVIGATION */
 
 html:not([data-theme="light"]) .category-nav.section-heading button,
 body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button {
-  color: #f4c96a;
+  color: #c5a5ff;
 }
 
 html:not([data-theme="light"]) .category-nav.section-heading button.active,
 html:not([data-theme="light"]) .category-nav.section-heading button[aria-current="page"],
 body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button.active,
 body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button[aria-current="page"] {
-  color: #ffe5a0;
-  text-shadow: 0 0 18px rgba(244, 201, 106, .22);
+  color: #f7f3ff;
+  text-shadow: none;
 }
 
-/* Light mode: midnight-purple navigation. */
+/* LIGHT MODE — ORIGINAL BROWN NAVIGATION */
 
 html[data-theme="light"] .category-nav.section-heading button,
 body.light-theme .category-nav.section-heading button,
 body[data-theme="light"] .category-nav.section-heading button {
-  color: #302052;
+  color: #80501a;
 }
 
 html[data-theme="light"] .category-nav.section-heading button.active,
@@ -2042,30 +2030,72 @@ body.light-theme .category-nav.section-heading button.active,
 body.light-theme .category-nav.section-heading button[aria-current="page"],
 body[data-theme="light"] .category-nav.section-heading button.active,
 body[data-theme="light"] .category-nav.section-heading button[aria-current="page"] {
-  color: #56358a;
-  text-shadow: 0 0 16px rgba(86, 53, 138, .14);
+  color: #80501a;
 }
 
-.category-nav.section-heading button:hover {
-  opacity: .78;
+/* ---------- BOTTOM NAVIGATION COLORS ---------- */
+
+/* Dark mode */
+
+html:not([data-theme="light"]) .bottom-nav button,
+html:not([data-theme="light"]) .bottom-nav a,
+body:not(.light-theme):not([data-theme="light"]) .bottom-nav button,
+body:not(.light-theme):not([data-theme="light"]) .bottom-nav a {
+  color: #c5a5ff;
 }
 
-/* Floating Create button. */
+html:not([data-theme="light"]) .bottom-nav button.active,
+body:not(.light-theme):not([data-theme="light"]) .bottom-nav button.active {
+  color: #c5a5ff;
+  background: transparent;
+}
+
+/* Light mode */
+
+html[data-theme="light"] .bottom-nav button,
+html[data-theme="light"] .bottom-nav a,
+body.light-theme .bottom-nav button,
+body.light-theme .bottom-nav a,
+body[data-theme="light"] .bottom-nav button,
+body[data-theme="light"] .bottom-nav a {
+  color: #80501a;
+}
+
+html[data-theme="light"] .bottom-nav button.active,
+body.light-theme .bottom-nav button.active,
+body[data-theme="light"] .bottom-nav button.active {
+  color: #80501a;
+  background: transparent;
+}
+
+/* ---------- FLOATING CREATE BUTTON ---------- */
+
+/* Original default position: bottom-right */
 
 .floating-create {
-  top: calc(var(--safe-top) + var(--header-height) + 18px);
-  right: clamp(18px, 3vw, 42px);
-  bottom: auto;
-  left: auto;
+  position: fixed !important;
+  z-index: 250;
 
-  width: clamp(76px, 11.72vw, 150px);
-  height: clamp(76px, 11.72vw, 150px);
+  top: auto !important;
+  right: clamp(18px, 4vw, 55px) !important;
+  bottom: calc(
+    var(--nav-height) +
+    var(--safe-bottom) +
+    28px
+  ) !important;
+  left: auto !important;
+
+  width: clamp(66px, 13vw, 100px);
+  height: clamp(66px, 13vw, 100px);
+
+  border: 0;
+  border-radius: 50%;
 
   background: linear-gradient(
     145deg,
-    #a17bff 0%,
+    #a17bff,
     #7548f4 58%,
-    #6334e8 100%
+    #6334e8
   );
 
   box-shadow:
@@ -2073,113 +2103,87 @@ body[data-theme="light"] .category-nav.section-heading button[aria-current="page
     0 0 72px rgba(133, 92, 255, .20);
 
   transition:
-    top var(--transition-smooth),
     left var(--transition-smooth),
     right var(--transition-smooth),
     bottom var(--transition-smooth),
     transform var(--transition-smooth),
-    opacity var(--transition-normal),
-    box-shadow var(--transition-normal);
-}
+    opacity var(--transition-normal);
 
-.floating-create svg {
-  width: 48%;
-  height: 48%;
-  stroke-width: 1.35;
-}
-
-html[data-theme="light"] .floating-create,
-body.light-theme .floating-create,
-body[data-theme="light"] .floating-create {
-  background: linear-gradient(
-    145deg,
-    #a17bff 0%,
-    #7548f4 58%,
-    #6334e8 100%
-  );
-
-  box-shadow:
-    0 0 28px rgba(133, 92, 255, .28),
-    0 0 72px rgba(133, 92, 255, .16);
-}
-
-/* Scroll animation to the lower-left AI area. */
-
-body.is-scrolling .floating-create,
-body.is-feed-scrolling .floating-create {
-  top: auto;
-  right: auto;
-  bottom: calc(12px + var(--safe-bottom));
-  left: 16px;
-  transform: scale(.72);
-}
-
-body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
-  top: calc(var(--safe-top) + var(--header-height) + 18px);
-  right: clamp(18px, 3vw, 42px);
-  bottom: auto;
-  left: auto;
   transform: scale(1);
 }
 
-/* Keep bottom navigation visible on Following. */
+/* Scrolling UP: move smoothly to bottom-left */
 
-body.is-scrolling:has([data-page="following"]:not([hidden])) .bottom-nav,
-body.is-feed-scrolling:has([data-page="following"]:not([hidden])) .bottom-nav {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+body.is-scroll-up .floating-create {
+  top: auto !important;
+  right: auto !important;
+  left: 16px !important;
+
+  bottom: calc(
+    12px +
+    var(--safe-bottom)
+  ) !important;
+
+  transform: scale(.82);
 }
 
-/* Theme icon without a surrounding shape. */
+/* Scrolling DOWN: return to original bottom-right */
+
+body.is-scroll-down .floating-create {
+  top: auto !important;
+  right: clamp(18px, 4vw, 55px) !important;
+  left: auto !important;
+
+  bottom: calc(
+    var(--nav-height) +
+    var(--safe-bottom) +
+    28px
+  ) !important;
+
+  transform: scale(1);
+}
+
+/* Scrolling stops: remain in original bottom-right position */
+
+body:not(.is-scroll-up):not(.is-scroll-down) .floating-create {
+  top: auto !important;
+  right: clamp(18px, 4vw, 55px) !important;
+  left: auto !important;
+
+  bottom: calc(
+    var(--nav-height) +
+    var(--safe-bottom) +
+    28px
+  ) !important;
+
+  transform: scale(1);
+}
+
+/* Hide floating button on screens where it is not needed */
+
+body.is-composing .floating-create,
+body.is-create-screen .floating-create,
+body.is-detail .floating-create {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- THEME TOGGLE ---------- */
 
 .top-header [data-theme-toggle],
 [data-theme-toggle] {
-  min-width: 0;
-  min-height: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
-  outline-offset: 5px;
   background: transparent !important;
   box-shadow: none !important;
 }
 
-.top-header [data-theme-toggle]:hover,
-[data-theme-toggle]:hover,
-.top-header [data-theme-toggle]:active,
-[data-theme-toggle]:active {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* Back buttons at the upper-left. */
-
-.fullscreen-header,
-.detail-header {
-  position: relative;
-}
-
-.fullscreen-header .back-button,
-.detail-header .back-button,
-.back-button {
-  left: 0;
-  right: auto;
-  top: 0;
-  transform: none;
-}
-
-.back-button:active {
-  transform: scale(.88);
-}
-
-/* Responsive category and Create button sizing. */
+/* ---------- RESPONSIVE ---------- */
 
 @media (max-width: 600px) {
   .category-nav.section-heading {
-    justify-content: space-between;
-    gap: clamp(10px, 3.2vw, 20px);
-    min-height: 58px;
+    gap: clamp(9px, 3vw, 18px);
     padding-left: 15px;
     padding-right: 15px;
   }
@@ -2189,27 +2193,7 @@ body.is-feed-scrolling:has([data-page="following"]:not([hidden])) .bottom-nav {
   }
 
   .floating-create {
-    top: calc(var(--safe-top) + var(--header-height) + 12px);
-    right: 16px;
     width: clamp(66px, 18vw, 92px);
     height: clamp(66px, 18vw, 92px);
-  }
-
-  body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
-    top: calc(var(--safe-top) + var(--header-height) + 12px);
-    right: 16px;
-    bottom: auto;
-    left: auto;
-  }
-}
-
-@media (max-width: 380px) {
-  .category-nav.section-heading {
-    gap: 9px;
-  }
-
-  .category-nav.section-heading button {
-    font-size: 14px;
-    letter-spacing: -.045em;
   }
 }
