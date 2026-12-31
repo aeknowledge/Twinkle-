@@ -73,40 +73,96 @@ document.addEventListener("DOMContentLoaded", () => {
      2. UTILITIES
      ======================================================= */
 
+  /**
+   * Generate a unique identifier.
+   * Uses the browser's cryptographic API when available.
+   * Includes a fallback for older environments.
+   */
   function createId() {
-    if (globalThis.crypto?.randomUUID) {
-      return crypto.randomUUID();
+    try {
+      if (
+        globalThis.crypto &&
+        typeof globalThis.crypto.randomUUID === "function"
+      ) {
+        return globalThis.crypto.randomUUID();
+      }
+
+      if (
+        globalThis.crypto &&
+        typeof globalThis.crypto.getRandomValues === "function"
+      ) {
+        const bytes = new Uint8Array(16);
+
+        globalThis.crypto.getRandomValues(bytes);
+
+        return "twinkle-" +
+          Array.from(bytes)
+            .map(byte => byte.toString(16).padStart(2, "0"))
+            .join("");
+      }
+    } catch (error) {
+      console.warn("TWINKLE: Secure ID generation unavailable.", error);
     }
 
-    return "twinkle-" + Date.now() + "-" +
+    return "twinkle-" +
+      Date.now().toString(36) +
+      "-" +
+      Math.random().toString(36).slice(2) +
       Math.random().toString(36).slice(2);
   }
 
+  /**
+   * Escape HTML-sensitive characters.
+   * Prevents user-generated text from becoming executable HTML.
+   */
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
+    const replacements = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#039;"
-    })[character]);
+    };
+
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      character => replacements[character]
+    );
   }
 
+  /**
+   * Retrieve or create a persistent browser user ID.
+   */
   function getUserId() {
     try {
-      let id = localStorage.getItem(USER_KEY);
+      const existingId = localStorage.getItem(USER_KEY);
 
-      if (!id) {
-        id = "user-" + createId();
-        localStorage.setItem(USER_KEY, id);
+      if (
+        typeof existingId === "string" &&
+        existingId.trim().length > 0
+      ) {
+        return existingId;
       }
 
-      return id;
-    } catch {
+      const newId = "user-" + createId();
+
+      localStorage.setItem(USER_KEY, newId);
+
+      return newId;
+
+    } catch (error) {
+      console.warn(
+        "TWINKLE: Persistent user identification unavailable.",
+        error
+      );
+
       return "temporary-" + createId();
     }
   }
 
+  /**
+   * Current browser user.
+   */
   const userId = getUserId();
 
   /* =======================================================
