@@ -2070,7 +2070,7 @@ body[data-theme="light"] .bottom-nav button.active {
 
 /* ---------- FLOATING CREATE BUTTON ---------- */
 
-/* Original default position: bottom-right */
+/* Original position: bottom-right */
 
 .floating-create {
   position: fixed !important;
@@ -2085,11 +2085,18 @@ body[data-theme="light"] .bottom-nav button.active {
   ) !important;
   left: auto !important;
 
-  width: clamp(66px, 13vw, 100px);
-  height: clamp(66px, 13vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
+  width: 174px !important;
+  height: 174px !important;
+  min-width: 174px;
+  min-height: 174px;
+
+  padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 50% !important;
 
   background: linear-gradient(
     145deg,
@@ -2102,17 +2109,33 @@ body[data-theme="light"] .bottom-nav button.active {
     0 0 28px rgba(133, 92, 255, .34),
     0 0 72px rgba(133, 92, 255, .20);
 
+  transform: scale(1);
+
   transition:
     left var(--transition-smooth),
     right var(--transition-smooth),
     bottom var(--transition-smooth),
     transform var(--transition-smooth),
     opacity var(--transition-normal);
-
-  transform: scale(1);
 }
 
-/* Scrolling UP: move smoothly to bottom-left */
+/* Plus icon: exact dimensions */
+
+.floating-create svg {
+  width: 42px !important;
+  height: 43px !important;
+
+  min-width: 42px;
+  min-height: 43px;
+
+  fill: none;
+  stroke: white;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Scrolling UP: move to bottom-left */
 
 body.is-scroll-up .floating-create {
   top: auto !important;
@@ -2124,76 +2147,44 @@ body.is-scroll-up .floating-create {
     var(--safe-bottom)
   ) !important;
 
-  transform: scale(.82);
+  transform: scale(1);
 }
 
-/* Scrolling DOWN: return to original bottom-right */
+/* Scrolling DOWN: return to bottom-right */
 
 body.is-scroll-down .floating-create {
   top: auto !important;
   right: clamp(18px, 4vw, 55px) !important;
-  left: auto !important;
-
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
     28px
   ) !important;
+  left: auto !important;
 
   transform: scale(1);
 }
 
-/* Scrolling stops: remain in original bottom-right position */
+/* When scrolling stops: return to bottom-right */
 
 body:not(.is-scroll-up):not(.is-scroll-down) .floating-create {
   top: auto !important;
   right: clamp(18px, 4vw, 55px) !important;
-  left: auto !important;
-
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
     28px
   ) !important;
+  left: auto !important;
 
   transform: scale(1);
 }
 
-/* Hide floating button on screens where it is not needed */
+/* Hide on create and detail screens */
 
 body.is-composing .floating-create,
 body.is-create-screen .floating-create,
 body.is-detail .floating-create {
   opacity: 0;
   pointer-events: none;
-}
-
-/* ---------- THEME TOGGLE ---------- */
-
-.top-header [data-theme-toggle],
-[data-theme-toggle] {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* ---------- RESPONSIVE ---------- */
-
-@media (max-width: 600px) {
-  .category-nav.section-heading {
-    gap: clamp(9px, 3vw, 18px);
-    padding-left: 15px;
-    padding-right: 15px;
-  }
-
-  .category-nav.section-heading button {
-    font-size: clamp(15px, 4vw, 23px);
-  }
-
-  .floating-create {
-    width: clamp(66px, 18vw, 92px);
-    height: clamp(66px, 18vw, 92px);
-  }
 }
