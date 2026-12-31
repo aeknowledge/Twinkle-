@@ -1,7 +1,5 @@
 /* =========================================================
    TWINKLE — COMPLETE UPDATED STYLE.CSS
-   Cosmic theme • Immersive feed • Full-screen composer
-   Responsive layout • Post actions • Detail navigation
    ========================================================= */
 
 /* ---------- 1. THEME VARIABLES ---------- */
@@ -1007,11 +1005,6 @@ body[data-theme="light"] .floating-create {
 
 /* ---------- 16. IMMERSIVE SCROLLING ---------- */
 
-/*
-   Supports both scrolling class names:
-   is-scrolling and is-feed-scrolling.
-*/
-
 body.is-scrolling .top-chrome,
 body.is-feed-scrolling .top-chrome {
   transform: translateY(-110%);
@@ -1025,8 +1018,6 @@ body.is-feed-scrolling .bottom-nav {
   opacity: 0;
   pointer-events: none;
 }
-
-/* Move the plus button beside the AI navigation area. */
 
 body.is-scrolling .floating-create,
 body.is-feed-scrolling .floating-create {
@@ -1042,8 +1033,6 @@ body.is-feed-scrolling .floating-create {
   transform: scale(.85);
 }
 
-/* Restore floating button when scrolling ends. */
-
 body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
   top: auto;
   right: clamp(18px, 4vw, 55px);
@@ -1057,8 +1046,6 @@ body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
 
   transform: scale(1);
 }
-
-/* Hide floating button on composer and detail screens. */
 
 body.is-composing .floating-create,
 body.is-create-screen .floating-create,
@@ -1152,8 +1139,6 @@ body.is-create-screen [data-page="create"] {
   background: var(--bg);
 }
 
-/* Composer header */
-
 .create-header,
 .twinkle-create-toolbar {
   position: sticky;
@@ -1182,8 +1167,6 @@ body.is-create-screen [data-page="create"] {
   font-size: 19px;
   font-weight: 800;
 }
-
-/* Composer back button */
 
 .create-header .cancel-create,
 .create-back-button {
@@ -1216,8 +1199,6 @@ body.is-create-screen [data-page="create"] {
   height: 26px;
 }
 
-/* Publish button */
-
 .create-header .publish-button,
 .create-publish-button {
   display: inline-flex;
@@ -1244,8 +1225,6 @@ body.is-create-screen [data-page="create"] {
   opacity: .45;
 }
 
-/* Composer text area */
-
 .create-page > [data-post-text] {
   display: block;
 
@@ -1263,8 +1242,6 @@ body.is-create-screen [data-page="create"] {
   font-size: 17px;
   resize: vertical;
 }
-
-/* Composer tools */
 
 .create-tool {
   background: var(--surface);
@@ -1367,8 +1344,6 @@ body.is-detail .detail-header h2 {
   font-weight: 750;
 }
 
-/* Detail back button */
-
 .detail-header .back-button,
 .fullscreen-header .back-button,
 .back-button {
@@ -1414,8 +1389,6 @@ body.is-detail .detail-header h2 {
   transform: translateY(-50%) scale(.88);
 }
 
-/* Detail three-dot menu button */
-
 .detail-menu-button {
   position: absolute;
 
@@ -1442,8 +1415,6 @@ body.is-detail .detail-header h2 {
 
   font-size: 30px;
 }
-
-/* Detail menu */
 
 .detail-post-menu {
   position: absolute;
@@ -1499,8 +1470,6 @@ body.is-detail .detail-header h2 {
   box-shadow: none !important;
 }
 
-/* Star action */
-
 .post-actions > .star-action {
   display: inline-flex;
 
@@ -1538,8 +1507,6 @@ body.is-detail .detail-header h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Other post actions */
-
 .post-actions > button:not(.star-action) {
   display: inline-flex;
 
@@ -1571,8 +1538,6 @@ body.is-detail .detail-header h2 {
   transform: scale(.88);
 }
 
-/* Post action SVG icons */
-
 .post-actions > button:not(.star-action) svg {
   display: block;
 
@@ -1591,8 +1556,6 @@ body.is-detail .detail-header h2 {
   stroke-linejoin: round;
 }
 
-/* Counters appear after their icons. */
-
 .post-actions .action-count {
   order: 1;
 
@@ -1606,14 +1569,10 @@ body.is-detail .detail-header h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide zero counters when the script renders them as hidden. */
-
 .post-actions .action-count[hidden],
 .post-actions .star-count[hidden] {
   display: none !important;
 }
-
-/* Active action states */
 
 .post-actions button.saved,
 .post-actions button.reposted {
@@ -2008,5 +1967,249 @@ body.is-detail .detail-header h2 {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   33. REQUESTED FOLLOWING / SHARED SCREEN PRESENTATION
+   ========================================================= */
+
+body:has([data-page="following"]:not([hidden])) .top-chrome {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body:has([data-page="following"]:not([hidden])) .bottom-nav {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Four unboxed category labels. */
+
+.category-nav.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 3vw, 44px);
+  min-height: clamp(64px, 7.5vw, 100px);
+  padding-left: var(--page-padding);
+  padding-right: var(--page-padding);
+}
+
+.category-nav.section-heading button {
+  flex: 0 1 auto;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  font-size: clamp(18px, 3.75vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  white-space: nowrap;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* Dark mode: golden cosmic navigation. */
+
+html:not([data-theme="light"]) .category-nav.section-heading button,
+body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button {
+  color: #f4c96a;
+}
+
+html:not([data-theme="light"]) .category-nav.section-heading button.active,
+html:not([data-theme="light"]) .category-nav.section-heading button[aria-current="page"],
+body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button.active,
+body:not(.light-theme):not([data-theme="light"]) .category-nav.section-heading button[aria-current="page"] {
+  color: #ffe5a0;
+  text-shadow: 0 0 18px rgba(244, 201, 106, .22);
+}
+
+/* Light mode: midnight-purple navigation. */
+
+html[data-theme="light"] .category-nav.section-heading button,
+body.light-theme .category-nav.section-heading button,
+body[data-theme="light"] .category-nav.section-heading button {
+  color: #302052;
+}
+
+html[data-theme="light"] .category-nav.section-heading button.active,
+html[data-theme="light"] .category-nav.section-heading button[aria-current="page"],
+body.light-theme .category-nav.section-heading button.active,
+body.light-theme .category-nav.section-heading button[aria-current="page"],
+body[data-theme="light"] .category-nav.section-heading button.active,
+body[data-theme="light"] .category-nav.section-heading button[aria-current="page"] {
+  color: #56358a;
+  text-shadow: 0 0 16px rgba(86, 53, 138, .14);
+}
+
+.category-nav.section-heading button:hover {
+  opacity: .78;
+}
+
+/* Floating Create button. */
+
+.floating-create {
+  top: calc(var(--safe-top) + var(--header-height) + 18px);
+  right: clamp(18px, 3vw, 42px);
+  bottom: auto;
+  left: auto;
+
+  width: clamp(76px, 11.72vw, 150px);
+  height: clamp(76px, 11.72vw, 150px);
+
+  background: linear-gradient(
+    145deg,
+    #a17bff 0%,
+    #7548f4 58%,
+    #6334e8 100%
+  );
+
+  box-shadow:
+    0 0 28px rgba(133, 92, 255, .34),
+    0 0 72px rgba(133, 92, 255, .20);
+
+  transition:
+    top var(--transition-smooth),
+    left var(--transition-smooth),
+    right var(--transition-smooth),
+    bottom var(--transition-smooth),
+    transform var(--transition-smooth),
+    opacity var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.floating-create svg {
+  width: 48%;
+  height: 48%;
+  stroke-width: 1.35;
+}
+
+html[data-theme="light"] .floating-create,
+body.light-theme .floating-create,
+body[data-theme="light"] .floating-create {
+  background: linear-gradient(
+    145deg,
+    #a17bff 0%,
+    #7548f4 58%,
+    #6334e8 100%
+  );
+
+  box-shadow:
+    0 0 28px rgba(133, 92, 255, .28),
+    0 0 72px rgba(133, 92, 255, .16);
+}
+
+/* Scroll animation to the lower-left AI area. */
+
+body.is-scrolling .floating-create,
+body.is-feed-scrolling .floating-create {
+  top: auto;
+  right: auto;
+  bottom: calc(12px + var(--safe-bottom));
+  left: 16px;
+  transform: scale(.72);
+}
+
+body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
+  top: calc(var(--safe-top) + var(--header-height) + 18px);
+  right: clamp(18px, 3vw, 42px);
+  bottom: auto;
+  left: auto;
+  transform: scale(1);
+}
+
+/* Keep bottom navigation visible on Following. */
+
+body.is-scrolling:has([data-page="following"]:not([hidden])) .bottom-nav,
+body.is-feed-scrolling:has([data-page="following"]:not([hidden])) .bottom-nav {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Theme icon without a surrounding shape. */
+
+.top-header [data-theme-toggle],
+[data-theme-toggle] {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 5px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.top-header [data-theme-toggle]:hover,
+[data-theme-toggle]:hover,
+.top-header [data-theme-toggle]:active,
+[data-theme-toggle]:active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Back buttons at the upper-left. */
+
+.fullscreen-header,
+.detail-header {
+  position: relative;
+}
+
+.fullscreen-header .back-button,
+.detail-header .back-button,
+.back-button {
+  left: 0;
+  right: auto;
+  top: 0;
+  transform: none;
+}
+
+.back-button:active {
+  transform: scale(.88);
+}
+
+/* Responsive category and Create button sizing. */
+
+@media (max-width: 600px) {
+  .category-nav.section-heading {
+    justify-content: space-between;
+    gap: clamp(10px, 3.2vw, 20px);
+    min-height: 58px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .category-nav.section-heading button {
+    font-size: clamp(15px, 4vw, 23px);
+  }
+
+  .floating-create {
+    top: calc(var(--safe-top) + var(--header-height) + 12px);
+    right: 16px;
+    width: clamp(66px, 18vw, 92px);
+    height: clamp(66px, 18vw, 92px);
+  }
+
+  body:not(.is-scrolling):not(.is-feed-scrolling) .floating-create {
+    top: calc(var(--safe-top) + var(--header-height) + 12px);
+    right: 16px;
+    bottom: auto;
+    left: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-nav.section-heading {
+    gap: 9px;
+  }
+
+  .category-nav.section-heading button {
+    font-size: 14px;
+    letter-spacing: -.045em;
   }
 }
