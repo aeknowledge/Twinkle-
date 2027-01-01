@@ -114,85 +114,105 @@
             <small>A world of possibilities.</small>
           </div>
 
-          <!-- POST ACTIONS -->
-          <div class="post-actions">
+         <!-- POST ACTIONS -->
+<div class="post-actions">
 
-            <button
-              class="star-action"
-              data-post-star
-              aria-pressed="false"
-              aria-label="Star this post"
-              type="button">
+  <!-- STAR -->
+  <button
+    class="star-action"
+    data-post-star
+    aria-pressed="false"
+    aria-label="Star this post"
+    type="button">
 
-              <span class="star-count" data-star-count hidden>0</span>
-              <span class="star-icon" aria-hidden="true">⭐️</span>
-            </button>
+    <span
+      class="star-count"
+      data-star-count
+      hidden>0</span>
 
-            <button
-              data-post-comment
-              aria-label="Comment"
-              title="Comment"
-              type="button">
+    <span class="star-icon" aria-hidden="true">⭐️</span>
+  </button>
 
-              <span class="action-count" data-comment-count hidden>0</span>
 
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
-                <path d="M15.5 11.5H8.5"/>
-                <path d="m11 8-3.5 3.5L11 15"/>
-              </svg>
+  <!-- COMMENT -->
+  <button
+    data-post-comment
+    aria-label="Comment"
+    title="Comment"
+    type="button">
 
-            </button>
+    <span
+      class="action-count"
+      data-comment-count
+      hidden>0</span>
 
-            <button
-              data-post-repost
-              aria-pressed="false"
-              aria-label="Repost"
-              title="Repost"
-              type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2.5a9.5 9.5 0 0 0-8.1 14.45L2.5 22l5.1-1.4A9.5 9.5 0 1 0 12 2.5Z"/>
+      <path
+        d="M15.5 12H8"/>
+      <path
+        d="m11 8-4 4 4 4"/>
+    </svg>
 
-              <span class="action-count" data-repost-count hidden>0</span>
+  </button>
 
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 3v17"/>
-                <path d="m3 15 5 5 5-5"/>
-                <path d="M16 21V4"/>
-                <path d="m11 9 5-5 5 5"/>
-              </svg>
 
-            </button>
+  <!-- REPOST -->
+  <button
+    data-post-repost
+    aria-pressed="false"
+    aria-label="Repost"
+    title="Repost"
+    type="button">
 
-            <button
-              data-post-save
-              aria-pressed="false"
-              aria-label="Save post"
-              title="Save post"
-              type="button">
+    <span
+      class="action-count"
+      data-repost-count
+      hidden>0</span>
 
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
-              </svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 2.5V21"/>
+      <path d="m3 17 4 4 4-4"/>
+      <path d="M17 21.5V3"/>
+      <path d="m13 7 4-4 4 4"/>
+    </svg>
 
-            </button>
+  </button>
 
-            <button
-              data-post-share
-              aria-label="Share post"
-              title="Share post"
-              type="button">
 
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 3 10.5 13.5"/>
-                <path d="m21 3-6.7 18-3.8-7.5L3 9.7Z"/>
-              </svg>
+  <!-- BOOKMARK -->
+  <button
+    data-post-save
+    aria-pressed="false"
+    aria-label="Save post"
+    title="Save post"
+    type="button">
 
-            </button>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
+    </svg>
 
-          </div>
-        </article>
+  </button>
 
-      </div>
-    </section>
+
+  <!-- SHARE -->
+  <button
+    data-post-share
+    aria-label="Share post"
+    title="Share post"
+    type="button">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M21.5 2.5 14.2 21c-.3.8-1.4.8-1.7 0l-3.1-7.4-7.4-3.1c-.8-.3-.8-1.4 0-1.7L20.5 1.5c.7-.3 1.3.3 1 1Z"
+        fill="currentColor"
+        stroke="none"/>
+    </svg>
+
+  </button>
+
+</div>
 
 
     <!-- FOLLOWING -->
