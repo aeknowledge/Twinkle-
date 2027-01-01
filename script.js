@@ -673,148 +673,221 @@ document.addEventListener("DOMContentLoaded", () => {
      10. POST RENDERING
      ======================================================= */
 
-  function renderPost(post) {
-    const starred = isStarred(post);
-    const reposted = isReposted(post);
-    const saved = isSaved(post);
+  
+function renderPost(post) {
+  const starred = isStarred(post);
+  const reposted = isReposted(post);
+  const saved = isSaved(post);
 
-    const starCount =
-      post.starBaseCount + post.stars.length;
+  const starCount =
+    post.starBaseCount + post.stars.length;
 
-    const commentCount = post.comments.length;
-    const repostCount = post.reposts.length;
+  const commentCount = post.comments.length;
+  const repostCount = post.reposts.length;
 
-    const content = post.text
-      .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
-      .join("");
+  const content = post.text
+    .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
+    .join("");
 
-    const welcomeVisual = post.isWelcome
-      ? `
-        <div class="post-image">
-          <span class="post-star">✦</span>
-          <strong>CONNECT. DISCOVER. CREATE.</strong>
-          <small>A world of possibilities.</small>
-        </div>
-      `
-      : "";
+  const welcomeVisual = post.isWelcome
+    ? `
+      <div class="post-image">
+        <span class="post-star">✦</span>
+        <strong>CONNECT. DISCOVER. CREATE.</strong>
+        <small>A world of possibilities.</small>
+      </div>
+    `
+    : "";
 
-    return `
-      <article class="post-card"
-        data-post-id="${escapeHTML(post.id)}">
+  return `
+    <article class="post-card"
+      data-post-id="${escapeHTML(post.id)}">
 
-        <div class="post-top-row">
+      <div class="post-top-row">
 
-          <div class="post-header">
-            <div class="avatar post-avatar">✦</div>
+        <div class="post-header">
+          <div class="avatar post-avatar">✦</div>
 
-            <div class="post-author">
-              <strong>${escapeHTML(post.author)}</strong>
-              <small>${escapeHTML(post.username)}</small>
-            </div>
+          <div class="post-author">
+            <strong>${escapeHTML(post.author)}</strong>
+            <small>${escapeHTML(post.username)}</small>
           </div>
-
-          <button class="post-menu-button"
-            data-open-post-menu
-            aria-label="Post options"
-            aria-haspopup="menu"
-            aria-expanded="false"
-            type="button">⋯</button>
-
         </div>
 
-        <div class="post-content">
-          ${content}
-          ${safeMedia(post)}
-        </div>
+        <button class="post-menu-button"
+          data-open-post-menu
+          aria-label="Post options"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          type="button">⋯</button>
 
-        ${welcomeVisual}
+      </div>
 
-        <div class="post-actions">
+      <div class="post-content">
+        ${content}
+        ${safeMedia(post)}
+      </div>
 
-          <button class="star-action ${starred ? "starred" : ""}"
-            data-post-star
-            aria-pressed="${starred}"
-            aria-label="${starred ? "Remove star" : "Star this post"}"
-            type="button">
+      ${welcomeVisual}
 
-            <span class="star-icon">
-              ${starred ? "💫" : "⭐️"}
-            </span>
+      <div class="post-actions">
 
-            ${starCount > 0
-              ? `<span class="star-count">${starCount}</span>`
-              : ""}
+        <!-- STAR -->
+        <button class="star-action ${starred ? "starred" : ""}"
+          data-post-star
+          aria-pressed="${starred}"
+          aria-label="${starred ? "Remove star" : "Star this post"}"
+          type="button">
 
-          </button>
+          <span class="star-icon">
+            ${starred ? "💫" : "⭐️"}
+          </span>
 
-          <button data-post-comment
-            aria-label="Comment"
-            title="Comment"
-            type="button">
+          ${starCount > 0
+            ? `<span class="star-count">${starCount}</span>`
+            : ""}
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/>
-            </svg>
+        </button>
 
-            ${commentCount > 0
-              ? `<span class="action-count">${commentCount}</span>`
-              : ""}
+        <!-- COMMENT: CIRCULAR REPLY ARROW -->
+        <button data-post-comment
+          aria-label="Comment"
+          title="Comment"
+          type="button">
 
-          </button>
+          <svg width="25" height="25"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
 
-          <button data-post-repost
-            class="${reposted ? "reposted" : ""}"
-            aria-pressed="${reposted}"
-            aria-label="${reposted ? "Undo repost" : "Repost"}"
-            title="Repost"
-            type="button">
+            <path d="
+              M16 3.5
+              C9.1 3.5 3.5 9.1 3.5 16
+              C3.5 18.9 4.5 21.5 6.1 23.6
+              L4.5 29
+              L10.3 27.2
+              C12.1 28.1 14 28.5 16 28.5
+              C22.9 28.5 28.5 22.9 28.5 16
+              C28.5 9.1 22.9 3.5 16 3.5Z
+            "/>
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 7V3l-4 4"/>
-              <path d="M4 17v4l4-4"/>
-              <path d="M20 7a8 8 0 0 0-14-3"/>
-              <path d="M4 17a8 8 0 0 0 14 3"/>
-            </svg>
+            <path d="
+              M21.5 17.5
+              V16
+              C21.5 13.2 19.3 11 16.5 11
+              H10
+            "/>
 
-            ${repostCount > 0
-              ? `<span class="action-count">${repostCount}</span>`
-              : ""}
+            <path d="
+              M14.5 6.5
+              L10 11
+              L14.5 15.5
+            "/>
 
-          </button>
+          </svg>
 
-          <button data-post-save
-            class="${saved ? "saved" : ""}"
-            aria-pressed="${saved}"
-            aria-label="${saved ? "Remove bookmark" : "Save post"}"
-            title="Save post"
-            type="button">
+          ${commentCount > 0
+            ? `<span class="action-count">${commentCount}</span>`
+            : ""}
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-4-6 4Z"/>
-            </svg>
+        </button>
 
-          </button>
+        <!-- REPOST: TWO VERTICAL OPPOSITE ARROWS -->
+        <button data-post-repost
+          class="${reposted ? "reposted" : ""}"
+          aria-pressed="${reposted}"
+          aria-label="${reposted ? "Undo repost" : "Repost"}"
+          title="Repost"
+          type="button">
 
-          <button data-post-share
-            aria-label="Share post"
-            title="Share post"
-            type="button">
+          <svg width="25" height="25"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <path d="m8.7 10.6 6.6-4.2"/>
-              <path d="m8.7 13.4 6.6 4.2"/>
-            </svg>
+            <path d="M11 3.5 V28.5"/>
+            <path d="M5.5 23 L11 28.5 L16.5 23"/>
 
-          </button>
+            <path d="M21 28.5 V3.5"/>
+            <path d="M15.5 9 L21 3.5 L26.5 9"/>
 
-        </div>
+          </svg>
 
-      </article>
-    `;
-  }
+          ${repostCount > 0
+            ? `<span class="action-count">${repostCount}</span>`
+            : ""}
+
+        </button>
+
+        <!-- BOOKMARK -->
+        <button data-post-save
+          class="${saved ? "saved" : ""}"
+          aria-pressed="${saved}"
+          aria-label="${saved ? "Remove bookmark" : "Save post"}"
+          title="Save post"
+          type="button">
+
+          <svg width="25" height="25"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="
+              M8 4
+              H24
+              V28
+              L16 22.5
+              L8 28
+              Z
+            "/>
+
+          </svg>
+
+        </button>
+
+        <!-- SHARE: PAPER PLANE -->
+        <button data-post-share
+          aria-label="Share post"
+          title="Share post"
+          type="button">
+
+          <svg width="25" height="25"
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            stroke="none"
+            aria-hidden="true">
+
+            <path d="
+              M28.5 3.5
+              L3.8 13.2
+              C2.1 13.9 2.2 15.3 3.9 15.8
+              L12.5 18.7
+              L15.4 27.3
+              C15.9 29 17.3 29.1 18 27.4
+              Z
+            "/>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </article>
+  `;
+}
 
   /* =======================================================
      11. FEED
