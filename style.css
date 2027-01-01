@@ -1522,11 +1522,35 @@ body.is-detail .detail-header h2 {
   box-shadow: none !important;
 }
 
+/* Remove default button styling */
+
 .post-actions button {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* All five post icons */
+
+.post-actions svg {
+  display: block !important;
+
+  width: 25px !important;
+  height: 25px !important;
+
+  min-width: 25px !important;
+  min-height: 25px !important;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* STAR BUTTON */
 
 .post-actions > .star-action {
   display: inline-flex;
@@ -1545,25 +1569,24 @@ body.is-detail .detail-header h2 {
   white-space: nowrap;
 }
 
-.post-actions .star-icon {
-  display: inline-block;
+/* Star icon */
 
-  font-size: clamp(30px, 7vw, 42px);
+.post-actions .star-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  font-size: 25px;
   line-height: 1;
 
   transform-origin: center;
 }
 
-.post-actions .star-count {
-  color: var(--text-secondary);
-
-  font-size: 19px;
-  font-weight: 600;
-
-  line-height: 1;
-
-  font-variant-numeric: tabular-nums;
-}
+/* Other four buttons */
 
 .post-actions > button:not(.star-action) {
   display: inline-flex;
@@ -1596,23 +1619,7 @@ body.is-detail .detail-header h2 {
   transform: scale(.88);
 }
 
-.post-actions > button:not(.star-action) svg {
-  display: block;
-
-  width: 25px;
-  height: 25px;
-
-  min-width: 25px;
-  min-height: 25px;
-
-  fill: none;
-
-  stroke: currentColor;
-  stroke-width: 2;
-
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* Action counts */
 
 .post-actions .action-count {
   order: 1;
@@ -1631,6 +1638,19 @@ body.is-detail .detail-header h2 {
 .post-actions .star-count[hidden] {
   display: none !important;
 }
+
+.post-actions .star-count {
+  color: var(--text-secondary);
+
+  font-size: 19px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active states */
 
 .post-actions button.saved,
 .post-actions button.reposted {
