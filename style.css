@@ -1057,24 +1057,48 @@ body.is-detail .floating-create {
 
 /* ---------- 17. FULL-SCREEN PAGES ---------- */
 
-body.is-fullscreen .top-chrome,
-body.is-fullscreen .bottom-nav,
-body.is-fullscreen .floating-create {
+/* Hide the regular top header and category navigation */
+body.is-fullscreen .top-chrome {
   display: none !important;
 }
 
+/* Keep the five bottom navigation buttons visible */
+body.is-fullscreen .bottom-nav {
+  display: flex !important;
+  position: fixed !important;
+  z-index: 220 !important;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Give the selected page the full available screen above bottom navigation */
 body.is-fullscreen .app-main {
-  inset: 0 !important;
+  position: fixed !important;
+
+  top: 0 !important;
+  right: 0 !important;
+  bottom: calc(var(--nav-height) + var(--safe-bottom)) !important;
+  left: 0 !important;
 
   width: 100% !important;
-  height: 100dvh !important;
+  height: auto !important;
 
   padding: 0 !important;
 
+  overflow-x: hidden;
   overflow-y: auto;
+
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
+/* Full-screen page spacing */
 body.is-fullscreen .page,
 body.is-fullscreen [data-page] {
   width: 100%;
@@ -1083,15 +1107,49 @@ body.is-fullscreen [data-page] {
   padding:
     calc(var(--safe-top) + 12px)
     var(--page-padding)
-    calc(var(--safe-bottom) + 24px);
+    24px;
 }
 
+/* Position the page header and its back button */
+body.is-fullscreen .fullscreen-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 54px;
+
+  margin: 0 0 15px;
+}
+
+body.is-fullscreen .fullscreen-header .back-button {
+  position: absolute !important;
+
+  top: 50% !important;
+  left: 0 !important;
+
+  transform: translateY(-50%) !important;
+
+  display: inline-flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+
+  z-index: 10;
+}
+
+/* Hide the floating create button on these pages */
+body.is-fullscreen .floating-create {
+  display: none !important;
+}
+
+/* Hide regular header elements inside the full-screen view */
 body.is-fullscreen .category-nav,
 body.is-fullscreen .top-nav,
 body.is-fullscreen .top-header {
   display: none !important;
 }
-
 /* ---------- 18. FULL-SCREEN CREATE PAGE ---------- */
 
 body.is-composing,
