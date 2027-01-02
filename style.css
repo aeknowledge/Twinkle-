@@ -2473,11 +2473,11 @@ body[data-theme="light"] .bottom-nav button.active {
   align-items: center;
   justify-content: center;
 
-  width: 75px !important;
-  height: 75px !important;
+  width: 60px !important;
+  height: 60px !important;
 
-  min-width: 75px !important;
-  min-height: 75px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
 
   padding: 0;
 
