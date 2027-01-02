@@ -2541,12 +2541,12 @@ body.is-feed-scrolling .floating-create {
   left: 16px !important;
 
   bottom: calc(
-    12px +
+    5px +
     var(--safe-bottom)
   ) !important;
 
-  width: 75px !important;
-  height: 75px !important;
+  width: 60px !important;
+  height: 60px !important;
 
   transform: translateX(0) scale(1);
 }
@@ -2561,7 +2561,7 @@ body.is-scroll-up .floating-create {
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
-    10px
+    5px
   ) !important;
 
   transform: translateX(0) scale(1);
@@ -2577,7 +2577,7 @@ body:not(.is-scroll-down):not(.is-scrolling):not(.is-feed-scrolling):not(.is-scr
   bottom: calc(
     var(--nav-height) +
     var(--safe-bottom) +
-    10px
+    5px
   ) !important;
 
   transform: translateX(0) scale(1);
